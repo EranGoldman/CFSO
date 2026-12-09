@@ -1,0 +1,19 @@
+{%- assign term_key = include.t | downcase | strip -%}
+{%- assign term_slug = term_key | slugify -%}
+{%- assign term_mark = "|" | append: term_slug | append: "|" -%}
+{%- if terms_seen contains term_mark -%}
+{{ include.t | escape }}
+{%- else -%}
+{%- assign terms_seen = terms_seen | append: term_mark -%}
+{%- assign term_matches = site.appendix | where: "slug", term_slug -%}
+{%- assign term_found = term_matches | first -%}
+{%- comment -%}
+  term_found.url already includes the site baseurl. Do not pass it through relative_url.
+{%- endcomment -%}
+{%- if term_found -%}
+{%- assign term_href = term_found.url -%}
+{%- else -%}
+{%- assign term_href = "/appendix/" | append: term_slug | append: "/" | relative_url -%}
+{%- endif -%}
+<a class="term" href="{{ term_href }}">{{ include.t | escape }} <span aria-hidden="true">📖</span><span class="visually-hidden"> (see the appendix)</span></a>
+{%- endif -%}

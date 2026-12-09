@@ -1,0 +1,10 @@
+---
+layout: appendix
+title: "TCP"
+definition: "A way of sending packets that checks they arrived, like a tracked parcel."
+analogy: "A tracked parcel."
+wikipedia: "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
+used_in:
+  - label: "Apartment Doors"
+    path: "/lessons/a2-04-apartment-doors/"
+---

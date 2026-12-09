@@ -1,0 +1,129 @@
+# Compose project name: cfso
+# Copy .env.example to .env before the first start.
+# This file publishes no host ports. TLS stays on the proxy that already
+# serves changr.eu. Do not attach this project to that proxy until the
+# network name below is filled in from the live host.
+
+name: cfso
+
+services:
+  app:
+    build: ./app
+    image: cfso-app
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - cfso-data:/data
+    networks:
+      - cfso_internal
+    expose:
+      - "8000"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+  web:
+    image: nginx/nginx-unprivileged:stable
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      CFSO_AUTH_TOKEN: ${AUTH_INTERNAL_TOKEN}
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+      - /etc/nginx/conf.d:mode=1777
+      - /var/cache/nginx:mode=1777
+    volumes:
+      - ./deploy/web/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - cfso-public:/srv/public:ro
+      - cfso-paid:/srv/paid:ro
+    networks:
+      - cfso_internal
+    expose:
+      - "8080"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # One-shot encrypted backup. Does not stay running.
+  # docker compose --profile backup run --rm backup
+  backup:
+    profiles: ["backup"]
+    build: ./deploy/backup
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    user: "10001:10001"
+    volumes:
+      - cfso-data:/data:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    networks:
+      - cfso_internal
+    entrypoint: ["/usr/local/bin/backup.sh"]
+
+  # Optional daily loop. Prefer a host cron calling the one-shot command.
+  backup-daily:
+    profiles: ["backup-daily"]
+    build: ./deploy/backup
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    user: "10001:10001"
+    volumes:
+      - cfso-data:/data:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    networks:
+      - cfso_internal
+    entrypoint: ["/usr/local/bin/daily.sh"]
+    restart: unless-stopped
+
+  # Build only. Not started by docker compose up.
+  # docker compose --profile build run --rm jekyll-build
+  jekyll-build:
+    profiles: ["build"]
+    build:
+      context: .
+      dockerfile: deploy/jekyll/Dockerfile
+    volumes:
+      - ./:/site
+      - cfso-public:/output/public
+      - cfso-paid:/output/paid
+      - cfso-catalog:/output/catalog
+    working_dir: /site
+
+networks:
+  cfso_internal:
+    name: cfso_internal
+
+  # PROXY INTEGRATION — unwired on purpose.
+  # 1. On the VPS, find the network the existing proxy already uses
+  #    (docker network ls, then the changr compose file).
+  # 2. Replace REPLACE_WITH_PROXY_NETWORK and uncomment the block.
+  # 3. Add `proxy` under web.networks, and only under web.
+  # 4. If the proxy is Traefik, add its labels on web. If it is Caddy or
+  #    nginx on the host, add a vhost that reverse-proxies to web:8080
+  #    on this network. Do not publish 80 or 443 from this file.
+  # 5. Leave changr.eu's service, ports, and certificates alone.
+  #
+  # proxy:
+  #   external: true
+  #   name: REPLACE_WITH_PROXY_NETWORK
+
+volumes:
+  cfso-data:
+  cfso-public:
+  cfso-paid:
+  cfso-catalog:

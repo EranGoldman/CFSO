@@ -1,0 +1,6 @@
+# Local only. The VPS compose file publishes no host ports.
+# Use: docker compose -f docker-compose.yml -f compose.local.yml up
+services:
+  web:
+    ports:
+      - "127.0.0.1:8080:8080"

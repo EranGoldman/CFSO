@@ -1,0 +1,18 @@
+{%- if include.question -%}
+{%- if page.layout == "lesson" -%}
+<div class="cfso-slot" data-slot="quiz-q">
+{{ include.question | markdownify | strip }}
+</div>
+<div class="cfso-slot" data-slot="quiz-a">
+{{ include.answer | markdownify | strip }}
+</div>
+{%- else -%}
+<aside class="box box-checkpoint">
+<h2 class="tilt"><span aria-hidden="true">✅</span> Quick check</h2>
+<details>
+<summary>{{ include.question | escape }}</summary>
+{{ include.answer | markdownify }}
+</details>
+</aside>
+{%- endif -%}
+{%- endif -%}

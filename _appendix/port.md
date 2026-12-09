@@ -1,0 +1,10 @@
+---
+layout: appendix
+title: "Port"
+definition: "An apartment door on a house number. Different programs listen on different doors."
+analogy: "An apartment door."
+wikipedia: "https://en.wikipedia.org/wiki/Port_(computer_networking)"
+used_in:
+  - label: "Apartment Doors"
+    path: "/lessons/a2-04-apartment-doors/"
+---

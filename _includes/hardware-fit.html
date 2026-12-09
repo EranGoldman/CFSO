@@ -1,0 +1,9 @@
+<section class="card hardware-fit">
+  <h3>Hardware fit{% if include.software %}: {{ include.software | escape }}{% endif %}</h3>
+  <ul>
+    <li><strong>Memory:</strong> {{ include.ram | default: "not set" | escape }}</li>
+    <li><strong>Disk:</strong> {{ include.disk | default: "not set" | escape }}</li>
+    <li><strong>Processor:</strong> {{ include.cpu | default: "not set" | escape }}</li>
+  </ul>
+  <p>This card does not look at your computer. It shows the numbers the author typed. A parent checks the real price in EUR, and the project's own page, before anyone buys a part.</p>
+</section>

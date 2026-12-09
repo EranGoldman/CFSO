@@ -1,0 +1,5 @@
+{%- assign cost_msg = include.text | default: "A cloud server can start charging a card when a free limit runs out. Never type a payment card unless a parent is beside you and says yes. This blog never asks for a card." -%}
+<aside class="box box-warning" role="note">
+  <p><strong>Cloud cost warning</strong></p>
+  <p>{{ cost_msg | escape }}</p>
+</aside>

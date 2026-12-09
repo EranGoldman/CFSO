@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Exam{% endblock %}
+{% block main %}
+<h1 class="tilt">Exam</h1>
+<p>{{ disclaimer }}</p>
+{% if not open_now %}
+<p class="box box-cost">The exam is not open yet. The question bank needs at least 80 questions before a paper can be drawn.</p>
+{% elif not unlocked %}
+<p class="box box-warning">The exam is a paid chapter. Pick a nickname that has a payment, or read Arc 1 for free.</p>
+{% elif review %}
+<p>Score: {{ review.score }} of {{ review.total }}. {% if review.passed %}That is a pass.{% else %}That is not a pass yet. A retake draws a new paper. Mission ticks from an earlier try still count.{% endif %}</p>
+<ul>
+  {% for item in review["items"] %}
+  <li>{% if item.right %}Right.{% else %}Look again.{% endif %} {{ item.prompt }} {% if item.lesson %}<a href="{{ item.lesson }}">Lesson</a>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% elif paper %}
+<form method="post" action="/exam">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="action" value="score">
+  {% for item in paper %}
+  <fieldset>
+    <legend>{{ item.prompt }}</legend>
+    {% for choice in item.choices %}
+    <label class="tick"><input type="radio" name="q_{{ item.id }}" value="{{ loop.index0 }}" required> {{ choice }}</label>
+    {% endfor %}
+    {% if item.lesson %}<p><a href="{{ item.lesson }}">This question's lesson</a></p>{% endif %}
+  </fieldset>
+  {% endfor %}
+  <h2>Parent missions</h2>
+  <p>A parent watches each one. Tick it only after it happened.</p>
+  <label class="tick"><input type="checkbox" name="mission_restore" value="yes" {% if missions.restore %}checked{% endif %}> Bring a practice file back</label>
+  <label class="tick"><input type="checkbox" name="mission_dns" value="yes" {% if missions.dns %}checked{% endif %}> Show that the phone book is not open to the street</label>
+  <label class="tick"><input type="checkbox" name="mission_incident" value="yes" {% if missions.incident %}checked{% endif %}> Walk one incident card</label>
+  <p><button class="button" type="submit">Mark the paper</button></p>
+</form>
+{% else %}
+<p>The paper is 40 questions. The pass mark is 80 percent, plus the three missions.</p>
+<form method="post" action="/exam">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="action" value="draw">
+  <button class="button" type="submit">Draw a paper</button>
+</form>
+{% endif %}
+{% endblock %}

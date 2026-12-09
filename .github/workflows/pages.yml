@@ -1,0 +1,57 @@
+# Build and deploy with GitHub Actions. This is not the legacy branch build.
+# Turn it on under Settings > Pages > Build and deployment > Source: GitHub Actions.
+#
+# Tags copied from actions/starter-workflows pages/jekyll-gh-pages.yml (main,
+# read 2026-12-09): checkout@v4, configure-pages@v5, jekyll-build-pages@v1,
+# upload-pages-artifact@v3, deploy-pages@v5. The branch is main, as requested
+# for this project (the starter file uses a $default-branch placeholder).
+#
+# jekyll-build-pages runs `github-pages build` (Jekyll 3.10.0 via
+# github-pages gem 232). It does not install the Jekyll 4 Gemfile. If the
+# log warns that the Gemfile cannot be satisfied, the build is still using
+# Jekyll 3.10. The templates in this repo are written for both.
+
+name: Deploy Jekyll with GitHub Pages dependencies preinstalled
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# From the starter workflow: one Pages deployment at a time, and do not
+# cancel a deploy that has already started.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

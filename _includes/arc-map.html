@@ -1,0 +1,98 @@
+{% comment %}
+  Shared map of the six arcs. show_lessons "yes" prints every lesson card.
+  Counts come from the lesson files, skipping published: false.
+{% endcomment %}
+{% assign main_total = 0 %}
+{% for arc_num in (1..6) %}
+  {% assign these = site.lessons | where: "arc", arc_num %}
+  {% assign these_count = these | size %}
+  {% assign main_total = main_total | plus: these_count %}
+{% endfor %}
+{% if include.show_lessons == "yes" %}
+<p>The main path is six arcs, {{ main_total }} lessons, in this order. Each lesson is about 30 minutes. The written path costs 0 EUR when you use gear the family already has. A parent walks with you when a lesson touches the router, a disk, or money.</p>
+{% if site.accounts_enabled %}
+<p>Arc 1 is free to read with no account. Arcs 2 to 6 open after a parent pays once for one nickname.</p>
+{% else %}
+<p>Read them in order. Arc 1 needs no new hardware.</p>
+{% endif %}
+{% else %}
+<p>Six arcs. {{ main_total }} lessons. Start at Arc 1. Open an arc to see every lesson on the roadmap.</p>
+{% if site.accounts_enabled %}
+<p>Arc 1 is free to read with no account. Arcs 2 to 6 open after a parent pays once for one nickname.</p>
+{% endif %}
+{% endif %}
+{% if include.show_lessons != "yes" %}
+<div class="card-grid">
+{% endif %}
+{% for arc_num in (1..6) %}
+  {% if arc_num == 1 %}
+    {% assign arc_title = "Become the CFSO" %}
+    {% assign arc_blurb = "Passwords, a second lock, backups you can restore, and the paper envelope. No new hardware." %}
+    {% assign arc_rank = "Cadet" %}
+  {% elsif arc_num == 2 %}
+    {% assign arc_title = "The streets under the house" %}
+    {% assign arc_blurb = "House numbers, streets, apartment doors, and the phone book. A parent changes the Wi-Fi." %}
+    {% assign arc_rank = "Cadet, then Officer" %}
+  {% elsif arc_num == 3 %}
+    {% assign arc_title = "Home defence" %}
+    {% assign arc_blurb = "One helper computer at home: a filter, a private tunnel, and a copy of the settings with the secrets left out." %}
+    {% assign arc_rank = "Officer" %}
+  {% elsif arc_num == 4 %}
+    {% assign arc_title = "A free room far away" %}
+    {% assign arc_blurb = "A free cloud computer, a budget alarm first, and a filter that only answers through the tunnel." %}
+    {% assign arc_rank = "Officer, then Chief" %}
+  {% elsif arc_num == 5 %}
+    {% assign arc_title = "A small night watch" %}
+    {% assign arc_blurb = "Charts and one green check. The heavy watch runs only on a computer that is big enough." %}
+    {% assign arc_rank = "Chief" %}
+  {% else %}
+    {% assign arc_title = "A parrot that reads, and Incident Day" %}
+    {% assign arc_blurb = "A local helper labels fake alerts. A human decides. Then you practice a weird login, a missing phone, and locked files." %}
+    {% assign arc_rank = "Chief, then the exam briefing" %}
+  {% endif %}
+  {% assign arc_lessons = site.lessons | where: "arc", arc_num %}
+  {% assign arc_lessons = arc_lessons | sort: "number" %}
+  {% assign arc_count = arc_lessons | size %}
+  {% if site.accounts_enabled %}
+    {% if arc_num == 1 %}
+      {% assign arc_gate = "Free. No account." %}
+    {% else %}
+      {% assign arc_gate = "Paid chapter. A parent pays." %}
+    {% endif %}
+  {% else %}
+    {% assign arc_gate = "" %}
+  {% endif %}
+  {% if include.show_lessons == "yes" %}
+  <section class="roadmap-arc" id="arc-{{ arc_num }}">
+    <h2 class="tilt">Arc {{ arc_num }}: {{ arc_title }}</h2>
+    <p>{{ arc_blurb }}</p>
+    <p class="meta-line">{{ arc_count }} lessons · {{ arc_rank }}{% if arc_gate != "" %} · {{ arc_gate }}{% endif %}</p>
+    {% if arc_count == 0 %}
+      <p class="empty-note">No lesson cards in this arc yet.</p>
+    {% else %}
+      <div class="card-grid">
+        {% for lesson in arc_lessons %}
+        <a class="card card-link sticker" href="{{ lesson.url }}">
+          <p class="meta-line">Lesson {{ lesson.number }} · {{ lesson.part }} · {{ lesson.time }}</p>
+          <h3>{{ lesson.title }}</h3>
+          <p>{{ lesson.summary }}</p>
+          <p class="cost-line">{{ lesson.cost }}</p>
+          {% include badge.html rank=lesson.rank %}
+        </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+  {% else %}
+  <a class="card card-link sticker" href="{{ '/roadmap/' | relative_url }}#arc-{{ arc_num }}">
+    <p class="meta-line">Arc {{ arc_num }} · {{ arc_count }} lessons · {{ arc_rank }}{% if arc_gate != "" %} · {{ arc_gate }}{% endif %}</p>
+    <h3>{{ arc_title }}</h3>
+    <p>{{ arc_blurb }}</p>
+  </a>
+  {% endif %}
+{% endfor %}
+{% if include.show_lessons != "yes" %}
+</div>
+{% endif %}
+{% assign quests = site.lessons | where: "side_quest", true %}
+<p><a href="{{ '/side-quests/' | relative_url }}">Side quests</a> ({{ quests.size }}) are optional. They use an old computer, a USB stick, or this blog itself. Their points are stickers. They do not move Officer or Chief.</p>

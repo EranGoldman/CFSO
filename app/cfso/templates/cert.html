@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Certificate{% endblock %}
+{% block main %}
+<article class="card sticker">
+  <p class="meta-line">Issued {{ issued }}</p>
+  <h1 class="tilt">{{ kind_label }}</h1>
+  {% if nickname %}
+  <p>Nickname: {{ nickname }}</p>
+  {% else %}
+  <p>The parent chose to leave the nickname off this public page.</p>
+  {% endif %}
+  <p>{{ disclaimer }}</p>
+</article>
+{% endblock %}

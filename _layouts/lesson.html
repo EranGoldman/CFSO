@@ -1,0 +1,167 @@
+---
+layout: default
+---
+{% comment %}
+  Slot includes in the lesson body print marker divs. This layout lifts them
+  into a fixed order. take-slot.html must stay an include, not a render,
+  because render would hide the assign of steps_html.
+  Optional front matter fallbacks if a marker is missing: goal, analogy,
+  before, parent, wrong, learn_more, quiz_question, quiz_answer.
+{% endcomment %}
+{%- assign steps_html = content -%}
+{%- include take-slot.html name="goal" -%}
+{%- assign goal_html = slot_html -%}
+{%- include take-slot.html name="analogy" -%}
+{%- assign analogy_html = slot_html -%}
+{%- include take-slot.html name="before" -%}
+{%- assign before_html = slot_html -%}
+{%- include take-slot.html name="parent" -%}
+{%- assign parent_html = slot_html -%}
+{%- include take-slot.html name="wrong" -%}
+{%- assign wrong_html = slot_html -%}
+{%- include take-slot.html name="learn" -%}
+{%- assign learn_html = slot_html -%}
+{%- include take-slot.html name="quiz-q" -%}
+{%- assign quiz_q = slot_html -%}
+{%- include take-slot.html name="quiz-a" -%}
+{%- assign quiz_a = slot_html -%}
+{%- if goal_html == blank and page.goal -%}
+  {%- assign goal_html = page.goal | markdownify -%}
+{%- endif -%}
+{%- if analogy_html == blank and page.analogy -%}
+  {%- assign analogy_html = page.analogy | markdownify -%}
+{%- endif -%}
+{%- if before_html == blank and page.before -%}
+  {%- assign before_html = page.before | markdownify -%}
+{%- endif -%}
+{%- if parent_html == blank and page.parent -%}
+  {%- assign parent_html = page.parent | markdownify -%}
+{%- endif -%}
+{%- if wrong_html == blank and page.wrong -%}
+  {%- assign wrong_html = page.wrong | markdownify -%}
+{%- endif -%}
+{%- if learn_html == blank and page.learn_more -%}
+  {%- assign learn_html = page.learn_more | markdownify -%}
+{%- endif -%}
+{%- if quiz_q == blank and page.quiz_question -%}
+  {%- assign quiz_q = page.quiz_question | markdownify -%}
+{%- endif -%}
+{%- if quiz_a == blank and page.quiz_answer -%}
+  {%- assign quiz_a = page.quiz_answer | markdownify -%}
+{%- endif -%}
+{%- assign pct = 0 -%}
+{%- if page.part -%}
+  {%- assign part_bits = page.part | split: " of " -%}
+  {%- assign part_x = part_bits[0] | plus: 0 -%}
+  {%- assign part_y = part_bits[1] | plus: 0 -%}
+  {%- if part_y > 0 -%}
+    {%- assign pct = part_x | times: 100 | divided_by: part_y -%}
+  {%- endif -%}
+{%- endif -%}
+<article class="lesson">
+  {% if page.side_quest %}
+  <p class="lesson-kicker">Side quest {{ page.number }}</p>
+  {% else %}
+  <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }}</p>
+  {% endif %}
+  <h1 class="tilt">{{ page.title }}</h1>
+  {% if page.part %}
+  <p class="meta-line">Part {{ page.part }}</p>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}" aria-label="Part {{ page.part }}">
+    <span class="progress-fill" style="width: {{ pct }}%"></span>
+  </div>
+  {% endif %}
+  {% if page.summary %}
+  {% include mascot.html text=page.summary %}
+  {% endif %}
+
+  <section id="goal">
+    <h2 class="tilt"><span aria-hidden="true">🎯</span> Goal</h2>
+    {% if goal_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include goal.html text="..." %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ goal_html }}
+    {% endif %}
+  </section>
+
+  <section id="time-and-cost">
+    <h2 class="tilt"><span aria-hidden="true">⏳</span> Time and Cost</h2>
+    <div class="box box-cost">
+      <p><strong>Time:</strong> {{ page.time | default: "Not set" | escape }}</p>
+      <p><strong>Cost:</strong> {{ page.cost | default: "Not set" | escape }}</p>
+      {% if page.last_checked %}
+      <p><strong>Last checked:</strong> <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time></p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section id="analogy">
+    <h2 class="tilt"><span aria-hidden="true">🌈</span> Analogy</h2>
+    {% if analogy_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include analogy.html text="..." %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ analogy_html }}
+    {% endif %}
+  </section>
+
+  <section id="before-you-start">
+    <h2 class="tilt"><span aria-hidden="true">🧰</span> Before You Start</h2>
+    {% if before_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include before.html text="..." %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ before_html }}
+    {% endif %}
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣</span> Steps</h2>
+    <div class="steps-body">
+      {{ steps_html }}
+    </div>
+  </section>
+
+  <section id="parent-box" class="box box-parent">
+    <h2 class="tilt"><span aria-hidden="true">🛟</span> Parent Box</h2>
+    {% if parent_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include parentbox.html text="..." %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ parent_html }}
+    {% endif %}
+  </section>
+
+  <section id="what-could-go-wrong" class="box box-warning">
+    <h2 class="tilt"><span aria-hidden="true">⚡</span> What Could Go Wrong</h2>
+    {% if wrong_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include wrong.html text="..." %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ wrong_html }}
+    {% endif %}
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅</span> Rank Badge</h2>
+    {% include badge.html rank=page.rank %}
+    <p>Cadet is the start. Officer means a bigger choice, still with a parent beside you. Chief is the top rank on this blog.</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="learn-more">
+    <h2 class="tilt"><span aria-hidden="true">📚</span> Learn More</h2>
+    {% if learn_html == blank %}
+    <p class="empty-note">This section is empty. Add {% raw %}{% include learnmore.html text="..." path1="/parents/" label1="Parent guide" %}{% endraw %} on its own line, at column 0.</p>
+    {% else %}
+    {{ learn_html }}
+    {% endif %}
+  </section>
+
+  {% if quiz_q != blank %}
+  <section id="quick-check" class="box box-checkpoint">
+    <h2 class="tilt"><span aria-hidden="true">✅</span> Quick check</h2>
+    <details>
+      <summary>{{ quiz_q | strip_html | strip }}</summary>
+      {{ quiz_a }}
+    </details>
+  </section>
+  {% endif %}
+</article>

@@ -1,0 +1,10 @@
+---
+layout: appendix
+title: "Vault"
+definition: "The locked store inside a password manager."
+analogy: "The box inside the key ring."
+wikipedia: "https://en.wikipedia.org/wiki/Password_manager"
+used_in:
+  - label: "The Family Vault"
+    path: "/lessons/a1-03-family-vault/"
+---

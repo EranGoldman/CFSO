@@ -1,0 +1,27 @@
+{% comment %}
+  The lesson layout includes this box. Logged-out ticks stay in this browser.
+  A logged-in parent saves them for the selected nickname.
+{% endcomment %}
+{% assign progress_base = 10 %}
+{% if page.rank == "Officer" %}
+  {% assign progress_base = 15 %}
+{% elsif page.rank == "Chief" %}
+  {% assign progress_base = 20 %}
+{% endif %}
+<section id="progress-save" class="box box-checkpoint">
+  <h2 class="tilt"><span aria-hidden="true">✅</span> Save your progress</h2>
+  <div
+    id="cfso-progress"
+    data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+    data-accounts="{% if site.accounts_enabled %}yes{% else %}no{% endif %}"
+    data-base="{{ progress_base }}"
+    data-extra="{{ page.extra_points | default: 0 }}">
+    <label class="tick"><input type="checkbox" data-key="done"> Mark as done</label>
+    <label class="tick"><input type="checkbox" data-key="quiz"> Quick check done (+5)</label>
+    <label class="tick"><input type="checkbox" data-key="mission"> Mission done (+5)</label>
+    <label class="tick"><input type="checkbox" data-key="parent_check"> Parent check (+5)</label>
+    <p class="meta-line" data-points></p>
+    <p class="meta-line" data-note></p>
+  </div>
+</section>
+<script src="{{ '/assets/js/progress.js' | relative_url }}"></script>

@@ -1,0 +1,14 @@
+---
+description: Core rules for the CFSO kids' security blog
+alwaysApply: true
+---
+
+This repo is the CFSO (Chief Family Security Officer) blog for kids 12+ with no IT knowledge.
+
+- For any blog post, appendix entry or side quest, use the `cfso-post-writer` skill.
+- Always: simple English, playful tone, 30-minute chunks, cost in EUR with EUR 0 first.
+- Always offer options cheapest-first: old computer, Raspberry Pi, free VPS, paid VPS.
+- Mark technical terms on first use and link them to the appendix, then to Wikipedia.
+- Include a parent box and a "what could go wrong" section in every post.
+- Never include secrets, real IPs or family data in files or examples.
+- Never invent commands, versions or prices. Verify against official docs.

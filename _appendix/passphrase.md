@@ -1,0 +1,10 @@
+---
+layout: appendix
+title: "Passphrase"
+definition: "A long password made of several words. Easier to remember than a short jumble, and harder to guess."
+analogy: "A silly sentence instead of a short joke."
+wikipedia: "https://en.wikipedia.org/wiki/Passphrase"
+used_in:
+  - label: "Passwords That Don't Suck"
+    path: "/lessons/a1-02-passwords/"
+---

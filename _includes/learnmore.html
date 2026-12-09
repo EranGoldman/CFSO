@@ -1,0 +1,31 @@
+{%- capture lm -%}
+{%- if include.text -%}
+{{ include.text | markdownify }}
+{%- endif -%}
+{%- if include.path1 or include.path2 or include.path3 -%}
+<ul>
+{%- if include.path1 -%}
+<li><a href="{{ include.path1 | relative_url }}">{{ include.label1 | default: include.path1 | escape }}</a></li>
+{%- endif -%}
+{%- if include.path2 -%}
+<li><a href="{{ include.path2 | relative_url }}">{{ include.label2 | default: include.path2 | escape }}</a></li>
+{%- endif -%}
+{%- if include.path3 -%}
+<li><a href="{{ include.path3 | relative_url }}">{{ include.label3 | default: include.path3 | escape }}</a></li>
+{%- endif -%}
+</ul>
+{%- endif -%}
+{%- endcapture -%}
+{%- assign lm = lm | strip -%}
+{%- if lm != "" -%}
+{%- if page.layout == "lesson" -%}
+<div class="cfso-slot" data-slot="learn">
+{{ lm }}
+</div>
+{%- else -%}
+<section class="slot-inline">
+<h2 class="tilt"><span aria-hidden="true">📚</span> Learn More</h2>
+{{ lm }}
+</section>
+{%- endif -%}
+{%- endif -%}

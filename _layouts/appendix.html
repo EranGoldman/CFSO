@@ -1,0 +1,34 @@
+---
+layout: default
+---
+<article class="page-card">
+  <p class="lesson-kicker">Appendix</p>
+  <h1 class="tilt" id="{{ page.slug }}">{{ page.title | escape }}</h1>
+  <p class="meta-line"><a href="{{ '/appendix/' | relative_url }}#{{ page.slug }}">On the alphabetical list</a></p>
+  <h2>In one sentence</h2>
+  <p>{{ page.definition | escape }}</p>
+  <h2>Analogy</h2>
+  <p>{{ page.analogy | escape }}</p>
+  <h2>Used in</h2>
+  {% if page.used_in %}
+  <ul>
+    {% for item in page.used_in %}
+    <li><a href="{{ item.path | relative_url }}">{{ item.label | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No lesson points here yet.</p>
+  {% endif %}
+  <h2>Learn more</h2>
+  {% if page.wikipedia contains "https://en.wikipedia.org/" %}
+  <p><a href="{{ page.wikipedia }}">Learn more on Wikipedia</a> <span class="visually-hidden">(leaves this site)</span></p>
+  {% else %}
+  <p>Add a full https://en.wikipedia.org/wiki/... link in this term's front matter.</p>
+  {% endif %}
+  <p class="grownup-note">Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+  {% assign extra = content | strip %}
+  {% if extra != "" %}
+  <h2>Extra notes</h2>
+  {{ content }}
+  {% endif %}
+</article>

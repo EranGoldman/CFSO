@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block main %}
+<h1 class="tilt">Parent log in</h1>
+{% if error %}
+<p class="box box-warning">{{ error }}</p>
+{% endif %}
+<form method="post" action="/login">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <input type="hidden" name="next" value="{{ next_url }}">
+  <p><label>Email<br><input type="email" name="email" autocomplete="username" required></label></p>
+  <p><label>Password<br><input type="password" name="password" autocomplete="current-password" required></label></p>
+  <button class="button" type="submit">Log in</button>
+</form>
+<p><a href="/register">Need an account?</a></p>
+{% endblock %}

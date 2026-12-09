@@ -1,0 +1,79 @@
+# CFSO site config. Filled by the scaffold script from SITE_URL, USERNAME, REPO, BASEURL.
+# Reminder: baseurl must be "/REPO" for a project site and "" for a user site.
+# This repo is erangoldman/CSFO with the custom domain cfso.online, so baseurl is "".
+
+title: "CFSO: Chief Family Security Officer"
+description: "A kids' blog about family security for ages 12 and up. Passwords, backups, networks, and small home projects, with a parent as co-pilot."
+# author.name is the project, not a person.
+author:
+  name: "CFSO"
+lang: en
+url: "https://cfso.online"
+baseurl: ""
+
+accounts_enabled: false
+
+markdown: kramdown
+
+# theme: null is YAML null, not the word "null" in quotes.
+# actions/jekyll-build-pages loads the github-pages gem, which would
+# otherwise set the theme to jekyll-theme-primer. null is the off switch
+# documented in that gem's configuration.rb. There is no remote theme.
+theme: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# jekyll-feed always also emits an empty posts feed at /feed.xml
+# (its generator adds the posts collection back). Lessons are here:
+# /feed/lessons.xml
+feed:
+  collections:
+    - lessons
+
+collections:
+  lessons:
+    output: true
+    permalink: /lessons/:name/
+  appendix:
+    output: true
+    permalink: /appendix/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: lessons
+    values:
+      layout: lesson
+      track: main
+  - scope:
+      path: ""
+      type: appendix
+    values:
+      layout: appendix
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - "*.sh"
+  - app
+  - deploy
+  - docs
+  - scripts
+  - docker-compose.yml
+  - compose.local.yml
+  - pytest.ini
+  - .env
+  - .env.example
+  - .venv
+  - backups

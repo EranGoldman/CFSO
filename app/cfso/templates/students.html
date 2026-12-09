@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Nicknames{% endblock %}
+{% block main %}
+<h1 class="tilt">Student nicknames</h1>
+<p>A nickname only. No surname, and no email address. The public certificate shows the nickname only if you tick the box.</p>
+{% if error %}
+<p class="box box-warning">{{ error }}</p>
+{% endif %}
+<ul class="card-grid">
+  {% for student in students %}
+  <li class="card sticker">
+    <h2>{{ student.nickname }}</h2>
+    {% if current_student and current_student.id == student.id %}
+    <p class="meta-line">Selected</p>
+    {% endif %}
+    <form method="post" action="/students/select">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="student_id" value="{{ student.id }}">
+      <button class="button" type="submit">Use this nickname</button>
+    </form>
+    <form method="post" action="/students/name-flag">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="student_id" value="{{ student.id }}">
+      <label class="tick"><input type="checkbox" name="show_name_on_cert" value="yes" {% if student.show_name_on_cert %}checked{% endif %}> Show this nickname on the public certificate page</label>
+      <button class="button" type="submit">Save the tick</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<h2>Add a nickname</h2>
+<form method="post" action="/students">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <p><label>Nickname<br><input type="text" name="nickname" maxlength="40" required></label></p>
+  <p><label class="tick"><input type="checkbox" name="show_name_on_cert" value="yes"> Show this nickname on the public certificate page</label></p>
+  <button class="button" type="submit">Add</button>
+</form>
+{% endblock %}

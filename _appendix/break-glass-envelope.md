@@ -1,0 +1,14 @@
+---
+layout: appendix
+title: "Break-glass envelope"
+definition: "A sealed paper envelope a parent opens only when the family is locked out."
+analogy: "A glass box in the hall. You do not photograph the inside."
+wikipedia: "https://en.wikipedia.org/wiki/Disaster_recovery"
+used_in:
+  - label: "The Break-Glass Envelope"
+    path: "/lessons/a1-13-envelope/"
+---
+
+This is a CFSO word. The Wikipedia page is about disaster recovery in general.
+
+Last checked: 2026-12-09. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.

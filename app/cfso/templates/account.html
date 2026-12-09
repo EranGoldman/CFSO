@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Account{% endblock %}
+{% block main %}
+<h1 class="tilt">Parent desk</h1>
+<p>Signed in as {{ current_parent.email }}.</p>
+{% if need_paid %}
+<p class="box box-warning">That chapter is paid. Pick a nickname, then pay once for that nickname. Arc 1 stays free.</p>
+{% endif %}
+{% if current_student %}
+<p>Selected nickname: <strong>{{ current_student.nickname }}</strong>.</p>
+{% if unlocked %}
+<p class="box box-checkpoint">Paid chapters are open for this nickname.</p>
+{% else %}
+<p class="box box-cost">Paid chapters are still closed for this nickname.</p>
+{% endif %}
+{% else %}
+<p>No nickname is selected. <a href="/students">Add one</a>.</p>
+{% endif %}
+<p>This server's switch is <code>{{ access_scope }}</code>. <code>per_student</code> means one payment opens every paid chapter for one nickname. <code>per_family</code> means one payment covers every nickname on the account.</p>
+{% if payments_configured and legal_ready %}
+<form method="post" action="/checkout/start">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="button" type="submit">Pay on Stripe</button>
+</form>
+<p>The card page is Stripe's page. You leave this site to pay. Your child does not type the card.</p>
+{% else %}
+<p class="box box-parent">Checkout is closed until the Stripe keys are set and the privacy, terms, and refund text is marked ready.</p>
+{% endif %}
+{% if certs %}
+<h2>Certificates</h2>
+<ul>
+  {% for cert in certs %}
+  <li><a href="/certs/{{ cert.id }}">{{ kind_labels.get(cert.kind, cert.kind) }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p><a href="/students">Nicknames</a> · <a href="/exam">Exam</a> · <a href="/export-data">Download my data</a> · <a href="/delete-account">Delete this account</a>{% if is_admin %} · <a href="/admin">Operator desk</a>{% endif %}</p>
+<form method="post" action="/logout">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="button" type="submit">Log out</button>
+</form>
+{% endblock %}

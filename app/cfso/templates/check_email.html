@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Check your email{% endblock %}
+{% block main %}
+<h1 class="tilt">Check your email</h1>
+<p>If this address can take a new account, a verification link is on its way. The link expires in 48 hours.</p>
+{% if dev_link %}
+<p class="box box-cost">This computer is the site address, so the link is also here. On the public site it is only in the email.</p>
+<p><a href="{{ dev_link }}">Verify this email</a></p>
+{% endif %}
+{% endblock %}

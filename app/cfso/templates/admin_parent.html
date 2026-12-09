@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ record.email }}{% endblock %}
+{% block main %}
+<p><a href="/admin">Back to the operator desk</a></p>
+<h1 class="tilt">{{ record.email }}</h1>
+<ul>
+  <li>Verified: {{ "yes" if record.verified else "no" }}</li>
+  <li>Joined: {{ record.created_on }}</li>
+  <li>Guardian tick version: <code>{{ record.consent_version }}</code></li>
+</ul>
+<h2>Nicknames</h2>
+{% if record.students %}
+<div class="table-wrap">
+<table class="data">
+  <thead>
+    <tr>
+      <th>Nickname</th>
+      <th>Public certificate</th>
+      <th>Lessons done</th>
+      <th>Certificates</th>
+      <th>Latest exam</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in record.students %}
+    <tr>
+      <td>{{ student.nickname }}</td>
+      <td>{{ "shown" if student.public_name else "hidden" }}</td>
+      <td>{{ student.lessons_done }}</td>
+      <td>{{ student.certificates | join(", ") }}</td>
+      <td>
+        {% if student.exam %}
+        {{ student.exam }}{% if student.exam_passed %} passed{% endif %}
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No nicknames yet.</p>
+{% endif %}
+<h2>Payments</h2>
+{% if record.purchases %}
+<div class="table-wrap">
+<table class="data">
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th>Scope</th>
+      <th>Nickname</th>
+      <th>Price</th>
+      <th>Paid</th>
+      <th>Checkout</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for purchase in record.purchases %}
+    <tr>
+      <td>{{ purchase.status }}</td>
+      <td>{{ purchase.scope }}</td>
+      <td>{{ purchase.nickname }}</td>
+      <td><code>{{ purchase.price_id }}</code></td>
+      <td>{{ purchase.paid_on }}</td>
+      <td><code>{{ purchase.session_id }}</code></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No payments yet.</p>
+{% endif %}
+{% endblock %}

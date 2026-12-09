@@ -1,0 +1,2 @@
+# Used only by the Docker Jekyll build. GitHub Pages keeps accounts_enabled false.
+accounts_enabled: true

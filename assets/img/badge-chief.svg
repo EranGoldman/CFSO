@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Chief badge</title>
+  <circle cx="32" cy="34" r="26" fill="#f0d6ff" stroke="#2c0a45" stroke-width="4"/>
+  <path d="M10 28 L18 14 L26 26 L32 10 L38 26 L46 14 L54 28" fill="none" stroke="#7a3ff2" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="18" cy="14" r="3" fill="#ffe56a" stroke="#2c0a45" stroke-width="2"/>
+  <circle cx="32" cy="10" r="3" fill="#ffe56a" stroke="#2c0a45" stroke-width="2"/>
+  <circle cx="46" cy="14" r="3" fill="#ffe56a" stroke="#2c0a45" stroke-width="2"/>
+</svg>

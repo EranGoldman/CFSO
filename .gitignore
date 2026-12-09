@@ -1,0 +1,24 @@
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.sass-cache/
+
+# Bundler
+vendor/
+.bundle/
+
+# Gemfile.lock is ignored on purpose. actions/jekyll-build-pages does not
+# install this project's Gemfile; it builds with the github-pages gem.
+# A lockfile made on a different Ruby can also trip that action's bundle check.
+# For a reproducible local install, delete this line and commit Gemfile.lock
+# after you run `bundle lock`.
+Gemfile.lock
+
+# App secrets and local environments
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite
+*.sqlite3
+backups/

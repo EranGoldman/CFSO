@@ -1,0 +1,68 @@
+# Rendered by the official nginx image entrypoint from /etc/nginx/templates.
+# ${CFSO_AUTH_TOKEN} is substituted. Nginx variables such as $uri are left as-is
+# because that entrypoint only replaces environment variables that exist.
+# The unprivileged image listens on 8080. auth_request is fail closed:
+# https://nginx.org/en/docs/http/ngx_http_auth_request_module.html
+
+server {
+    listen 8080;
+    server_name _;
+    root /srv/public;
+    index index.html;
+
+    resolver 127.0.0.11 valid=10s ipv6=off;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Frame-Options DENY always;
+
+    location = /auth-check {
+        internal;
+        set $app_upstream app:8000;
+        proxy_pass http://$app_upstream/auth/check;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Original-URI $cfso_original_uri;
+        proxy_set_header X-CFSO-Auth ${CFSO_AUTH_TOKEN};
+        proxy_set_header Cookie $http_cookie;
+        proxy_set_header Host $host;
+    }
+
+    location ~ ^/(register|login|logout|verify-email|account|students|admin|checkout|webhooks|progress|exam|certs|privacy|terms|refunds|delete-account|export-data|healthz)(/|$) {
+        set $app_upstream app:8000;
+        proxy_pass http://$app_upstream;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Content-Type-Options nosniff;
+    }
+
+    location /lessons/ {
+        set $cfso_original_uri $request_uri;
+        try_files $uri $uri/ $uri/index.html @paid_lesson;
+    }
+
+    location @paid_lesson {
+        set $cfso_original_uri $request_uri;
+        auth_request /auth-check;
+        auth_request_set $auth_status $upstream_status;
+        root /srv/paid;
+        try_files $uri $uri/ $uri/index.html =404;
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options nosniff always;
+        error_page 401 = @please_login;
+        error_page 403 = @not_paid;
+    }
+
+    location @please_login {
+        return 302 /login?next=$request_uri;
+    }
+
+    location @not_paid {
+        return 302 /account?need=paid;
+    }
+
+    location / {
+        try_files $uri $uri/ $uri/index.html =404;
+    }
+}

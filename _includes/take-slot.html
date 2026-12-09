@@ -1,0 +1,18 @@
+{% comment %}
+  Called only from _layouts/lesson.html. Pulls one marker div out of steps_html
+  and leaves the inner HTML in slot_html. Uses include-scope assigns.
+  Marker format must match the div written by the slot includes:
+  <div class="cfso-slot" data-slot="NAME"> ... </div>
+  The inner HTML must not contain a </div>.
+{% endcomment %}
+{%- assign marker = '<div class="cfso-slot" data-slot="' | append: include.name | append: '">' -%}
+{%- assign bits = steps_html | split: marker -%}
+{%- assign bit_count = bits | size -%}
+{%- if bit_count > 1 -%}
+{%- assign tail = bits[1] | split: '</div>' -%}
+{%- assign slot_html = tail[0] -%}
+{%- assign block = marker | append: slot_html | append: '</div>' -%}
+{%- assign steps_html = steps_html | replace: block, '' -%}
+{%- else -%}
+{%- assign slot_html = '' -%}
+{%- endif -%}

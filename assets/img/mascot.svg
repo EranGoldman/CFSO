@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img">
+  <title>Shield robot</title>
+  <path d="M64 6 L112 26 V70 C112 98 90 116 64 124 C38 116 16 98 16 70 V26 Z" fill="#ff8ab4" stroke="#1c1233" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="34" y="42" width="60" height="46" rx="14" fill="#fff6d4" stroke="#1c1233" stroke-width="4"/>
+  <circle cx="52" cy="62" r="7" fill="#1c1233"/>
+  <circle cx="76" cy="62" r="7" fill="#1c1233"/>
+  <circle cx="54" cy="60" r="2.5" fill="#fff"/>
+  <circle cx="78" cy="60" r="2.5" fill="#fff"/>
+  <path d="M50 76 Q64 88 78 76" fill="none" stroke="#1c1233" stroke-width="4" stroke-linecap="round"/>
+  <line x1="64" y1="42" x2="64" y2="24" stroke="#1c1233" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="18" r="7" fill="#ffe56a" stroke="#1c1233" stroke-width="3"/>
+  <path d="M64 96 l8 10 h-16 z" fill="#7a3ff2" stroke="#1c1233" stroke-width="3" stroke-linejoin="round"/>
+</svg>

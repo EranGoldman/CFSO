@@ -1,0 +1,10 @@
+{%- assign rank_name = include.rank | default: "Cadet" -%}
+{%- assign rank_slug = rank_name | downcase -%}
+{%- if rank_slug == "cadet" or rank_slug == "officer" or rank_slug == "chief" -%}
+<span class="badge badge-{{ rank_slug }}">
+  <img src="{{ '/assets/img/badge-' | append: rank_slug | append: '.svg' | relative_url }}" alt="" width="40" height="40">
+  <span>{{ rank_name | escape }}</span>
+</span>
+{%- else -%}
+<span class="badge">{{ rank_name | escape }}</span>
+{%- endif -%}

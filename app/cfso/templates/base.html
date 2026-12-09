@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CFSO{% endblock %} · CFSO</title>
+  <link rel="icon" href="/assets/img/mascot.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img src="/assets/img/mascot.svg" alt="" width="72" height="72">
+      <span class="brand-text">CFSO <small>Chief Family Security Officer</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/">Home</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/parents/">Parents</a></li>
+        {% if current_parent %}
+        <li><a href="/account">Account</a></li>
+        {% if is_admin %}<li><a href="/admin">Operator</a></li>{% endif %}
+        {% else %}
+        <li><a href="/login">Log in</a></li>
+        <li><a href="/register">Register</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <div class="wave" role="separator" aria-hidden="true"></div>
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  <div class="wave" role="separator" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <p>A parent holds this account. A child does not type the password or the card. No trackers.</p>
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/refunds">Refunds</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

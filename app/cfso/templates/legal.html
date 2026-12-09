@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block main %}
+<h1 class="tilt">{{ title }}</h1>
+<p class="box box-warning">The binding {{ title | lower }} text has not been supplied yet. Checkout stays closed until it is.</p>
+{% if kind == "privacy" %}
+<h2>What this server stores today</h2>
+<ul>
+  <li>The parent's email, a password hash, and the time they ticked the guardian box.</li>
+  <li>Student nicknames, and a tick if that nickname may appear on a public certificate.</li>
+  <li>Lesson ticks, exam scores, and certificate ids.</li>
+  <li>Stripe payment ids and whether a payment is paid or refunded. The card number stays at Stripe.</li>
+  <li>Parent emails listed in the server's operator setting can open a private desk with those emails, nicknames, and payment status.</li>
+</ul>
+<p>This list is a description of the software. It is not the final privacy notice. A parent can download it from the account page and can delete the account.</p>
+{% elif kind == "terms" %}
+<p>Arc 1 is free to read. Other chapters open after a parent pays a one-time fee. The fee amount lives in Stripe, not in this page. A child does not enter a card.</p>
+{% else %}
+<p>A refund marks that payment as refunded and closes the paid chapters it opened. The steps and the time limit will be written here before checkout is switched on.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,147 @@
+"""Stripe Checkout. Fulfillment follows Stripe's rule: retrieve the session, unlock only when payment_status is paid."""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+import stripe
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from cfso.config import Settings
+from cfso.models import Purchase, StripeEvent, Student
+
+
+class BillingError(Exception):
+    pass
+
+
+def create_checkout(db: Session, settings: Settings, parent, student: Student | None) -> str:
+    if not settings.legal_ready:
+        raise BillingError("The privacy, terms, and refund pages are not ready yet, so checkout stays closed.")
+    if not settings.payments_configured:
+        raise BillingError("Payments are not switched on yet. The Stripe keys are missing.")
+    if parent.email_verified_at is None:
+        raise BillingError("Verify your email before you pay.")
+    if settings.access_scope == "per_student":
+        if student is None or student.parent_id != parent.id:
+            raise BillingError("Pick a student nickname before you pay. One payment opens the paid chapters for that nickname.")
+    stripe.api_key = settings.stripe_secret_key
+    purchase = Purchase(
+        parent_id=parent.id,
+        student_id=student.id if settings.access_scope == "per_student" and student is not None else None,
+        scope=settings.access_scope,
+        stripe_price_id=settings.stripe_price_id,
+        status="pending",
+    )
+    db.add(purchase)
+    db.flush()
+    # Stripe substitutes this exact token. It must not be passed through str.format.
+    success_url = settings.public_base_url + "/checkout/success?session_id={CHECKOUT_SESSION_ID}"
+    cancel_url = settings.public_base_url + "/account"
+    metadata = {
+        "purchase_id": purchase.id,
+        "parent_id": parent.id,
+        "scope": settings.access_scope,
+    }
+    if purchase.student_id:
+        metadata["student_id"] = purchase.student_id
+    session = stripe.checkout.Session.create(
+        mode="payment",
+        line_items=[{"price": settings.stripe_price_id, "quantity": 1}],
+        success_url=success_url,
+        cancel_url=cancel_url,
+        customer_email=parent.email,
+        client_reference_id=purchase.id,
+        metadata=metadata,
+    )
+    if not session.url:
+        raise BillingError("Stripe did not return a checkout link.")
+    purchase.stripe_checkout_session_id = session.id
+    db.commit()
+    return session.url
+
+
+def _payment_intent_id(remote) -> str | None:
+    intent = getattr(remote, "payment_intent", None)
+    if intent is None:
+        return None
+    if isinstance(intent, str):
+        return intent
+    return getattr(intent, "id", None)
+
+
+def _meta(remote, key: str) -> str | None:
+    metadata = getattr(remote, "metadata", None)
+    if not metadata:
+        return None
+    value = metadata.get(key) if hasattr(metadata, "get") else None
+    return value or None
+
+
+def fulfill_session(db: Session, settings: Settings, session_id: str, commit: bool = True) -> str:
+    """Return paid, unpaid, missing, or refunded. Never unlocks on an unpaid session."""
+    if not session_id or not settings.stripe_secret_key:
+        return "missing"
+    stripe.api_key = settings.stripe_secret_key
+    remote = stripe.checkout.Session.retrieve(session_id, expand=["line_items"])
+    purchase = _find_purchase(db, remote, session_id)
+    if purchase is None:
+        return "missing"
+    if purchase.status == "refunded":
+        return "refunded"
+    if getattr(remote, "payment_status", None) != "paid":
+        return "unpaid"
+    if purchase.status == "paid":
+        return "paid"
+    purchase.status = "paid"
+    purchase.paid_at = datetime.now(timezone.utc)
+    purchase.stripe_checkout_session_id = session_id
+    intent_id = _payment_intent_id(remote)
+    if intent_id:
+        purchase.stripe_payment_intent_id = intent_id
+    if commit:
+        db.commit()
+    return "paid"
+
+
+def _find_purchase(db: Session, remote, session_id: str) -> Purchase | None:
+    purchase_id = _meta(remote, "purchase_id") or getattr(remote, "client_reference_id", None)
+    if purchase_id:
+        found = db.get(Purchase, purchase_id)
+        if found is not None:
+            return found
+    return db.scalar(select(Purchase).where(Purchase.stripe_checkout_session_id == session_id))
+
+
+def mark_refunded(db: Session, payment_intent_id: str | None, commit: bool = True) -> int:
+    if not payment_intent_id:
+        return 0
+    rows = db.scalars(select(Purchase).where(Purchase.stripe_payment_intent_id == payment_intent_id)).all()
+    changed = 0
+    for row in rows:
+        if row.status != "refunded":
+            row.status = "refunded"
+            changed += 1
+    if changed and commit:
+        db.commit()
+    return changed
+
+
+def remember_event(db: Session, event_id: str) -> bool:
+    """False when this event id was already stored."""
+    if db.get(StripeEvent, event_id) is not None:
+        return False
+    db.add(StripeEvent(id=event_id))
+    db.flush()
+    return True
+
+
+def has_unlock(db: Session, parent_id: str, student_id: str | None) -> bool:
+    rows = db.scalars(select(Purchase).where(Purchase.parent_id == parent_id, Purchase.status == "paid")).all()
+    for row in rows:
+        if row.scope == "per_family":
+            return student_id is not None
+        if row.scope == "per_student" and student_id and row.student_id == student_id:
+            return True
+    return False

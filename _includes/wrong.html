@@ -1,0 +1,12 @@
+{%- if include.text -%}
+{%- if page.layout == "lesson" -%}
+<div class="cfso-slot" data-slot="wrong">
+{{ include.text | markdownify | strip }}
+</div>
+{%- else -%}
+<aside class="box box-warning">
+<h2 class="tilt"><span aria-hidden="true">⚡</span> What Could Go Wrong</h2>
+{{ include.text | markdownify }}
+</aside>
+{%- endif -%}
+{%- endif -%}

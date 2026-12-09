@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Operator desk{% endblock %}
+{% block main %}
+<h1 class="tilt">Operator desk</h1>
+<p>This page is private. It lists parent emails, nicknames, and payment status. It does not show passwords or card numbers.</p>
+<ul class="stat-row">
+  <li class="stat"><strong>{{ counts.parents }}</strong><br>parents</li>
+  <li class="stat"><strong>{{ counts.verified }}</strong><br>verified</li>
+  <li class="stat"><strong>{{ counts.students }}</strong><br>nicknames</li>
+  <li class="stat"><strong>{{ counts.paid }}</strong><br>paid</li>
+  <li class="stat"><strong>{{ counts.pending }}</strong><br>pending</li>
+  <li class="stat"><strong>{{ counts.refunded }}</strong><br>refunded</li>
+  <li class="stat"><strong>{{ counts.certificates }}</strong><br>certificates</li>
+  <li class="stat"><strong>{{ counts.exam_passes }}</strong> / {{ counts.exams }}<br>exam passes</li>
+</ul>
+<h2>Switches</h2>
+<ul>
+  <li>Access scope: <code>{{ status.access_scope }}</code></li>
+  <li>Legal text ready: {{ "yes" if status.legal_ready else "no" }}</li>
+  <li>Stripe keys set: {{ "yes" if status.payments_configured else "no" }}</li>
+  <li>Operator addresses: {{ status.operators }}</li>
+  <li>Lessons: {{ status.free_lessons }} free, {{ status.paid_lessons }} paid</li>
+  <li>Exam bank: {{ status.exam_questions }} questions, {{ "open" if status.exam_open else "closed" }}</li>
+</ul>
+<h2>Parents</h2>
+<form method="get" action="/admin">
+  <p><label>Find a parent email<br><input type="text" name="q" value="{{ query }}" maxlength="80"></label></p>
+  <button class="button" type="submit">Find</button>
+</form>
+{% if total > parents|length %}
+<p>Showing {{ parents|length }} of {{ total }}.</p>
+{% endif %}
+{% if parents %}
+<div class="table-wrap">
+<table class="data">
+  <thead>
+    <tr>
+      <th>Email</th>
+      <th>Verified</th>
+      <th>Joined</th>
+      <th>Nicknames</th>
+      <th>Paid</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for parent in parents %}
+    <tr>
+      <td><a href="/admin/parents/{{ parent.id }}">{{ parent.email }}</a></td>
+      <td>{{ "yes" if parent.verified else "no" }}</td>
+      <td>{{ parent.created_on }}</td>
+      <td>{{ parent.students }}</td>
+      <td>{{ parent.paid }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No parent accounts match.</p>
+{% endif %}
+{% endblock %}
