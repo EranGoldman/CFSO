@@ -385,6 +385,10 @@ jobs:
             echo "/opt/cfso.online/.env is missing; refusing to deploy" >&2
             exit 1
           fi
+          if [ ! -d /opt/cfso.online-keys ]; then
+            echo "Create /opt/cfso.online-keys owned by uid 10001 mode 700 before deploy. The Fernet key stays there, not in .env. See docs/cutover.md" >&2
+            exit 1
+          fi
           owner=$(stat -c '%U:%G' .env)
           if [ "$owner" != "deploy:deploy" ]; then
             echo ".env is owned by ${owner}; chown deploy:deploy and chmod 600" >&2
@@ -442,6 +446,23 @@ jobs:
                   missing.append(name + " (shorter than " + str(minimum[name]) + ")")
           if missing:
               print("echo " + shlex.quote("/opt/cfso.online/.env is missing a value for: " + ", ".join(missing)) + " >&2")
+              print("exit 1")
+          # Same names as cfso.secrets.SEALED_NAMES, plus the Fernet key itself.
+          leaked = [
+              name
+              for name in ("STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "SMTP_PASSWORD", "CFSO_FERNET_KEY")
+              if values.get(name, "").strip()
+          ]
+          if leaked:
+              print(
+                  "echo "
+                  + shlex.quote(
+                      "Refusing plaintext secrets in .env: "
+                      + ", ".join(leaked)
+                      + ". Seal them with python -m cfso.secrets. The Fernet key stays in /opt/cfso.online-keys."
+                  )
+                  + " >&2"
+              )
               print("exit 1")
           PY
           )"

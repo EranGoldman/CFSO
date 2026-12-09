@@ -16,6 +16,7 @@ Gemfile.lock
 
 # App secrets and local environments
 .env
+keys/
 .venv/
 __pycache__/
 .pytest_cache/

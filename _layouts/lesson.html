@@ -49,6 +49,14 @@ layout: default
 {%- if quiz_a == blank and page.quiz_answer -%}
   {%- assign quiz_a = page.quiz_answer | markdownify -%}
 {%- endif -%}
+{%- comment -%}
+  Each lesson file includes progress.html, and this layout includes it too.
+  Drop the copy that arrived with the steps so one box remains, after the badge.
+{%- endcomment -%}
+{%- assign progress_bits = steps_html | split: '<section id="progress-save"' -%}
+{%- if progress_bits.size > 1 -%}
+  {%- assign steps_html = progress_bits[0] -%}
+{%- endif -%}
 {%- assign pct = 0 -%}
 {%- if page.part -%}
   {%- assign part_bits = page.part | split: " of " -%}

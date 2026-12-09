@@ -23,7 +23,46 @@ DATABASE_URL=sqlite:////tmp/cfso-dev.db ../.venv/bin/gunicorn --bind 127.0.0.1:5
 
 Load the variables from `.env` into the shell first, or `gunicorn` will refuse to start. On `127.0.0.1` the verification link is shown on the register page because no SMTP host is set. On `https://cfso.online` that link is only emailed.
 
-Checkout stays closed until `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`, and `LEGAL_READY=true` are all set. Leave `LEGAL_READY` false until the privacy, terms, and refund pages have real text.
+Checkout stays closed until the sealed Stripe files, `STRIPE_PRICE_ID`, and `LEGAL_READY=true` are all set. `.env` is for switches and the price id. It must not contain `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SMTP_PASSWORD`, or a Fernet key. A deploy refuses to start if those plaintext names are filled in. Do not commit `.env`.
+
+The Fernet key stays in `/opt/cfso.online-keys`, which is outside the site directory, so a deploy cannot replace it. Create that directory once, before the first sealed secret:
+
+```bash
+sudo mkdir -p /opt/cfso.online-keys
+sudo chown 10001:10001 /opt/cfso.online-keys
+sudo chmod 700 /opt/cfso.online-keys
+```
+
+Then make the Fernet key once, and seal each value with the menu. The prompts do not echo. Nothing you type is written into `.env`.
+
+```bash
+cd /opt/cfso.online
+docker compose run --rm --no-deps --entrypoint python \
+  -v /opt/cfso.online-keys:/keys \
+  app -m cfso.secrets keygen /keys/fernet.key
+docker compose run --rm --no-deps --entrypoint python \
+  -v /opt/cfso.online-keys:/keys \
+  app -m cfso.secrets choose /keys
+```
+
+The menu lists `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, and `SMTP_PASSWORD`. Pick a number, type the value twice, and the sealed file is written next to `fernet.key`. Run `choose` again for the next secret. If that file already exists, the menu asks before it replaces it.
+
+Compose mounts that directory at `/run/secrets` inside the app container, read-only. After the files exist, set these lines in `.env` to the container paths:
+
+```
+CFSO_FERNET_KEY_FILE=/run/secrets/fernet.key
+STRIPE_SECRET_KEY_FILE=/run/secrets/stripe_secret_key
+STRIPE_WEBHOOK_SECRET_FILE=/run/secrets/stripe_webhook_secret
+SMTP_PASSWORD_FILE=/run/secrets/smtp_password
+```
+
+Losing `fernet.key` means those sealed files cannot be opened. Keep a second copy with the age backup identity, on paper, outside the site directory and outside the backup folder.
+
+In the Stripe Dashboard, create a one-time Price and put its id in `STRIPE_PRICE_ID`. That id is not a key. Point a webhook at `https://cfso.online/webhooks/stripe` (use the staging name until DNS moves) for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, and `charge.refunded`. Seal the endpoint's signing secret as `stripe_webhook_secret`, and the secret key as `stripe_secret_key`.
+
+The privacy, terms, and refund pages are `/privacy`, `/terms`, and `/refunds`. Read them, set `CONTACT_EMAIL` to the address parents should write to, then set `LEGAL_READY=true`.
+
+`SECRET_KEY` and `AUTH_INTERNAL_TOKEN` still live in `.env` because the process has to boot before it can open a sealed file. Keep that file mode `600`. They are not Stripe keys and they are not the mailbox password.
 
 `ADMIN_EMAILS` is a comma-separated list of parent emails. Those parents, after they verify and log in, can open `/admin`. Leave it empty and the desk stays closed for everyone.
 

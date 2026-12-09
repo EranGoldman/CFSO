@@ -11,6 +11,13 @@ def _admin_emails() -> frozenset[str]:
     return frozenset(part.strip() for part in raw.split(",") if part.strip())
 
 
+def _sealed(name: str) -> str:
+    from cfso.secrets import read_secret, reject_key_in_environment
+
+    reject_key_in_environment()
+    return read_secret(name)
+
+
 def _flag(name: str, default: bool = False) -> bool:
     raw = os.environ.get(name)
     if raw is None or raw.strip() == "":
@@ -38,6 +45,7 @@ class Settings:
     smtp_ssl: bool
     catalog_path: str
     exam_bank_path: str
+    contact_email: str = ""
     admin_emails: frozenset[str] = frozenset()
     max_students: int = 8
     consent_version: str = "2026-12-09-parent"
@@ -55,19 +63,20 @@ class Settings:
             database_url=os.environ.get("DATABASE_URL", "sqlite:////data/cfso.db"),
             public_base_url=os.environ.get("PUBLIC_BASE_URL", "https://cfso.online").rstrip("/"),
             access_scope=os.environ.get("ACCESS_SCOPE", "per_student").strip(),
-            stripe_secret_key=os.environ.get("STRIPE_SECRET_KEY", ""),
-            stripe_webhook_secret=os.environ.get("STRIPE_WEBHOOK_SECRET", ""),
+            stripe_secret_key=_sealed("STRIPE_SECRET_KEY"),
+            stripe_webhook_secret=_sealed("STRIPE_WEBHOOK_SECRET"),
             stripe_price_id=os.environ.get("STRIPE_PRICE_ID", ""),
             legal_ready=_flag("LEGAL_READY", False),
             smtp_host=os.environ.get("SMTP_HOST", "").strip(),
             smtp_port=smtp_port,
             smtp_user=os.environ.get("SMTP_USER", ""),
-            smtp_password=os.environ.get("SMTP_PASSWORD", ""),
+            smtp_password=_sealed("SMTP_PASSWORD"),
             smtp_from=os.environ.get("SMTP_FROM", "").strip(),
             smtp_tls=_flag("SMTP_TLS", True),
             smtp_ssl=_flag("SMTP_SSL", False),
             catalog_path=os.environ.get("CATALOG_PATH", "").strip(),
             exam_bank_path=os.environ.get("EXAM_BANK_PATH", "").strip(),
+            contact_email=os.environ.get("CONTACT_EMAIL", "").strip(),
             admin_emails=_admin_emails(),
         )
 
@@ -91,6 +100,11 @@ class Settings:
             except ValueError as exc:
                 raise RuntimeError("ADMIN_EMAILS contains an address this server will not use.") from exc
         self.admin_emails = frozenset(cleaned)
+        if self.contact_email:
+            try:
+                self.contact_email = clean_email(self.contact_email)
+            except ValueError as exc:
+                raise RuntimeError("CONTACT_EMAIL is not a usable email address.") from exc
 
     @property
     def cookie_secure(self) -> bool:

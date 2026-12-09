@@ -5,6 +5,8 @@ definition: "A sealed paper envelope a parent opens only when the family is lock
 analogy: "A glass box in the hall. You do not photograph the inside."
 wikipedia: "https://en.wikipedia.org/wiki/Disaster_recovery"
 used_in:
+  - label: "Your CFSO Passport"
+    path: "/lessons/a1-01-passport/"
   - label: "The Break-Glass Envelope"
     path: "/lessons/a1-13-envelope/"
 ---

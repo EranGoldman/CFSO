@@ -160,6 +160,7 @@ def _inject():
         "current_student": _student(parent),
         "is_admin": bool(parent and _settings().is_admin_email(parent.email)),
         "disclaimer": CERT_DISCLAIMER,
+        "contact_email": _settings().contact_email,
     }
 
 

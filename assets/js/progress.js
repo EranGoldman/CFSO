@@ -47,6 +47,7 @@
     });
     pointsLine.textContent = "This lesson: " + points(state) + " points.";
     noteLine.textContent = note;
+    box.dispatchEvent(new CustomEvent("cfso-progress-shown"));
   }
 
   function current() {

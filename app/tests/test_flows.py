@@ -247,6 +247,21 @@ def test_exam_stays_closed(client):
     assert b"not open yet" in page.data
 
 
+def test_legal_pages_state_the_rules(client):
+    privacy = client.get("/privacy")
+    terms = client.get("/terms")
+    refunds = client.get("/refunds")
+    assert privacy.status_code == 200
+    assert terms.status_code == 200
+    assert refunds.status_code == 200
+    assert b"has not been supplied" not in privacy.data
+    assert b"cfso_session" in privacy.data
+    assert b"one-time fee" in terms.data
+    assert b"Aumint.io S.\xc3\xa0 r.l.-S" in terms.data
+    assert b"14 days" in refunds.data
+    assert b"CONTACT_EMAIL" in privacy.data
+
+
 def test_logout_invalidates_session(client, app):
     register_and_login(client)
     token = csrf(client)

@@ -2,20 +2,79 @@
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
 <h1 class="tilt">{{ title }}</h1>
-<p class="box box-warning">The binding {{ title | lower }} text has not been supplied yet. Checkout stays closed until it is.</p>
-{% if kind == "privacy" %}
-<h2>What this server stores today</h2>
-<ul>
-  <li>The parent's email, a password hash, and the time they ticked the guardian box.</li>
-  <li>Student nicknames, and a tick if that nickname may appear on a public certificate.</li>
-  <li>Lesson ticks, exam scores, and certificate ids.</li>
-  <li>Stripe payment ids and whether a payment is paid or refunded. The card number stays at Stripe.</li>
-  <li>Parent emails listed in the server's operator setting can open a private desk with those emails, nicknames, and payment status.</li>
-</ul>
-<p>This list is a description of the software. It is not the final privacy notice. A parent can download it from the account page and can delete the account.</p>
-{% elif kind == "terms" %}
-<p>Arc 1 is free to read. Other chapters open after a parent pays a one-time fee. The fee amount lives in Stripe, not in this page. A child does not enter a card.</p>
+<p class="meta-line">Last updated 2026-12-09.</p>
+<p>These words are the rules for cfso.online. A parent reads them before paying. A child can read them too. The live page is the one that applies. When the words change, the date at the top changes.</p>
+{% if contact_email %}
+<p>Questions and refund requests go to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. Write from the email on the parent account.</p>
 {% else %}
-<p>A refund marks that payment as refunded and closes the paid chapters it opened. The steps and the time limit will be written here before checkout is switched on.</p>
+<p class="box box-warning">This server has not published a contact email yet. The operator sets <code>CONTACT_EMAIL</code> before checkout is switched on.</p>
+{% endif %}
+
+{% if kind == "privacy" %}
+<h2>Who this page is about</h2>
+<p>A parent may register. A child does not get a login and does not type a card. Use a nickname, not the child's full name, school, or email address.</p>
+<p>Aumint.io S.à r.l.-S runs this server and decides what the account stores. This page says what that server stores today.</p>
+
+<h2>What you can read with no account</h2>
+<p>Arc 1 and the public pages need no account. If nobody is logged in, lesson ticks stay in this browser only, under the name <code>cfso.progress.v1</code>. They are not sent to the server. Clearing the browser's site data removes them.</p>
+
+<h2>What the account stores</h2>
+<ul>
+  <li>The parent's email, a hash of the password (not the password itself), and the time they ticked the guardian box, with the version of that box.</li>
+  <li>Whether the email is verified. The verify link is stored as a hash and expires after 48 hours. The server emails that link through the mail server configured on this host. That mail server sees the parent email and the message.</li>
+  <li>Up to 8 student nicknames, and a tick if that nickname may appear on a public certificate.</li>
+  <li>Lesson ticks (done, quick check, mission, parent check), exam scores, and certificate ids.</li>
+  <li>Stripe payment ids, the price id, whether a payment is pending, paid, or refunded, and which nickname it covers. The card number stays at Stripe. This server does not store it.</li>
+  <li>Stripe event ids, so the same payment message is not applied twice.</li>
+  <li>Login tries: the email, whether the try worked, and the time. After 8 failed tries in 15 minutes, login waits. These rows are not removed when you delete the account.</li>
+</ul>
+
+<h2>The cookie</h2>
+<p>A logged-in parent gets one cookie, <code>cfso_session</code>. It keeps the login, the selected nickname, and a form token. It is not used for ads. On the public site it is only sent over HTTPS. It lasts 14 days. Log out to end it. The site sets no other cookies and loads no analytics, ad scripts, or fonts from another server.</p>
+
+<h2>Who else can see it</h2>
+<ul>
+  <li>Stripe, when a parent pays. Stripe receives the parent email and the price, and Stripe processes the card on Stripe's own page. Stripe's privacy page is <a href="https://stripe.com/privacy">stripe.com/privacy</a>.</li>
+  <li>The mail server that sends the verification email.</li>
+  <li>Parent emails listed in the server's operator setting. Those people can open a private desk with parent emails, nicknames, and payment status. The desk does not show passwords or card numbers.</li>
+  <li>Anyone who has a certificate link. The page shows the nickname only when the parent ticked that box. It always says: "{{ disclaimer }}"</li>
+</ul>
+<p>The server may keep an encrypted backup of the database. Deleting the account removes it from the live database. A backup taken earlier can still contain it until that backup file is deleted. There is no automatic expiry for those files in this software.</p>
+<p>The web server in front of the site may keep a short technical log of the address, the time, and the page, so the site can run. This application does not use that log to build a profile.</p>
+
+<h2>What you can do</h2>
+<ul>
+  <li><a href="/export-data">Download my data</a> saves a JSON file of the account, nicknames, ticks, exam scores, certificates, and payments. You need to be logged in.</li>
+  <li>On the nicknames page, turn the public-name tick on or off.</li>
+  <li><a href="/delete-account">Delete this account</a> removes the parent email, the nicknames, the lesson ticks, the exam scores, the certificates, and the payment rows from the live database. A public certificate link stops working. Deleting the account does not refund a payment. Ask for the refund first if you want the fee back. Stripe can still hold the payment record under Stripe's own rules.</li>
+</ul>
+<p>There is no button to change the email or edit a nickname. Delete the account and register again if you need a different email. There is no button to edit a single lesson tick from this page. Open the lesson while that nickname is selected, or delete the account.</p>
+<p>This site does not sell accounts, nicknames, or payment records.</p>
+
+{% elif kind == "terms" %}
+<p>cfso.online is a product of Aumint.io S.à r.l.-S.</p>
+<h2>What you are buying</h2>
+<p>Arc 1 is free to read with no account. Other chapters open after a parent pays a one-time fee. The fee is not a subscription. Nothing renews.</p>
+<p>The amount and the currency are the Stripe Price. They are shown on Stripe's page before you pay. They are not written into this website's files. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
+<p>You must verify the parent email before you pay. With the server switch <code>per_student</code>, one payment opens the paid chapters for one nickname. With <code>per_family</code>, one payment covers every nickname on the account. The account page shows which switch this server is using. An account holds up to 8 nicknames.</p>
+<p>Paid chapters open when Stripe confirms the payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed.</p>
+
+<h2>What this is not</h2>
+<p>The lessons are a family learning blog. They are not school, not legal advice, and not a professional IT service. A certificate is a learning certificate from this blog, not an official qualification. The site does not use the words "accredited" or "official certification".</p>
+<p>A parent is the co-pilot. You approve anything that changes the house, spends money, or could lock the family out. Lessons can go out of date. Read the date on the lesson before you follow it. Do not type a home address, a school name, a password, a recovery code, or a real network address into a lesson.</p>
+<p>Use the lessons on machines your family may change, with the people in the house told when a lesson looks at the home network. Do not use them to break into someone else's computer, account, or network.</p>
+<p>The exam is a paid page. It stays closed until the question bank has at least 80 questions. The exam page says when it is still closed.</p>
+
+<h2>Your account</h2>
+<p>You are the parent or legal guardian when you tick the box on the register page. You choose the password. Your child does not inherit it. You can download the account data and you can delete the account. Deleting the account does not, by itself, send the fee back. The <a href="/refunds">refunds</a> page says how to ask.</p>
+<p>The pay button appears only when the Stripe keys are set and these pages are marked ready on the server. The operator can close checkout again by turning that switch off.</p>
+
+{% else %}
+<h2>How a refund works</h2>
+<p>The fee is paid once. You can ask for the whole fee back for 14 days after you pay. Write to the contact email on this page, from the parent email on the account, and include the date you paid and the nickname the payment was for.</p>
+<p>Aumint.io S.à r.l.-S refunds the payment in Stripe. This site has no refund button of its own. When Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free. Nicknames, lesson ticks, and certificates stay until you delete the account.</p>
+<p>After 14 days the operator may still refund. If they do, the same close happens. There is no automatic refund, and there is no partial refund in these rules.</p>
+<p>Deleting the account does not refund the card. Ask for the refund first if you want the money back. The card number never lands on this server. Stripe is where the refund is sent.</p>
+<p>If the pay button was closed, or you left Stripe's page before paying, there is no charge to refund.</p>
 {% endif %}
 {% endblock %}

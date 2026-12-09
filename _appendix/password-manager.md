@@ -5,6 +5,8 @@ definition: "A locked key ring for logins. The parent holds the master password.
 analogy: "A key ring with one lock."
 wikipedia: "https://en.wikipedia.org/wiki/Password_manager"
 used_in:
+  - label: "Passwords That Don't Suck"
+    path: "/lessons/a1-02-passwords/"
   - label: "The Family Vault"
     path: "/lessons/a1-03-family-vault/"
 ---

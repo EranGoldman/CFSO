@@ -19,6 +19,8 @@ services:
     volumes:
       - ./data:/data
       - ./output/catalog/catalog.json:/opt/cfso/cfso/data/catalog.json:ro
+      # Host directory of the Fernet key and sealed files. Not the site tree.
+      - ${CFSO_KEYS_DIR:-/opt/cfso.online-keys}:/run/secrets:ro
     networks:
       - cfso_internal
     expose:

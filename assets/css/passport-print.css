@@ -1,0 +1,48 @@
+/* Lesson 1 print sheet. Loaded only on the passport layout. */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .wave,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  main {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .builder-grid {
+    display: block;
+  }
+
+  #cadet-certificate {
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border: 8px solid #ff8ab4;
+    outline: 3px solid #1c1233;
+    outline-offset: -14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

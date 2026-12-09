@@ -1,5 +1,6 @@
 # Arc 1. Become the CFSO. Cadet lessons. points 10. order 101-118.
 
+# Hand-built page: _lessons/a1-01-passport.md and _layouts/passport.html.
 add(dict(
     slug="a1-01-passport",
     title="Your CFSO Passport",
@@ -28,6 +29,7 @@ add(dict(
 """,
 ))
 
+# Hand-built page: _lessons/a1-02-passwords.md and _layouts/passwords.html.
 add(dict(
     slug="a1-02-passwords",
     title="Passwords That Don't Suck",
