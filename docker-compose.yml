@@ -69,7 +69,7 @@ services:
     command:
       - /bin/sh
       - -c
-      - apk add --no-cache dnsmasq && exec dnsmasq --keep-in-foreground --no-resolv --no-hosts --server=127.0.0.11 --listen-address=0.0.0.0 --port=53
+      - "apk add --no-cache socat && { socat TCP4-LISTEN:53,fork,reuseaddr TCP4:127.0.0.11:53 & exec socat UDP4-RECVFROM:53,fork,reuseaddr UDP4-SENDTO:127.0.0.11:53; }"
     networks:
       - cfso_internal
     ports:

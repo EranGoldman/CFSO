@@ -76,6 +76,99 @@ elif [ -e "$enabled" ]; then
 fi
 
 mkdir -p "$webroot" /etc/nginx/sites-available /etc/nginx/sites-enabled
+
+# An explicit "listen 167.99.40.99:443" socket is chosen before "listen 443".
+# Copy those address-specific lines from the other enabled sites so this
+# vhost is on the same socket. Do not invent an address no other site uses,
+# and do not edit those other files.
+listen_lines=$(python3 - <<'PY'
+import re
+from pathlib import Path
+
+enabled = Path("/etc/nginx/sites-enabled")
+ours = Path("/etc/nginx/sites-available/cfso.online")
+try:
+    ours_real = ours.resolve()
+except FileNotFoundError:
+    ours_real = ours
+
+listen_re = re.compile(r"^listen\s+(.+);$")
+seen = set()
+extra_80 = []
+extra_443 = []
+
+def split_listen(body):
+    bits = body.split()
+    if not bits:
+        return None
+    token = bits[0]
+    flags = [flag for flag in bits[1:] if flag != "default_server"]
+    if token.startswith("["):
+        end = token.find("]")
+        if end < 0:
+            return None
+        host = token[1:end]
+        rest = token[end + 1:]
+        if not rest.startswith(":"):
+            return None
+        port = rest[1:]
+        specific = host not in ("", "::")
+        shown = token
+    elif ":" in token:
+        host, port = token.rsplit(":", 1)
+        specific = True
+        shown = token
+    elif token.isdigit():
+        port = token
+        specific = False
+        shown = token
+    else:
+        return None
+    if not port.isdigit() or port not in ("80", "443"):
+        return None
+    if not specific:
+        return None
+    rebuilt = " ".join([shown, *flags])
+    return port, rebuilt
+
+if enabled.is_dir():
+    for path in sorted(enabled.iterdir()):
+        try:
+            target = path.resolve()
+            if target == ours_real:
+                continue
+            text = target.read_text(errors="replace")
+        except OSError:
+            continue
+        for raw in text.splitlines():
+            body = raw.split("#", 1)[0].strip()
+            match = listen_re.match(body)
+            if match is None:
+                continue
+            parsed = split_listen(match.group(1).strip())
+            if parsed is None or parsed[1] in seen:
+                continue
+            seen.add(parsed[1])
+            if parsed[0] == "80":
+                extra_80.append(parsed[1])
+            else:
+                extra_443.append(parsed[1])
+
+def block(base, extra):
+    lines = [f"    listen {item};" for item in base]
+    lines.extend(f"    listen {item};" for item in extra)
+    return "\n".join(lines)
+
+print(block(["80", "[::]:80"], extra_80))
+print("---CFSO-HTTPS---")
+print(block(["443 ssl", "[::]:443 ssl"], extra_443))
+PY
+)
+http_listen=${listen_lines%%---CFSO-HTTPS---*}
+https_listen=${listen_lines#*---CFSO-HTTPS---}
+http_listen=$(printf '%s\n' "$http_listen" | sed '/^$/d')
+https_listen=$(printf '%s\n' "$https_listen" | sed '/^$/d')
+
 backup=""
 if [ -f "$avail" ]; then
   backup=$(mktemp)
@@ -89,11 +182,25 @@ restore() {
   fi
 }
 
+apply_listens() {
+  CFSO_AVAIL="$avail" CFSO_HTTP="$http_listen" CFSO_HTTPS="$https_listen" python3 - <<'PY'
+import os
+from pathlib import Path
+
+path = Path(os.environ["CFSO_AVAIL"])
+text = path.read_text()
+text = text.replace("__CFSO_LISTEN_HTTP__", os.environ["CFSO_HTTP"])
+text = text.replace("__CFSO_LISTEN_HTTPS__", os.environ["CFSO_HTTPS"])
+if "__CFSO_LISTEN_" in text:
+    raise SystemExit("listen placeholder was not filled")
+path.write_text(text)
+PY
+}
+
 write_http() {
   cat > "$avail" <<'EOF'
 server {
-    listen 80;
-    listen [::]:80;
+__CFSO_LISTEN_HTTP__
     server_name cfso.online;
 
     access_log /var/log/nginx/cfso.online.access.log;
@@ -116,13 +223,13 @@ server {
     }
 }
 EOF
+  apply_listens
 }
 
 write_https() {
   cat > "$avail" <<'EOF'
 server {
-    listen 80;
-    listen [::]:80;
+__CFSO_LISTEN_HTTP__
     server_name cfso.online;
 
     access_log /var/log/nginx/cfso.online.access.log;
@@ -139,8 +246,7 @@ server {
 }
 
 server {
-    listen 443 ssl;
-    listen [::]:443 ssl;
+__CFSO_LISTEN_HTTPS__
     server_name cfso.online;
 
     ssl_certificate /etc/letsencrypt/live/cfso.online/fullchain.pem;
@@ -163,6 +269,7 @@ server {
     }
 }
 EOF
+  apply_listens
 }
 
 write_http
@@ -201,9 +308,27 @@ if ! nginx -t; then
 fi
 systemctl reload nginx
 
-https_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 --max-time 15 "https://${domain}/healthz" || true)
+https_err=$(mktemp)
+https_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 --max-time 15 "https://${domain}/healthz" 2>"$https_err" || true)
 if [ "$https_code" != "200" ]; then
+  cat "$https_err" >&2
   echo "https://${domain}/healthz returned ${https_code}." >&2
   exit 1
 fi
+rm -f "$https_err"
+python3 - "$domain" <<'PY'
+import socket
+import ssl
+import sys
+
+host = sys.argv[1]
+context = ssl.create_default_context()
+with socket.create_connection((host, 443), timeout=15) as sock:
+    with context.wrap_socket(sock, server_hostname=host) as tls:
+        cert = tls.getpeercert()
+names = [value for kind, value in cert.get("subjectAltName", ()) if kind == "DNS"]
+if host not in names:
+    sys.exit("certificate for " + host + " lists: " + ", ".join(names))
+print("certificate lists " + host)
+PY
 echo "HTTPS is on. https://${domain}/healthz returned 200."
