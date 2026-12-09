@@ -1,6 +1,6 @@
 # Cutover notes for cfso.online
 
-The stack runs beside swoofli in its own directory and its own Compose project. Host nginx keeps 80 and 443. This file binds only `127.0.0.1:8003`.
+The stack runs beside swoofli in its own directory and its own Compose project. Host nginx keeps 80 and 443 and proxies to the Docker name `cfso-web`.
 
 ## Try it on this computer
 
@@ -34,10 +34,10 @@ Checkout stays closed until `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIP
 3. A push to `main` runs `.github/workflows/deploy.yml`. It builds the lessons and starts `app` and `web` in the `cfso` project. Check from the server:
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' --max-redirs 0 --max-time 5 http://127.0.0.1:8003/healthz
+docker compose exec -T app python -c "import urllib.request; urllib.request.urlopen('http://cfso-web:8080/healthz', timeout=5)"
 ```
 
-4. Add a new host-nginx vhost for `cfso.online` that proxies to `http://127.0.0.1:8003`. Do not edit the swoofli, changr, or gsaq vhosts.
+4. Run `deploy/nginx/setup-cfso-online.sh` as root. It adds only the `cfso.online` vhost. Do not edit the swoofli, changr, or gsaq vhosts.
 5. Paid lesson URLs must return 401 or 403 when you are logged out, and the home page must still load if you stop the `app` container. That is the fail-closed check.
 6. Take one backup and run the restore drill in `docs/restore-drill.md` before you send any parent to the new host.
 7. When the staging name looks right, point DNS for `cfso.online` at this VPS.

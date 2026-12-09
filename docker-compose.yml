@@ -1,8 +1,8 @@
 # Compose project name: cfso
 # Copy .env.example to .env before the first start.
-# Host nginx on changr.eu owns 80 and 443. This file publishes only
-# 127.0.0.1:8003. Swoofli already uses 127.0.0.1:8002, gsaq uses 8000,
-# and changr uses 5000. Do not join another compose project's network.
+# Host nginx on changr.eu owns 80 and 443. This file publishes no site port.
+# Host nginx reaches the site by the Docker name cfso-web on cfso_internal.
+# Do not join another compose project's network.
 
 name: cfso
 
@@ -37,6 +37,7 @@ services:
 
   web:
     image: nginx/nginx-unprivileged:stable
+    container_name: cfso-web
     depends_on:
       app:
         condition: service_healthy
@@ -53,13 +54,28 @@ services:
       - ./output/paid:/srv/paid:ro
     networks:
       - cfso_internal
-    ports:
-      - "127.0.0.1:8003:8080"
     expose:
       - "8080"
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+
+  # Host nginx cannot see Docker DNS. This forwards only the name cfso-web.
+  # docker compose up -d dns
+  dns:
+    profiles: ["edge"]
+    image: alpine:3
+    container_name: cfso-dns
+    command:
+      - /bin/sh
+      - -c
+      - apk add --no-cache dnsmasq && exec dnsmasq --keep-in-foreground --no-resolv --no-hosts --server=127.0.0.11 --listen-address=0.0.0.0 --port=53
+    networks:
+      - cfso_internal
+    ports:
+      - "127.0.0.1:5353:53/udp"
+      - "127.0.0.1:5353:53/tcp"
+    restart: unless-stopped
 
   # One-shot encrypted backup. Does not stay running.
   # docker compose --profile backup run --rm backup

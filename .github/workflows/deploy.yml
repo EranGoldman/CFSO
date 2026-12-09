@@ -1,5 +1,5 @@
 # Deploy CFSO beside the other stacks on changr.eu.
-# Directory /opt/cfso.online, Compose project cfso, host port 127.0.0.1:8003 only.
+# Directory /opt/cfso.online, Compose project cfso. Host nginx uses the name cfso-web.
 # Does not edit host nginx or any other project's containers.
 #
 # The droplet firewall allows SSH only from listed addresses. This job adds
@@ -60,7 +60,7 @@ jobs:
           text = Path("docker-compose.yml").read_text()
           if "unless-stopped" not in text:
               sys.exit("restart policy unless-stopped is missing")
-          allowed = "127.0.0.1:8003:8080"
+          allowed = {"127.0.0.1:5353:53/udp", "127.0.0.1:5353:53/tcp"}
           found = []
           for raw in text.splitlines():
               item = raw.strip()
@@ -69,8 +69,10 @@ jobs:
               item = item[1:].strip().strip("'\"")
               if re.fullmatch(r"(?:[\d.]+:)?(\d+):\d+(?:/[A-Za-z]+)?", item):
                   found.append(item)
-          if found != [allowed]:
-              sys.exit("only host port allowed is " + allowed + ", found: " + ", ".join(found))
+          if set(found) != allowed:
+              sys.exit("only host ports allowed are the loopback DNS resolver, found: " + ", ".join(found))
+          if "container_name: cfso-web" not in text:
+              sys.exit("web container must be named cfso-web")
           for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
               if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
                   sys.exit("refusing host port " + blocked)
@@ -445,7 +447,7 @@ jobs:
           text = Path("docker-compose.yml").read_text()
           if "unless-stopped" not in text:
               sys.exit("restart policy unless-stopped is missing")
-          allowed = "127.0.0.1:8003:8080"
+          allowed = {"127.0.0.1:5353:53/udp", "127.0.0.1:5353:53/tcp"}
           found = []
           for raw in text.splitlines():
               item = raw.strip()
@@ -454,8 +456,10 @@ jobs:
               item = item[1:].strip().strip("'\"")
               if re.fullmatch(r"(?:[\d.]+:)?(\d+):\d+(?:/[A-Za-z]+)?", item):
                   found.append(item)
-          if found != [allowed]:
-              sys.exit("only host port allowed is " + allowed + ", found: " + ", ".join(found))
+          if set(found) != allowed:
+              sys.exit("only host ports allowed are the loopback DNS resolver, found: " + ", ".join(found))
+          if "container_name: cfso-web" not in text:
+              sys.exit("web container must be named cfso-web")
           for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
               if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
                   sys.exit("refusing host port " + blocked)
@@ -473,17 +477,15 @@ jobs:
           if ! compose --profile build run --rm --build jekyll-build; then
             exit 1
           fi
-          if ! compose up -d --build app web; then
+          if ! compose --profile edge up -d --build app web dns; then
             compose ps -a || true
             exit 1
           fi
           ok=0
-          code=000
           i=0
           while [ "$i" -lt 36 ]; do
             i=$((i + 1))
-            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 --max-time 5 http://127.0.0.1:8003/healthz || true)
-            if [ "$code" = "200" ]; then
+            if compose exec -T app python -c "import urllib.request; urllib.request.urlopen('http://cfso-web:8080/healthz', timeout=5)"; then
               ok=1
               break
             fi
@@ -492,7 +494,7 @@ jobs:
           echo "compose status:"
           compose ps -a
           if [ "$ok" != 1 ]; then
-            echo "health check failed: HTTP ${code}" >&2
+            echo "health check failed for http://cfso-web:8080/healthz" >&2
             exit 1
           fi
           python3 - <<'PY'
@@ -521,13 +523,19 @@ jobs:
               service = labels.get("com.docker.compose.service", "")
               bindings = meta["HostConfig"].get("PortBindings") or {}
               if service == "web":
-                  expected = {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8003"}]}
-                  if bindings != expected:
-                      sys.exit(f"web port bindings are {bindings}")
+                  if bindings:
+                      sys.exit(f"web publishes host ports: {bindings}")
                   policy = meta["HostConfig"]["RestartPolicy"]["Name"]
                   if policy != "unless-stopped":
                       sys.exit(f"web restart policy is {policy}")
                   web_ok = True
+              elif service == "dns":
+                  expected = {
+                      "53/udp": [{"HostIp": "127.0.0.1", "HostPort": "5353"}],
+                      "53/tcp": [{"HostIp": "127.0.0.1", "HostPort": "5353"}],
+                  }
+                  if bindings != expected:
+                      sys.exit(f"dns port bindings are {bindings}")
               elif bindings:
                   sys.exit(f"{service} publishes host ports: {bindings}")
           if not web_ok:

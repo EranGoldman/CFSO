@@ -1,4 +1,4 @@
-# Local only. The VPS file binds 127.0.0.1:8003. This adds 127.0.0.1:8080.
+# Local only. The VPS web container publishes no host port. This adds 127.0.0.1:8080.
 # Use: docker compose -f docker-compose.yml -f compose.local.yml up
 services:
   web:
