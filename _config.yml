@@ -63,17 +63,19 @@ exclude:
   - README.md
   - Gemfile
   - Gemfile.lock
-  - vendor
-  - .bundle
+  # Trailing slash is required. Jekyll treats "app" as a path prefix, so it
+  # also drops _layouts/appendix.html and the appendix/ index.
+  - vendor/
+  - .bundle/
   - "*.sh"
-  - app
-  - deploy
-  - docs
-  - scripts
+  - app/
+  - deploy/
+  - docs/
+  - scripts/
   - docker-compose.yml
   - compose.local.yml
   - pytest.ini
   - .env
   - .env.example
-  - .venv
-  - backups
+  - .venv/
+  - backups/

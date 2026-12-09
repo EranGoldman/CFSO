@@ -1,18 +1,19 @@
 from __future__ import annotations
 
-from datetime import timedelta
-
-from flask import Flask
-
-from cfso.catalog import load_catalog
-from cfso.config import Settings
-from cfso.db import Session, init_engine
-from cfso.exam import load_bank
-from cfso.mailer import build_mailer
-from cfso.web import bp
-
 
 def create_app(overrides: dict | None = None) -> Flask:
+    # Imported here so `cfso.catalog` can load in the Jekyll image, which has no Flask.
+    from datetime import timedelta
+
+    from flask import Flask
+
+    from cfso.catalog import load_catalog
+    from cfso.config import Settings
+    from cfso.db import Session, init_engine
+    from cfso.exam import load_bank
+    from cfso.mailer import build_mailer
+    from cfso.web import bp
+
     settings = Settings.from_env()
     for key, value in (overrides or {}).items():
         if not hasattr(settings, key):
