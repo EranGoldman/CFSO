@@ -74,6 +74,11 @@ jobs:
           for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
               if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
                   sys.exit("refusing host port " + blocked)
+          if re.search(r"(?m)^volumes:\s*$", text):
+              sys.exit("named volumes live outside /opt/cfso.online")
+          for needle in ("./data:/data", "./output/public:", "./output/paid:"):
+              if needle not in text:
+                  sys.exit("missing project path " + needle)
           PY
 
       - name: Unit tests
@@ -330,9 +335,15 @@ jobs:
           rsync -az --delete --itemize-changes \
             --filter 'protect .env' \
             --filter 'protect backups/***' \
+            --filter 'protect output/***' \
+            --filter 'protect data/***' \
             --exclude '.env' \
             --exclude 'backups/' \
             --exclude 'backups/***' \
+            --exclude 'output/' \
+            --exclude 'output/***' \
+            --exclude 'data/' \
+            --exclude 'data/***' \
             --exclude '.git/' \
             --exclude '.git/***' \
             --exclude '__pycache__/' \
@@ -448,7 +459,16 @@ jobs:
           for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
               if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
                   sys.exit("refusing host port " + blocked)
+          if re.search(r"(?m)^volumes:\s*$", text):
+              sys.exit("named volumes live outside /opt/cfso.online")
+          for needle in ("./data:/data", "./output/public:", "./output/paid:"):
+              if needle not in text:
+                  sys.exit("missing project path " + needle)
           PY
+          # Keep the built site and the database inside this directory.
+          mkdir -p output/public output/paid output/catalog data backups
+          # The app user is uid 10001. This directory has to be writable by that uid.
+          chmod 1777 data
           # This project's app and web only. Other Compose projects stay up.
           if ! compose --profile build run --rm --build jekyll-build; then
             exit 1

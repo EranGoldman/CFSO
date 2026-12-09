@@ -11,11 +11,14 @@ services:
     build: ./app
     image: cfso-app
     env_file: .env
+    environment:
+      CATALOG_PATH: /opt/cfso/cfso/data/catalog.json
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
     volumes:
-      - cfso-data:/data
+      - ./data:/data
+      - ./output/catalog/catalog.json:/opt/cfso/cfso/data/catalog.json:ro
     networks:
       - cfso_internal
     expose:
@@ -46,8 +49,8 @@ services:
       - /var/cache/nginx:mode=1777
     volumes:
       - ./deploy/web/default.conf.template:/etc/nginx/templates/default.conf.template:ro
-      - cfso-public:/srv/public:ro
-      - cfso-paid:/srv/paid:ro
+      - ./output/public:/srv/public:ro
+      - ./output/paid:/srv/paid:ro
     networks:
       - cfso_internal
     ports:
@@ -69,7 +72,7 @@ services:
       - /tmp:size=64m,mode=1777
     user: "10001:10001"
     volumes:
-      - cfso-data:/data:ro
+      - ./data:/data:ro
       - ${BACKUP_DIR:-./backups}:/backups
     networks:
       - cfso_internal
@@ -85,7 +88,7 @@ services:
       - /tmp:size=64m,mode=1777
     user: "10001:10001"
     volumes:
-      - cfso-data:/data:ro
+      - ./data:/data:ro
       - ${BACKUP_DIR:-./backups}:/backups
     networks:
       - cfso_internal
@@ -101,17 +104,8 @@ services:
       dockerfile: deploy/jekyll/Dockerfile
     volumes:
       - ./:/site
-      - cfso-public:/output/public
-      - cfso-paid:/output/paid
-      - cfso-catalog:/output/catalog
     working_dir: /site
 
 networks:
   cfso_internal:
     name: cfso_internal
-
-volumes:
-  cfso-data:
-  cfso-public:
-  cfso-paid:
-  cfso-catalog:

@@ -79,3 +79,5 @@ exclude:
   - .env.example
   - .venv/
   - backups/
+  - output/
+  - data/
