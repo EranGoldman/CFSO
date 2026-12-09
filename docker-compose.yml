@@ -1,8 +1,8 @@
 # Compose project name: cfso
 # Copy .env.example to .env before the first start.
-# This file publishes no host ports. TLS stays on the proxy that already
-# serves changr.eu. Do not attach this project to that proxy until the
-# network name below is filled in from the live host.
+# Host nginx on changr.eu owns 80 and 443. This file publishes only
+# 127.0.0.1:8003. Swoofli already uses 127.0.0.1:8002, gsaq uses 8000,
+# and changr uses 5000. Do not join another compose project's network.
 
 name: cfso
 
@@ -50,6 +50,8 @@ services:
       - cfso-paid:/srv/paid:ro
     networks:
       - cfso_internal
+    ports:
+      - "127.0.0.1:8003:8080"
     expose:
       - "8080"
     restart: unless-stopped
@@ -107,20 +109,6 @@ services:
 networks:
   cfso_internal:
     name: cfso_internal
-
-  # PROXY INTEGRATION — unwired on purpose.
-  # 1. On the VPS, find the network the existing proxy already uses
-  #    (docker network ls, then the changr compose file).
-  # 2. Replace REPLACE_WITH_PROXY_NETWORK and uncomment the block.
-  # 3. Add `proxy` under web.networks, and only under web.
-  # 4. If the proxy is Traefik, add its labels on web. If it is Caddy or
-  #    nginx on the host, add a vhost that reverse-proxies to web:8080
-  #    on this network. Do not publish 80 or 443 from this file.
-  # 5. Leave changr.eu's service, ports, and certificates alone.
-  #
-  # proxy:
-  #   external: true
-  #   name: REPLACE_WITH_PROXY_NETWORK
 
 volumes:
   cfso-data:

@@ -1,6 +1,6 @@
 # Cutover notes for cfso.online
 
-GitHub Pages keeps serving https://cfso.online until you change DNS. This stack does not publish host ports and does not attach to the proxy that serves changr.eu. Fill in the proxy block in `docker-compose.yml` only after you have read the live changr compose file.
+The stack runs beside swoofli in its own directory and its own Compose project. Host nginx keeps 80 and 443. This file binds only `127.0.0.1:8003`.
 
 ## Try it on this computer
 
@@ -29,24 +29,17 @@ Checkout stays closed until `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIP
 
 ## On the VPS
 
-1. Leave the changr.eu containers, ports, and certificates as they are.
-2. Copy this project beside it. Copy `.env.example` to `.env` and fill the secrets. `PUBLIC_BASE_URL` is `https://cfso.online` only after DNS moves. Until then use the staging name.
-3. Build the lessons into the public and paid volumes:
+1. Leave swoofli, changr, gsaq, and the host nginx vhosts as they are. Do not join their Compose networks.
+2. Use `/opt/cfso.online` only. Copy `.env.example` to `.env` and fill the secrets. `PUBLIC_BASE_URL` is `https://cfso.online` only after DNS moves. Until then use the staging name.
+3. A push to `main` runs `.github/workflows/deploy.yml`. It builds the lessons and starts `app` and `web` in the `cfso` project. Check from the server:
 
 ```bash
-docker compose --profile build run --rm jekyll-build
+curl -sS -o /dev/null -w '%{http_code}\n' --max-redirs 0 --max-time 5 http://127.0.0.1:8003/healthz
 ```
 
-4. Start the app and the static server. They listen on the `cfso_internal` network only.
-
-```bash
-docker compose up -d app web
-```
-
-5. Point the existing proxy at `web:8080` on a shared external network. Uncomment the proxy block in `docker-compose.yml` and set the network name you found on the host. Reload the proxy config. Do not add a host port.
-6. Paid lesson URLs must return 401 or 403 when you are logged out, and the home page must still load if you stop the `app` container. That is the fail-closed check.
-7. Take one backup and run the restore drill in `docs/restore-drill.md` before you send any parent to the new host.
-8. When the staging name looks right, change the DNS for `cfso.online` from GitHub Pages to the VPS. The `CNAME` file can stay until Pages is turned off, so you can switch DNS back.
-9. After DNS moves, turn off the GitHub Pages workflow or the site will fight the new host for the same name.
+4. Add a new host-nginx vhost for `cfso.online` that proxies to `http://127.0.0.1:8003`. Do not edit the swoofli, changr, or gsaq vhosts.
+5. Paid lesson URLs must return 401 or 403 when you are logged out, and the home page must still load if you stop the `app` container. That is the fail-closed check.
+6. Take one backup and run the restore drill in `docs/restore-drill.md` before you send any parent to the new host.
+7. When the staging name looks right, point DNS for `cfso.online` at this VPS.
 
 The price the parent pays is the Stripe Price in `STRIPE_PRICE_ID`. It is not written in this repository.

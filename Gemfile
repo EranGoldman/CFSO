@@ -3,8 +3,7 @@
 source "https://rubygems.org"
 
 # Local preview: Jekyll 4.x (`~> 4.3` means >= 4.3 and < 5.0).
-# The GitHub Actions workflow does not install this file. See the note at
-# the top of .github/workflows/pages.yml and of the scaffold script.
+# The VPS image in deploy/jekyll/Dockerfile installs this file.
 gem "jekyll", "~> 4.3"
 
 group :jekyll_plugins do

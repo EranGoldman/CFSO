@@ -1,0 +1,382 @@
+# Deploy CFSO beside the other stacks on changr.eu.
+# Directory /opt/cfso.online, Compose project cfso, host port 127.0.0.1:8003 only.
+# Does not edit host nginx or any other project's containers.
+#
+# ponytail: no DigitalOcean token and no firewall id. Those two exist in the
+# swoofli workflow only to allow one GitHub runner address through the droplet
+# firewall and delete that rule afterwards. This job SSHs as deploy and stops
+# if SSH is refused, so it cannot change a container it cannot reach.
+# Ceiling: a firewall that drops the runner IP blocks the deploy. Upgrade path
+# is to copy swoofli's firewall helper back. Secrets: DEPLOY_SSH_KEY and
+# DEPLOY_KNOWN_HOSTS. Host, user, and port 22 are fixed.
+
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cfso-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements-dev.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r app/requirements-dev.txt
+
+      - name: Syntax
+        run: |
+          python -m compileall -q app scripts
+          sh -n app/entrypoint.sh deploy/jekyll/entrypoint.sh deploy/backup/*.sh
+
+      - name: Lint
+        run: python -m tabnanny app scripts
+
+      - name: Compose ports
+        run: |
+          python - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          text = Path("docker-compose.yml").read_text()
+          if "unless-stopped" not in text:
+              sys.exit("restart policy unless-stopped is missing")
+          allowed = "127.0.0.1:8003:8080"
+          found = []
+          for raw in text.splitlines():
+              item = raw.strip()
+              if not item.startswith("-"):
+                  continue
+              item = item[1:].strip().strip("'\"")
+              if re.fullmatch(r"(?:[\d.]+:)?(\d+):\d+(?:/[A-Za-z]+)?", item):
+                  found.append(item)
+          if found != [allowed]:
+              sys.exit("only host port allowed is " + allowed + ", found: " + ", ".join(found))
+          for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
+              if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
+                  sys.exit("refusing host port " + blocked)
+          PY
+
+      - name: Unit tests
+        run: python -m pytest
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: deploy
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Deploy
+        shell: bash
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+
+          if [ -z "${DEPLOY_SSH_KEY}" ] || ! printf '%s' "$DEPLOY_SSH_KEY" | grep -q "PRIVATE KEY"; then
+            echo "DEPLOY_SSH_KEY is not a private key" >&2
+            exit 1
+          fi
+          if [ -z "${DEPLOY_KNOWN_HOSTS}" ]; then
+            echo "DEPLOY_KNOWN_HOSTS is empty" >&2
+            exit 1
+          fi
+
+          stage=$(mktemp -d)
+          keyfile=$(mktemp)
+          known=$(mktemp)
+          cleanup() {
+            status=$?
+            rm -rf "$stage" "$keyfile" "$known"
+            exit "$status"
+          }
+          trap cleanup EXIT
+
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$keyfile"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$known"
+          chmod 600 "$keyfile" "$known"
+          if ! ssh-keygen -F "changr.eu" -f "$known" >/dev/null; then
+            echo "DEPLOY_KNOWN_HOSTS has no entry for changr.eu" >&2
+            exit 1
+          fi
+
+          ssh_base=(
+            ssh
+            -i "$keyfile"
+            -p 22
+            -o IdentitiesOnly=yes
+            -o PasswordAuthentication=no
+            -o KbdInteractiveAuthentication=no
+            -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$known"
+            -o ConnectTimeout=20
+            -o ServerAliveInterval=30
+            -o ServerAliveCountMax=20
+            -o BatchMode=yes
+          )
+          ready=0
+          attempt=0
+          while [ "$attempt" -lt 10 ]; do
+            attempt=$((attempt + 1))
+            if "${ssh_base[@]}" deploy@changr.eu true; then
+              ready=1
+              break
+            fi
+            sleep 3
+          done
+          if [ "$ready" != 1 ]; then
+            echo "ssh to changr.eu on port 22 failed" >&2
+            exit 1
+          fi
+
+          "${ssh_base[@]}" deploy@changr.eu mkdir -p -- /opt/cfso.online
+          cp -a \
+            docker-compose.yml \
+            Gemfile \
+            .env.example \
+            _config.yml \
+            _config.docker.yml \
+            404.html \
+            about.md \
+            index.md \
+            parents.md \
+            iso-27001.md \
+            arc-2-help.md \
+            arc-3-help.md \
+            arc-4-help.md \
+            arc-5-help.md \
+            arc-6-help.md \
+            README.md \
+            app \
+            deploy \
+            scripts \
+            docs \
+            assets \
+            appendix \
+            roadmap \
+            side-quests \
+            _appendix \
+            _includes \
+            _layouts \
+            _lessons \
+            "$stage/"
+          rsh=$(printf '%s -i %q -p 22 -o IdentitiesOnly=yes -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o StrictHostKeyChecking=yes -o UserKnownHostsFile=%q -o ConnectTimeout=20 -o ServerAliveInterval=30 -o ServerAliveCountMax=20 -o BatchMode=yes' ssh "$keyfile" "$known")
+          # --delete removes stale lesson files inside /opt/cfso.online only.
+          rsync -az --delete --itemize-changes \
+            --filter 'protect .env' \
+            --filter 'protect backups/***' \
+            --exclude '.env' \
+            --exclude 'backups/' \
+            --exclude 'backups/***' \
+            --exclude '.git/' \
+            --exclude '.git/***' \
+            --exclude '__pycache__/' \
+            --exclude '__pycache__/***' \
+            --exclude '.pytest_cache/' \
+            --exclude '.pytest_cache/***' \
+            --exclude '_site/' \
+            --exclude '_site/***' \
+            --exclude '.jekyll-cache/' \
+            --exclude '.jekyll-cache/***' \
+            --exclude 'compose.local.yml' \
+            --exclude '*.pyc' \
+            -e "$rsh" \
+            "$stage"/ deploy@changr.eu:/opt/cfso.online/
+
+          cat > "$RUNNER_TEMP/remote.sh" <<'EOF'
+          set -euo pipefail
+          cd /opt/cfso.online
+          test "$(pwd)" = "/opt/cfso.online"
+          test -f docker-compose.yml
+          test ! -f compose.local.yml
+          grep -qx 'name: cfso' docker-compose.yml
+          command -v docker >/dev/null
+          command -v curl >/dev/null
+          command -v python3 >/dev/null
+          docker compose version >/dev/null
+          if [ ! -f .env ]; then
+            echo "/opt/cfso.online/.env is missing; refusing to deploy" >&2
+            exit 1
+          fi
+          owner=$(stat -c '%U:%G' .env)
+          if [ "$owner" != "deploy:deploy" ]; then
+            echo ".env is owned by ${owner}; chown deploy:deploy and chmod 600" >&2
+            exit 1
+          fi
+          chmod 600 .env
+          mode=$(stat -c '%a' .env)
+          if [ "$mode" != "600" ]; then
+            echo ".env mode is ${mode}; expected 600" >&2
+            exit 1
+          fi
+          # An empty shell variable overrides .env. Drop those so the file is used.
+          eval "$(python3 - <<'PY'
+          import os
+          import shlex
+          from pathlib import Path
+
+          required = [
+              "SECRET_KEY",
+              "AUTH_INTERNAL_TOKEN",
+              "DATABASE_URL",
+              "PUBLIC_BASE_URL",
+          ]
+          minimum = {
+              "SECRET_KEY": 32,
+              "AUTH_INTERNAL_TOKEN": 32,
+          }
+          text = Path(".env").read_bytes().decode("utf-8", "replace")
+          if text.startswith("\ufeff"):
+              text = text[1:]
+          values = {}
+          for line in text.splitlines():
+              item = line.strip()
+              if item.startswith("export "):
+                  item = item[len("export "):].strip()
+              if item == "" or item.startswith("#") or "=" not in item:
+                  continue
+              key, value = item.split("=", 1)
+              key = key.strip()
+              value = value.strip()
+              if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+                  value = value[1:-1]
+              if key.isidentifier():
+                  values[key] = value
+          missing = []
+          for name in required:
+              current = os.environ.get(name, "")
+              stored = values.get(name, "")
+              if current == "" and stored == "":
+                  missing.append(name)
+              elif name in os.environ and os.environ[name] == "":
+                  print(f"unset {name}")
+              chosen = current if current != "" else stored
+              if name in minimum and chosen != "" and len(chosen) < minimum[name]:
+                  missing.append(name + " (shorter than " + str(minimum[name]) + ")")
+          if missing:
+              print("echo " + shlex.quote("/opt/cfso.online/.env is missing a value for: " + ", ".join(missing)) + " >&2")
+              print("exit 1")
+          PY
+          )"
+          compose() {
+            docker compose --project-directory /opt/cfso.online --env-file /opt/cfso.online/.env "$@"
+          }
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          text = Path("docker-compose.yml").read_text()
+          if "unless-stopped" not in text:
+              sys.exit("restart policy unless-stopped is missing")
+          allowed = "127.0.0.1:8003:8080"
+          found = []
+          for raw in text.splitlines():
+              item = raw.strip()
+              if not item.startswith("-"):
+                  continue
+              item = item[1:].strip().strip("'\"")
+              if re.fullmatch(r"(?:[\d.]+:)?(\d+):\d+(?:/[A-Za-z]+)?", item):
+                  found.append(item)
+          if found != [allowed]:
+              sys.exit("only host port allowed is " + allowed + ", found: " + ", ".join(found))
+          for blocked in ("80", "443", "6379", "5000", "8000", "8002"):
+              if re.search(rf'["\'](?:[\d.]+:)?{blocked}:\d+', text):
+                  sys.exit("refusing host port " + blocked)
+          PY
+          # This project's app and web only. Other Compose projects stay up.
+          if ! compose --profile build run --rm --build jekyll-build; then
+            exit 1
+          fi
+          if ! compose up -d --build app web; then
+            compose ps -a || true
+            exit 1
+          fi
+          ok=0
+          code=000
+          i=0
+          while [ "$i" -lt 36 ]; do
+            i=$((i + 1))
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 --max-time 5 http://127.0.0.1:8003/healthz || true)
+            if [ "$code" = "200" ]; then
+              ok=1
+              break
+            fi
+            sleep 5
+          done
+          echo "compose status:"
+          compose ps -a
+          if [ "$ok" != 1 ]; then
+            echo "health check failed: HTTP ${code}" >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          def compose(*args):
+              return subprocess.check_output(
+                  [
+                      "docker", "compose",
+                      "--project-directory", "/opt/cfso.online",
+                      "--env-file", "/opt/cfso.online/.env",
+                      *args,
+                  ],
+                  text=True,
+              )
+
+          ids = [line for line in compose("ps", "-q").splitlines() if line.strip()]
+          web_ok = False
+          for cid in ids:
+              meta = json.loads(subprocess.check_output(["docker", "inspect", cid], text=True))[0]
+              labels = meta["Config"].get("Labels") or {}
+              if labels.get("com.docker.compose.project") != "cfso":
+                  sys.exit("refusing a container outside the cfso project")
+              service = labels.get("com.docker.compose.service", "")
+              bindings = meta["HostConfig"].get("PortBindings") or {}
+              if service == "web":
+                  expected = {"8080/tcp": [{"HostIp": "127.0.0.1", "HostPort": "8003"}]}
+                  if bindings != expected:
+                      sys.exit(f"web port bindings are {bindings}")
+                  policy = meta["HostConfig"]["RestartPolicy"]["Name"]
+                  if policy != "unless-stopped":
+                      sys.exit(f"web restart policy is {policy}")
+                  web_ok = True
+              elif bindings:
+                  sys.exit(f"{service} publishes host ports: {bindings}")
+          if not web_ok:
+              sys.exit("cfso web container is missing")
+          PY
+          echo "health ok"
+          EOF
+          "${ssh_base[@]}" deploy@changr.eu bash -s < "$RUNNER_TEMP/remote.sh"
