@@ -56,3 +56,8 @@ def test_missing_access_is_paid_and_feed_is_stripped(tmp_path):
     by_slug = {record["slug"]: record for record in again}
     assert by_slug["arc1"]["access"] == "free"
     assert by_slug["side"]["track"] == "side"
+    (public / "stale.html").write_text("old", encoding="utf-8")
+    module.split_tree(site, public, paid, records)
+    assert not (public / "stale.html").exists()
+    assert (public / "index.html").read_text(encoding="utf-8") == "home"
+    assert public.is_dir() and paid.is_dir()

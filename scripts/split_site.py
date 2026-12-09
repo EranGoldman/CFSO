@@ -45,13 +45,20 @@ def strip_blocks(xml_text: str, tag: str, paid_paths: list[str]) -> str:
     return pattern.sub(replacer, xml_text)
 
 
+def empty_dir(path: Path) -> None:
+    """Clear a directory without removing it. Docker volume mounts cannot be rmtree'd."""
+    path.mkdir(parents=True, exist_ok=True)
+    for child in path.iterdir():
+        if child.is_dir() and not child.is_symlink():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
+
+
 def split_tree(site_dir: Path, public_dir: Path, paid_dir: Path, records: list[dict]) -> None:
-    if public_dir.exists():
-        shutil.rmtree(public_dir)
-    if paid_dir.exists():
-        shutil.rmtree(paid_dir)
-    shutil.copytree(site_dir, public_dir)
-    paid_dir.mkdir(parents=True)
+    empty_dir(public_dir)
+    empty_dir(paid_dir)
+    shutil.copytree(site_dir, public_dir, dirs_exist_ok=True)
     (paid_dir / "lessons").mkdir()
     paid_slugs = []
     for record in records:
