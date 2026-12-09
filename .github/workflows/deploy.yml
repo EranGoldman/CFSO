@@ -2,13 +2,10 @@
 # Directory /opt/cfso.online, Compose project cfso, host port 127.0.0.1:8003 only.
 # Does not edit host nginx or any other project's containers.
 #
-# ponytail: no DigitalOcean token and no firewall id. Those two exist in the
-# swoofli workflow only to allow one GitHub runner address through the droplet
-# firewall and delete that rule afterwards. This job SSHs as deploy and stops
-# if SSH is refused, so it cannot change a container it cannot reach.
-# Ceiling: a firewall that drops the runner IP blocks the deploy. Upgrade path
-# is to copy swoofli's firewall helper back. Secrets: DEPLOY_SSH_KEY and
-# DEPLOY_KNOWN_HOSTS. Host, user, and port 22 are fixed.
+# The droplet firewall allows SSH only from listed addresses. This job adds
+# one rule for the runner address, connects, then deletes that rule.
+# Secrets: DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS, DO_API_TOKEN, DO_FIREWALL_ID.
+# Host, user, and port 22 are fixed.
 
 name: Deploy
 
@@ -93,11 +90,139 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Write firewall helper
+        run: |
+          cat > "$RUNNER_TEMP/firewall.py" <<'PY'
+          import ipaddress
+          import json
+          import os
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+
+          def fail(message):
+              print(message, file=sys.stderr)
+              sys.exit(1)
+
+          action = sys.argv[1] if len(sys.argv) == 2 else ""
+          if action not in {"open", "close"}:
+              fail("firewall action must be open or close")
+
+          token = os.environ.get("DO_API_TOKEN", "")
+          firewall_id = os.environ.get("DO_FIREWALL_ID", "")
+          port_text = os.environ.get("DEPLOY_PORT", "") or "22"
+          runner_ip = os.environ.get("RUNNER_IP", "")
+
+          if re.fullmatch(r"[A-Za-z0-9_\-]{20,200}", token) is None:
+              fail("DO_API_TOKEN is missing or invalid")
+          if re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", firewall_id) is None:
+              fail("DO_FIREWALL_ID is not a firewall id")
+          if re.fullmatch(r"[0-9]+", port_text) is None:
+              fail("DEPLOY_PORT must be a number")
+          port_n = int(port_text)
+          if not 1 <= port_n <= 65535:
+              fail("DEPLOY_PORT is out of range")
+          try:
+              address = ipaddress.ip_address(runner_ip)
+          except ValueError:
+              fail("runner address is invalid")
+          if not address.is_global:
+              fail("runner address is not a public address")
+          cidr = f"{address}/32" if address.version == 4 else f"{address}/128"
+          if not (cidr.endswith("/32") or cidr.endswith("/128")):
+              fail("refusing a rule that is not a single address")
+
+          rule = {
+              "protocol": "tcp",
+              "ports": str(port_n),
+              "sources": {"addresses": [cidr]},
+          }
+
+          def safe_detail(raw):
+              if isinstance(raw, bytes):
+                  text = raw.decode("utf-8", "replace")
+              else:
+                  text = str(raw)
+              return text.replace(token, "[REDACTED]")[:300]
+
+          def request(method, path, body=None):
+              data = None if body is None else json.dumps(body).encode()
+              req = urllib.request.Request(
+                  "https://api.digitalocean.com" + path,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Authorization": "Bearer " + token,
+                      "Accept": "application/json",
+                      "Content-Type": "application/json",
+                      "User-Agent": "cfso-deploy",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return response.status, response.read()
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read()
+              except urllib.error.URLError as exc:
+                  fail("firewall request failed: " + type(exc.reason).__name__)
+
+          def rules():
+              status, raw = request("GET", "/v2/firewalls/" + firewall_id)
+              if status != 200:
+                  fail(f"firewall lookup failed: HTTP {status} {safe_detail(raw)}")
+              try:
+                  payload = json.loads(raw)
+              except json.JSONDecodeError:
+                  fail("firewall lookup was not json")
+              firewall = payload.get("firewall")
+              if not isinstance(firewall, dict):
+                  fail("firewall lookup returned an unexpected document")
+              found = firewall.get("inbound_rules")
+              if not isinstance(found, list):
+                  fail("firewall lookup returned no inbound rules")
+              return found
+
+          def same(existing):
+              if not isinstance(existing, dict):
+                  return False
+              sources = existing.get("sources")
+              if not isinstance(sources, dict):
+                  return False
+              return (
+                  existing.get("protocol") == "tcp"
+                  and str(existing.get("ports")) == str(port_n)
+                  and sources.get("addresses") == [cidr]
+              )
+
+          body = {"inbound_rules": [rule]}
+          if action == "open":
+              if any(same(existing) for existing in rules()):
+                  print(f"ssh already allowed for {cidr}")
+                  sys.exit(0)
+              status, raw = request("POST", "/v2/firewalls/" + firewall_id + "/rules", body)
+              if status not in {200, 201, 204} and not any(same(existing) for existing in rules()):
+                  fail(f"firewall open failed: HTTP {status} {safe_detail(raw)}")
+              print(f"opened ssh for {cidr}")
+          else:
+              if not any(same(existing) for existing in rules()):
+                  print(f"ssh rule already absent for {cidr}")
+                  sys.exit(0)
+              status, raw = request("DELETE", "/v2/firewalls/" + firewall_id + "/rules", body)
+              if status not in {200, 201, 204} and any(same(existing) for existing in rules()):
+                  fail(f"firewall close failed: HTTP {status} {safe_detail(raw)}")
+              print(f"closed ssh for {cidr}")
+          PY
+          python3 -m py_compile "$RUNNER_TEMP/firewall.py"
+
       - name: Deploy
         shell: bash
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DO_API_TOKEN: ${{ secrets.DO_API_TOKEN }}
+          DO_FIREWALL_ID: ${{ secrets.DO_FIREWALL_ID }}
+          DEPLOY_PORT: "22"
         run: |
           set -euo pipefail
           umask 077
@@ -111,12 +236,16 @@ jobs:
             exit 1
           fi
 
+          opened=0
           stage=$(mktemp -d)
           keyfile=$(mktemp)
           known=$(mktemp)
           cleanup() {
             status=$?
             rm -rf "$stage" "$keyfile" "$known"
+            if [ "$opened" -eq 1 ]; then
+              python3 "$RUNNER_TEMP/firewall.py" close || status=1
+            fi
             exit "$status"
           }
           trap cleanup EXIT
@@ -128,6 +257,13 @@ jobs:
             echo "DEPLOY_KNOWN_HOSTS has no entry for changr.eu" >&2
             exit 1
           fi
+
+          ip=$(curl -4 -fsS --max-time 15 https://api.ipify.org | tr -d '[:space:]')
+          python3 -c 'import ipaddress, sys; addr = ipaddress.ip_address(sys.argv[1]); raise SystemExit(0 if addr.is_global else 1)' "$ip"
+          echo "RUNNER_IP=${ip}" >> "$GITHUB_ENV"
+          export RUNNER_IP="$ip"
+          opened=1
+          python3 "$RUNNER_TEMP/firewall.py" open
 
           ssh_base=(
             ssh
@@ -380,3 +516,19 @@ jobs:
           echo "health ok"
           EOF
           "${ssh_base[@]}" deploy@changr.eu bash -s < "$RUNNER_TEMP/remote.sh"
+
+      - name: Close SSH on the firewall
+        if: always()
+        shell: bash
+        env:
+          DO_API_TOKEN: ${{ secrets.DO_API_TOKEN }}
+          DO_FIREWALL_ID: ${{ secrets.DO_FIREWALL_ID }}
+          DEPLOY_PORT: "22"
+          RUNNER_IP: ${{ env.RUNNER_IP }}
+        run: |
+          set -euo pipefail
+          if [ ! -f "$RUNNER_TEMP/firewall.py" ] || [ -z "${RUNNER_IP:-}" ]; then
+            echo "ssh rule was not opened"
+            exit 0
+          fi
+          python3 "$RUNNER_TEMP/firewall.py" close
