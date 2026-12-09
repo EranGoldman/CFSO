@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import hmac
 import json
-import smtplib
 import uuid
 from datetime import timezone
 from io import BytesIO
 
 import stripe
-from flask import Blueprint, abort, current_app, jsonify, redirect, render_template, request, send_file, session
+from flask import Blueprint, abort, current_app, jsonify, make_response, redirect, render_template, request, send_file, session
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
@@ -234,7 +233,11 @@ def healthz():
 def register_form():
     if _parent():
         return redirect("/account")
-    return render_template("register.html", error="")
+    page = make_response(render_template("register.html", error=""))
+    # region agent log
+    page.headers["X-CFSO-Register"] = "2"
+    # endregion
+    return page
 
 
 @bp.post("/register")
@@ -273,18 +276,29 @@ def register_post():
             db.commit()
             if _settings().dev_mail_on_page:
                 dev_link = link
-    except (OSError, smtplib.SMTPException) as exc:
-        db.rollback()
+    except Exception as exc:
+        try:
+            db.rollback()
+        except Exception:
+            pass
         _agent_log(
-            "A",
+            "B",
             "web.py:register_post",
             "verification email failed",
             {"exc_module": type(exc).__module__, "exc_type": type(exc).__name__},
         )
-        return render_template(
-            "register.html",
-            error="The verification email could not be sent, so the account was not created. Try again in a little while.",
-        ), 503
+        page = make_response(
+            render_template(
+                "register.html",
+                error="The verification email could not be sent, so the account was not created. Try again in a little while.",
+            ),
+            503,
+        )
+        # region agent log
+        page.headers["X-CFSO-Register"] = "2"
+        page.headers["X-CFSO-Error-Type"] = type(exc).__name__
+        # endregion
+        return page
     return render_template("check_email.html", dev_link=dev_link)
 
 
