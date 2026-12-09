@@ -371,7 +371,16 @@ jobs:
           command -v docker >/dev/null
           command -v curl >/dev/null
           command -v python3 >/dev/null
+          # The other sites run on the host engine. A user docker context would
+          # start CFSO where root's "docker ps" cannot see it.
+          export DOCKER_HOST=unix:///var/run/docker.sock
+          unset DOCKER_CONTEXT
           docker compose version >/dev/null
+          if ! docker ps --format '{{.Names}}' | grep -qx swoofli-web-1; then
+            echo "this docker engine does not have swoofli-web-1; refusing to start cfso somewhere else" >&2
+            docker context ls >&2 || true
+            exit 1
+          fi
           if [ ! -f .env ]; then
             echo "/opt/cfso.online/.env is missing; refusing to deploy" >&2
             exit 1
