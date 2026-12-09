@@ -42,7 +42,6 @@ def test_register_when_mail_fails_keeps_the_form(client):
         },
     )
     assert response.status_code == 503
-    assert response.headers["X-CFSO-Error-Type"] == "ConnectionRefusedError"
     assert b"could not be sent" in response.data
     assert b"Internal Server Error" not in response.data
     assert Session().scalar(select(Parent).where(Parent.email == "parent@example.com")) is None

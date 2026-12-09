@@ -9,7 +9,7 @@ from datetime import timezone
 from io import BytesIO
 
 import stripe
-from flask import Blueprint, abort, current_app, jsonify, make_response, redirect, render_template, request, send_file, session
+from flask import Blueprint, abort, current_app, jsonify, redirect, render_template, request, send_file, session
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
@@ -132,29 +132,6 @@ def _login_locked(email: str) -> bool:
     return len([row for row in rows if _aware(row.created_at) >= since]) >= LOGIN_LIMIT
 
 
-def _agent_log(hypothesis_id: str, location: str, message: str, data: dict) -> None:
-    # region agent log
-    try:
-        import time
-        from pathlib import Path
-
-        payload = {
-            "sessionId": "ae1d0a",
-            "runId": "post-fix",
-            "hypothesisId": hypothesis_id,
-            "location": location,
-            "message": message,
-            "data": data,
-            "timestamp": int(time.time() * 1000),
-        }
-        path = Path("/home/user/Projects/CFSO/.cursor/debug-ae1d0a.log")
-        with path.open("a") as handle:
-            handle.write(json.dumps(payload) + "\n")
-    except Exception:
-        pass
-    # endregion
-
-
 def _send_verify(parent: Parent) -> str:
     token = new_token()
     parent.verify_token_hash = hash_token(token)
@@ -233,11 +210,7 @@ def healthz():
 def register_form():
     if _parent():
         return redirect("/account")
-    page = make_response(render_template("register.html", error=""))
-    # region agent log
-    page.headers["X-CFSO-Register"] = "2"
-    # endregion
-    return page
+    return render_template("register.html", error="")
 
 
 @bp.post("/register")
@@ -276,29 +249,18 @@ def register_post():
             db.commit()
             if _settings().dev_mail_on_page:
                 dev_link = link
-    except Exception as exc:
+    except Exception:
+        # ponytail: one sentence for every send failure, then roll back.
+        # Ceiling: a database error during register shows the same sentence.
+        # Upgrade path: catch OSError only, once this sentence is what the live page shows.
         try:
             db.rollback()
         except Exception:
             pass
-        _agent_log(
-            "B",
-            "web.py:register_post",
-            "verification email failed",
-            {"exc_module": type(exc).__module__, "exc_type": type(exc).__name__},
-        )
-        page = make_response(
-            render_template(
-                "register.html",
-                error="The verification email could not be sent, so the account was not created. Try again in a little while.",
-            ),
-            503,
-        )
-        # region agent log
-        page.headers["X-CFSO-Register"] = "2"
-        page.headers["X-CFSO-Error-Type"] = type(exc).__name__
-        # endregion
-        return page
+        return render_template(
+            "register.html",
+            error="The verification email could not be sent, so the account was not created. Try again in a little while.",
+        ), 503
     return render_template("check_email.html", dev_link=dev_link)
 
 

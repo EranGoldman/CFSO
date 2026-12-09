@@ -486,7 +486,21 @@ jobs:
           if ! compose --profile build run --rm --build jekyll-build; then
             exit 1
           fi
-          if ! compose --profile edge up -d --build app web dns; then
+          if ! grep -q 'could not be sent' app/cfso/web.py; then
+            echo "synced app is missing the register mail handler" >&2
+            exit 1
+          fi
+          # ponytail: --no-cache because a cached image kept serving the previous app after a green deploy.
+          # Ceiling: pip installs again on each deploy. Drop --no-cache once a failed register shows the mail sentence.
+          if ! compose --profile edge build --no-cache app; then
+            compose ps -a || true
+            exit 1
+          fi
+          if ! compose --profile edge up -d --force-recreate --no-deps app; then
+            compose ps -a || true
+            exit 1
+          fi
+          if ! compose --profile edge up -d web dns; then
             compose ps -a || true
             exit 1
           fi
