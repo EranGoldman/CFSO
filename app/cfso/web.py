@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hmac
 import json
+import smtplib
 import uuid
 from datetime import timezone
 from io import BytesIO
@@ -132,6 +133,29 @@ def _login_locked(email: str) -> bool:
     return len([row for row in rows if _aware(row.created_at) >= since]) >= LOGIN_LIMIT
 
 
+def _agent_log(hypothesis_id: str, location: str, message: str, data: dict) -> None:
+    # region agent log
+    try:
+        import time
+        from pathlib import Path
+
+        payload = {
+            "sessionId": "ae1d0a",
+            "runId": "post-fix",
+            "hypothesisId": hypothesis_id,
+            "location": location,
+            "message": message,
+            "data": data,
+            "timestamp": int(time.time() * 1000),
+        }
+        path = Path("/home/user/Projects/CFSO/.cursor/debug-ae1d0a.log")
+        with path.open("a") as handle:
+            handle.write(json.dumps(payload) + "\n")
+    except Exception:
+        pass
+    # endregion
+
+
 def _send_verify(parent: Parent) -> str:
     token = new_token()
     parent.verify_token_hash = hash_token(token)
@@ -230,24 +254,37 @@ def register_post():
     db = _db()
     existing = db.scalar(select(Parent).where(Parent.email == email))
     dev_link = ""
-    if existing is None:
-        parent = Parent(
-            email=email,
-            password_hash=hash_password(password),
-            consent_at=utcnow(),
-            consent_version=_settings().consent_version,
+    try:
+        if existing is None:
+            parent = Parent(
+                email=email,
+                password_hash=hash_password(password),
+                consent_at=utcnow(),
+                consent_version=_settings().consent_version,
+            )
+            db.add(parent)
+            db.flush()
+            link = _send_verify(parent)
+            db.commit()
+            if _settings().dev_mail_on_page:
+                dev_link = link
+        elif existing.email_verified_at is None:
+            link = _send_verify(existing)
+            db.commit()
+            if _settings().dev_mail_on_page:
+                dev_link = link
+    except (OSError, smtplib.SMTPException) as exc:
+        db.rollback()
+        _agent_log(
+            "A",
+            "web.py:register_post",
+            "verification email failed",
+            {"exc_module": type(exc).__module__, "exc_type": type(exc).__name__},
         )
-        db.add(parent)
-        db.flush()
-        link = _send_verify(parent)
-        db.commit()
-        if _settings().dev_mail_on_page:
-            dev_link = link
-    elif existing.email_verified_at is None:
-        link = _send_verify(existing)
-        db.commit()
-        if _settings().dev_mail_on_page:
-            dev_link = link
+        return render_template(
+            "register.html",
+            error="The verification email could not be sent, so the account was not created. Try again in a little while.",
+        ), 503
     return render_template("check_email.html", dev_link=dev_link)
 
 

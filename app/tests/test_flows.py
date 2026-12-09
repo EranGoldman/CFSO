@@ -1,6 +1,7 @@
 import json
 
 import stripe
+from sqlalchemy import select
 
 from cfso.db import Session
 from cfso.models import Parent, Purchase, Student
@@ -21,6 +22,29 @@ def test_refuses_short_secret(database_url):
                 "database_url": database_url,
             }
         )
+
+
+def test_register_when_mail_fails_keeps_the_form(client):
+    class Boom:
+        def send(self, *_args, **_kwargs):
+            raise ConnectionRefusedError("mail server refused the connection")
+
+    client.application.extensions["mailer"] = Boom()
+    token = csrf(client)
+    response = client.post(
+        "/register",
+        data={
+            "csrf_token": token,
+            "email": "parent@example.com",
+            "password": "correct horse battery",
+            "password_again": "correct horse battery",
+            "parent_consent": "yes",
+        },
+    )
+    assert response.status_code == 503
+    assert b"could not be sent" in response.data
+    assert b"Internal Server Error" not in response.data
+    assert Session().scalar(select(Parent).where(Parent.email == "parent@example.com")) is None
 
 
 def test_register_requires_consent(client):
