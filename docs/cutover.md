@@ -35,12 +35,18 @@ sudo chmod 700 /opt/cfso.online-keys
 
 Then make the Fernet key once, and seal each value with the menu. The prompts do not echo. Nothing you type is written into `.env`.
 
+`docker compose run` uses the app image, not the files sitting in `/opt/cfso.online`. Rebuild that image after `app/cfso/secrets.py` is on the server, or Python reports `No module named cfso.secrets`.
+
 ```bash
 cd /opt/cfso.online
+test -f app/cfso/secrets.py
+docker compose build app
 docker compose run --rm --no-deps --entrypoint python \
+  -w /opt/cfso \
   -v /opt/cfso.online-keys:/keys \
   app -m cfso.secrets keygen /keys/fernet.key
 docker compose run --rm --no-deps --entrypoint python \
+  -w /opt/cfso \
   -v /opt/cfso.online-keys:/keys \
   app -m cfso.secrets choose /keys
 ```
