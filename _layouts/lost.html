@@ -1,0 +1,295 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-lost"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">📍 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A missing gadget is a house key left on a bus. The plan is what you wrote down before the bus left." %}
+    {% capture goal_html %}
+    <p>By the end, one page in the envelope covers every family gadget that can go missing: a phone, a tablet, a console, a laptop, a smart TV, or an e-reader. You will know the official page for each maker, and every old device will be signed out of the family accounts.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A lost phone is a house key left on a bus. The plan is who you call, and how a parent locks the door from another house. The same plan works for a tablet, a console, or a Kindle, because the key that matters is the account, not the screen.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Locks You Can Touch and Lock the Disk are done, and the {% include term.html t="break-glass envelope" %} has room for one more page. Pick one family gadget to start with. Nothing gets wiped today, nothing gets locked today, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="true-story">
+    <h2 class="tilt"><span aria-hidden="true">📖 </span>True story: the Kindle in the garbage</h2>
+    <div class="story-callout">
+      <p class="story-lead">A family thought their old Kindle e-reader was dead. They tossed it straight into the garbage, without signing out.</p>
+      <p>Someone spotted it in the trash, took it home, and plugged it in.</p>
+      <p class="story-beat">Surprise: it turned right back on!</p>
+      <p>Because it was still signed in to the family's Amazon account, the finder started buying books online using the family's account, name, and money.</p>
+      <div class="story-lesson">
+        <p class="story-lesson-kicker"><span aria-hidden="true">🛡️ </span>CFSO lesson</p>
+        <p>Never assume a lost, broken, sold, or thrown-away gadget forgot your accounts. Always sign it out, deregister it, or lock it remotely!</p>
+      </div>
+    </div>
+    <p class="fine-print">That Kindle was not hacked. Nobody guessed a password. The family left the door open and walked away. A dead battery is not a sign-out.</p>
+  </section>
+
+  <section id="playbook">
+    <h2 class="tilt"><span aria-hidden="true">🧭 </span>What happened to the device?</h2>
+    <p>Three things can happen to a gadget. Pick the one that matches, and do the list in order. Fast and good beats slow and perfect.</p>
+
+    <div class="zone-app" id="device-playbook">
+      <div class="zone-tabs" role="tablist" aria-label="What happened to the device">
+        <button type="button" class="zone-tab" id="scene-tab-lost" role="tab" aria-selected="true" aria-controls="scene-lost" data-scene="lost">
+          <span aria-hidden="true">🚌 </span>Lost (left behind)
+        </button>
+        <button type="button" class="zone-tab" id="scene-tab-stolen" role="tab" aria-selected="false" aria-controls="scene-stolen" data-scene="stolen" tabindex="-1">
+          <span aria-hidden="true">🚨 </span>Stolen
+        </button>
+        <button type="button" class="zone-tab" id="scene-tab-gone" role="tab" aria-selected="false" aria-controls="scene-gone" data-scene="gone" tabindex="-1">
+          <span aria-hidden="true">🏷️ </span>Sold, donated, or thrown away
+        </button>
+      </div>
+
+      <div class="zone-panel" id="scene-lost" role="tabpanel" aria-labelledby="scene-tab-lost" data-panel="lost">
+        <h3><span aria-hidden="true">🚌 </span>Lost: left on a bus, in a locker, at a friend's house</h3>
+        <ol class="zone-list">
+          <li><strong>Tell a parent right away.</strong> Speed beats worry. Nobody is in trouble for losing a gadget. Hiding it for two hours is what turns a lost phone into a spent account.</li>
+          <li><strong>Open the official maker page together.</strong> Apple Find My, Google Find Hub, or Microsoft Find My Device. Never search Google for a random "find my phone" site, because the top result is often an advert that wants your login. Use the page your family bookmarked in step 1.</li>
+          <li><strong>Tap the lock button.</strong> Apple calls it Mark As Lost, Google calls it Secure Device, and Microsoft calls it Lock. A parent does the tapping. The lock screen then shows a parent's phone number, so an honest finder can call.</li>
+          <li><strong>Not found by bedtime?</strong> A parent uses {% include term.html t="remote lock" %} plus Remote Erase, then signs the gadget out of the family accounts. The erase wipes the files. The sign-out means the gadget no longer has a key to the family's stuff.</li>
+        </ol>
+        <p class="zone-note"><span aria-hidden="true">✋ </span>Practicing today? Do not press Mark as Lost on the phone in your hand. You would lock your own phone. Read the page, then close it.</p>
+      </div>
+
+      <div class="zone-panel" id="scene-stolen" role="tabpanel" aria-labelledby="scene-tab-stolen" data-panel="stolen" hidden>
+        <h3><span aria-hidden="true">🚨 </span>Stolen: taken from a bag, a bench, or a locker</h3>
+        <ol class="zone-list">
+          <li><strong>Safety first.</strong> Never chase a thief. Never walk to a map pin alone. A phone is a thing, and things can be replaced. Let adults and the police handle the person.</li>
+          <li><strong>Lock it, then erase it.</strong> A parent locks it from the official page right away, so a thief cannot read messages or spend money. Then erase it.</li>
+          <li><strong>Sign it out of your accounts.</strong> Start with the {% include term.html t="vault" %} and email, then Amazon, then game stores. A parent changes those passwords from a device the family still has.</li>
+          <li><strong>Ask the carrier to pause the SIM or eSIM.</strong> A parent calls the phone company, so the stolen phone cannot make calls or use mobile data on your bill.</li>
+          <li><strong>Give the police the numbers from the envelope.</strong> That is the {% include term.html t="serial number" %} or {% include term.html t="IMEI" %} you wrote down before anything went missing.</li>
+        </ol>
+        <p class="zone-note zone-note-warn"><span aria-hidden="true">🚫 </span>Do not remove a stolen iPhone or Android from Find My or Find Hub. Removing it turns off the {% include term.html t="activation lock" %}, and the thief gets a working phone. Scammers send scary texts begging you to remove it. That text is the theft, part two.</p>
+      </div>
+
+      <div class="zone-panel" id="scene-gone" role="tabpanel" aria-labelledby="scene-tab-gone" data-panel="gone" hidden>
+        <h3><span aria-hidden="true">🏷️ </span>Sold, donated, or thrown away: the Kindle rule</h3>
+        <p>Before you let <strong>any</strong> gadget leave the house, do these four things in order. Phone, tablet, Kindle, laptop, game console, smart TV: all of them.</p>
+        <ol class="zone-list">
+          <li><strong>Back it up, and prove the copy opens.</strong> Copy the photos and school files you care about, then open one of them from the copy. A {% include term.html t="backup" %} you never opened is a wish.</li>
+          <li><strong>Sign out and {% include term.html t="deregister" %} it.</strong> Amazon, Apple or Google, streaming apps, and game stores each keep their own list of devices. Take the gadget off every list.</li>
+          <li><strong>Run a {% include term.html t="factory reset" %}.</strong> That is the wipe. It goes last, after the backup and after the sign-out, because a wiped device cannot remind you which account it belonged to.</li>
+          <li><strong>Won't turn on? Do it anyway.</strong> Log in on another computer and remove the dead gadget from the account list before it goes to {% include term.html t="e-waste" %} recycling. A dead gadget is still a signed-in gadget until you say otherwise.</li>
+        </ol>
+        <p class="zone-note"><span aria-hidden="true">🗑️ </span>Never toss a logged-in gadget into the curb trash. That is exactly how the garbage-bin Kindle story started.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your five-step lost-device plan</h2>
+    <p>One plan covers the whole family. Tick each card only when it is really done.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="official">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🔖 </span>Visit the official maker page, then bookmark it</h3>
+        <p>With a parent, open the real {% include term.html t="device finder" %} page for the family's gadgets. Do this on a calm day, not during a panic. Bookmark it, and write the address on the plan paper too.</p>
+        <ul class="os-strip">
+          <li class="os-card">
+            <p class="os-name"><span aria-hidden="true">🍎 </span>Apple</p>
+            <p class="os-tool">icloud.com/find</p>
+            <p class="os-where">Find My. Sign in with the parent's Apple account, never a child's.</p>
+          </li>
+          <li class="os-card">
+            <p class="os-name"><span aria-hidden="true">🤖 </span>Google</p>
+            <p class="os-tool">android.com/find</p>
+            <p class="os-where">Find Hub, which Google used to call Find My Device.</p>
+          </li>
+          <li class="os-card">
+            <p class="os-name"><span aria-hidden="true">🪟 </span>Microsoft</p>
+            <p class="os-tool">account.microsoft.com/devices</p>
+            <p class="os-where">Find My Device, for Windows laptops and tablets.</p>
+          </li>
+        </ul>
+        <p class="device-note"><span aria-hidden="true">🚫 </span>Never search for "find my phone" and click the first advert. Those pages ask for a login and keep it. Type the address from your paper, or use the bookmark.</p>
+        <p class="fine-print">Other brands, such as Samsung, Nintendo, or a smart-TV maker, have their own support page. Ask a parent to find it on the maker's own site. Menu names move between versions, so read the screen together.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="audit">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🔍 </span>Check one "signed-in devices" list</h3>
+        <p>Peek at one real account with a parent: Amazon under <strong>Manage Your Content and Devices</strong>, the Apple or Google device list, or the devices page inside the password vault. These pages show every gadget that is still logged in.</p>
+        <p class="device-note"><span aria-hidden="true">👻 </span>Found an old tablet, a broken phone, or a console you sold? That is the ghost device. Remove it or deregister it right now. One ghost is enough for today.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="paper">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">📝 </span>Write the one-page {% include term.html t="lost-device plan" %} on paper</h3>
+        <p>A parent writes, and you read it back. Four lines, nothing fancy:</p>
+        <ol class="plan-mini">
+          <li>Who to call first, and who second.</li>
+          <li>The official finder addresses, written out.</li>
+          <li>The phone company's number.</li>
+          <li>The serial number or IMEI of the key gadgets.</li>
+        </ol>
+        <p class="device-note device-note-warn"><span aria-hidden="true">📄 </span>Paper, not a note in the phone. The lost device may be the one holding the note.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="envelope">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">✉️ </span>Tuck it into the break-glass envelope</h3>
+        <p>Place the page inside the sealed envelope from Lesson 1.13, next to the recovery codes. A parent closes it. Now the plan survives a lost phone, a dead laptop, and a bad day.</p>
+        <p class="device-note"><span aria-hidden="true">📍 </span>A plan in a drawer nobody knows about is not a plan. A parent should be able to say where the envelope lives, out loud, right now.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="shame">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">💛 </span>Practice the zero-shame rule</h3>
+        <p>Say it out loud together, once, so both of you hear it:</p>
+        <p class="shame-quote">“If a gadget goes missing, I tell a parent right away. Fast action protects accounts.”</p>
+        <p class="fine-print">Nobody gets in trouble for telling the truth fast. The trouble comes from waiting.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Bookmark the official finder pages, check one signed-in devices list, write the one-page plan on paper, put it in the envelope, and agree on the zero-shame rule.</p>
+    </noscript>
+  </section>
+
+  <section id="plan-card">
+    <h2 class="tilt"><span aria-hidden="true">✂️ </span>Your printable mini-card</h2>
+    <p class="no-print">Fill the blanks by hand, or print this card and write on the paper. Keep it small, and keep it in the envelope.</p>
+    <div class="plan-sheet" id="plan-sheet">
+      <p class="plan-sheet-title"><span aria-hidden="true">📄 </span>Lost-Device Plan</p>
+      <p class="plan-sheet-sub">Family: ______________________ · Date: ____________</p>
+      <ol class="plan-lines">
+        <li>
+          <p class="plan-line-label">1. Who to call first</p>
+          <p class="plan-line-fill">Parent: ______________________  ·  Second adult: ______________________</p>
+        </li>
+        <li>
+          <p class="plan-line-label">2. Official finder pages</p>
+          <p class="plan-line-fill">Apple: ______________________  ·  Google: ______________________</p>
+          <p class="plan-line-fill">Microsoft: ______________________  ·  Other: ______________________</p>
+        </li>
+        <li>
+          <p class="plan-line-label">3. Phone company</p>
+          <p class="plan-line-fill">Carrier: ______________________  ·  Number: ______________________</p>
+        </li>
+        <li>
+          <p class="plan-line-label">4. Serial number or IMEI</p>
+          <p class="plan-line-fill">Phone: ______________________  ·  Tablet: ______________________</p>
+          <p class="plan-line-fill">Laptop: ______________________  ·  Console: ______________________</p>
+        </li>
+      </ol>
+      <p class="plan-sheet-foot">If a gadget is stolen, do not remove it from Find My. Lock it, erase it, and tell the police.</p>
+    </div>
+    <p class="no-print"><button type="button" class="button" id="print-card"><span aria-hidden="true">🖨️ </span>Print this card</button></p>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three quick questions. Pass them and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Tell a parent fast, use the official page, and sign out before anything leaves the house. That is the whole habit.</p>
+    </div>
+    <noscript>
+      <p>The Kindle was still signed in. Tell a parent right away. Deregister a dead device before it goes to recycling.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. One paper page now covers every gadget the family owns, including the ones that already left.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Do a five-minute Deregister Audit once a year.</strong> Open the device list on Amazon (Manage Your Content and Devices), the Apple ID device list, the Google account device list, Netflix's Manage Access and Devices page, and each console account. Remove anything sold, broken, donated, or forgotten. This is the single cheapest habit in the whole course, because a forgotten device is an open door with nobody watching it.</p>
+        <p><strong>Never remove a stolen iPhone or Android from Find My or Find Hub.</strong> Removal turns off Apple's Activation Lock or Google's Factory Reset Protection, which is the one thing that makes a stolen phone close to worthless to a thief. Scammers send texts and emails claiming the device is being erased or that you must release it to recover it. Those messages are the scam. Lock, erase, report, and leave the device on the account.</p>
+        <p><strong>Use a parent's account for the finder pages.</strong> Apple's Find My hangs off the Apple ID, Google's Find Hub off the Google account, Microsoft's off the Microsoft account. A child's school account is usually managed by the school and can be wiped or restricted without warning. Keep family devices on an adult account you control.</p>
+        <p><strong>The plan is a paper artifact on purpose.</strong> Two-factor codes, screen PINs, and "find my phone" links all live on the phone that is missing. Write the carrier number, the serial numbers, and the two adult phone numbers on paper, then store that page in the {% include term.html t="break-glass envelope" %}.</p>
+        <p><strong>Reset before resale, but sign out first.</strong> A factory reset alone does not always remove a device from an account. Sign out, deregister, then reset. For a dead device, log in elsewhere and remove it from the list anyway.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Waiting hours to tell a parent because you are afraid of getting in trouble.</strong> Fix: say it in the first five minutes, before any lecture. Undo: a parent locks the device and changes the important passwords from another screen. The delay is the real damage, because a thief with a phone and time can guess a short PIN, read messages, and spend money. Make the zero-shame rule a family rule, not a speech.</li>
+          <li><strong>Googling "find my phone" and clicking a fake scam advert.</strong> Fix: use the bookmarked official page, or type the address written on the paper plan. Undo: if a login was typed into the wrong page, a parent changes that password right away, ends all sessions, and checks the account's recent activity. A fake finder page does not find anything. It collects passwords.</li>
+          <li><strong>Tossing a "dead" Kindle, phone, or tablet into the trash without deregistering it first.</strong> Fix: log into the account on another computer and remove the device, even if it will not turn on. Undo: remove it as soon as you remember, and review that account's purchase history for anything you did not buy. The garbage-bin Kindle was not a rare glitch. It is what an open account does when it gets a new owner.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson turns to the internet box in the hall.</p>
+        <ul>
+          <li><a href="{{ '/appendix/lost-device-plan/' | relative_url }}">Lost-device plan</a></li>
+          <li><a href="{{ '/appendix/device-finder/' | relative_url }}">Device finder</a></li>
+          <li><a href="{{ '/appendix/remote-lock/' | relative_url }}">Remote lock</a></li>
+          <li><a href="{{ '/appendix/deregister/' | relative_url }}">Deregister</a></li>
+          <li><a href="{{ '/appendix/activation-lock/' | relative_url }}">Activation lock</a></li>
+          <li><a href="{{ '/appendix/imei/' | relative_url }}">IMEI</a></li>
+          <li><a href="{{ '/appendix/serial-number/' | relative_url }}">Serial number</a></li>
+          <li><a href="{{ '/appendix/factory-reset/' | relative_url }}">Factory reset</a></li>
+          <li><a href="{{ '/appendix/e-waste/' | relative_url }}">E-waste</a></li>
+          <li><a href="{{ '/appendix/break-glass-envelope/' | relative_url }}">Break-glass envelope</a></li>
+          <li><a href="{{ '/lessons/a1-17-box-lives-here/' | relative_url }}">Next: The Box Lives Here</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a1-17-box-lives-here/' | relative_url }}">Next lesson: The Box Lives Here</a></p>
+</article>
+<script src="{{ '/assets/js/lost.js' | relative_url }}"></script>

@@ -161,3 +161,8 @@ add(dict(
 5. Checkpoint: the public page loads, the search is clean, and the helper's private repository is still private.
 """,
 ))
+
+# Hand-built side quests, not listed here so a fresh run cannot replace them:
+#   sq-i-encryption-basics  -> _layouts/codes.html   (/side-quests/encryption-basics/)
+#   sq-j-code-breaker       -> _layouts/breaker.html (/side-quests/encryption-basics/code-breaker/)
+#   sq-h-fine-print         -> _layouts/detective.html

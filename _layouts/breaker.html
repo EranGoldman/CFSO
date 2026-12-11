@@ -1,0 +1,239 @@
+---
+layout: default
+---
+<article
+  class="passport breaker"
+  id="cfso-breaker"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Lesson 1.15: Lock the Disk</a>
+      <span aria-hidden="true">→</span>
+      <a href="{{ '/side-quests/encryption-basics/' | relative_url }}">Secret Codes 101</a>
+      <span aria-hidden="true">→</span>
+      <span aria-current="page">Code Breaker Lab</span>
+    </nav>
+    <p class="lesson-kicker">🕵️ Nested Side Quest · Bonus Sticker</p>
+    <h1 class="tilt">Code Breaker Lab: Crack the Ciphers!</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🎯 </span>4 levels</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🕵️ </span>Sticker: Master Codebreaker</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="Solved 0 of 4 ciphers.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="solved-count" class="solved-count" aria-live="polite">Solved 0 / 4 ciphers.</p>
+    {% include mascot.html text="Four locks. One nosey detective. That detective is you." %}
+    {% capture goal_html %}
+    <p>Crack four ciphers, then explain why real {% include term.html t="disk encryption" %} leaves no letter patterns for a code breaker to find.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A {% include term.html t="cipher" %} hides the message. A pattern in the letters is a footprint in the mud. Follow the footprints and the message gives itself away.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> No parent needed, though level 4 is more fun with one. Everything runs inside this browser: no downloads, no accounts, and nothing is sent anywhere. Type pretend messages only, never a real password or a real name. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section class="level" id="level-1" data-level="1" aria-labelledby="level-1-title">
+    <div class="level-head">
+      <p class="level-tag">Level 1 · Warm-up</p>
+      <h2 id="level-1-title" class="tilt"><span aria-hidden="true">🪞 </span>Reverse Cipher</h2>
+      <p class="level-status" id="level-status-1">Unsolved</p>
+    </div>
+    <p class="cipher-strip" aria-label="Encrypted clue"><span>TEDAC</span> <span>EFAS</span> <span>YATS</span></p>
+    <p class="fine-print">A lazy spy wrote the message backwards, but kept the words in order. Read each word from its last letter to its first.</p>
+
+    <label class="answer-label" for="answer-1">Your decoded message</label>
+    <input id="answer-1" class="answer-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TYPE IT HERE">
+    <p class="level-actions">
+      <button type="button" class="button" data-check="1">Check my answer</button>
+      <button type="button" class="quiet-button" data-hint="1" aria-expanded="false" aria-controls="hint-1">💡 Hint</button>
+    </p>
+    <p class="hint" id="hint-1" hidden>Start at the <strong>end</strong> of each word and walk left: TEDAC → C-A-D-E-T.</p>
+    <p class="answer-line" id="answer-line-1" aria-live="polite"></p>
+
+    <div class="level-result" id="result-1" hidden>
+      <p class="solved-stamp">✅ Cracked: STAY SAFE CADET</p>
+      <p class="takeaway"><strong>Security lesson:</strong> hiding the trick without a real key fails the second anyone guesses you wrote it backwards. A key that lives in your head is not a key; it is a habit someone will notice.</p>
+    </div>
+  </section>
+
+  <section class="level" id="level-2" data-level="2" aria-labelledby="level-2-title">
+    <div class="level-head">
+      <p class="level-tag">Level 2 · Shift wheel</p>
+      <h2 id="level-2-title" class="tilt"><span aria-hidden="true">🏛️ </span>Caesar Cipher</h2>
+      <p class="level-status" id="level-status-2">Unsolved</p>
+    </div>
+    <p class="cipher-strip" aria-label="Encrypted clue"><span id="caesar-cipher">ORFN WKH GLVN</span></p>
+    <p class="fine-print">Julius Caesar moved every letter the same number of steps down the alphabet. Nobody wrote the number down. Drag the wheel until real words appear. That trick is a {% include term.html t="caesar cipher" %}.</p>
+
+    <div class="wheel">
+      <label class="answer-label" for="caesar-slider">Your guess at the shift: <output id="caesar-shift-out" for="caesar-slider">0</output></label>
+      <input id="caesar-slider" type="range" min="0" max="25" step="1" value="0">
+      <p class="wheel-alphabet" id="caesar-alphabet"></p>
+      <p class="wheel-preview" id="caesar-preview" aria-live="polite"></p>
+      <p class="wheel-status" id="caesar-status">Keep sliding until the letters turn into words.</p>
+    </div>
+
+    <p class="level-actions">
+      <button type="button" class="button button-quiet" id="caesar-new">🎲 Try another Caesar code</button>
+      <button type="button" class="quiet-button" data-hint="2" aria-expanded="false" aria-controls="hint-2">💡 Hint</button>
+    </p>
+    <p class="hint" id="hint-2" hidden>Slide slowly and read out loud. Around shift 3 the letters start to look like English words. That number is the {% include term.html t="encryption key" %}.</p>
+
+    <div class="level-result" id="result-2" hidden>
+      <p class="solved-stamp" id="solved-stamp-2">✅ Cracked: LOCK THE DISK</p>
+      <p class="takeaway"><strong>Security lesson:</strong> Caesar's cipher only has 25 possible keys. Trying every key one by one is called a {% include term.html t="brute force" %} attack. You just did it in seconds with a slider, and a computer does it in a millionth of a second.</p>
+    </div>
+  </section>
+
+  <section class="level" id="level-3" data-level="3" aria-labelledby="level-3-title">
+    <div class="level-head">
+      <p class="level-tag">Level 3 · Mirror alphabet</p>
+      <h2 id="level-3-title" class="tilt"><span aria-hidden="true">🪞 </span>Atbash Mirror Cipher</h2>
+      <p class="level-status" id="level-status-3">Unsolved</p>
+    </div>
+    <p class="cipher-strip" aria-label="Encrypted clue"><span>HZUV</span> <span>EZFOG</span></p>
+    <p class="fine-print">This cipher has no key to guess. It flips the whole alphabet like a mirror: A becomes Z, B becomes Y, C becomes X. Tap a letter to see where it lands.</p>
+
+    <div class="mirror">
+      <p class="mirror-row" id="mirror-top" aria-label="Alphabet, first half"></p>
+      <p class="mirror-row mirror-row-bottom" id="mirror-bottom" aria-label="Mirror partners, second half"></p>
+      <p class="mirror-readout" id="mirror-readout" aria-live="polite">Tap any letter to find its mirror partner.</p>
+    </div>
+
+    <label class="answer-label" for="answer-3">Your decoded message</label>
+    <input id="answer-3" class="answer-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TWO WORDS">
+    <p class="level-actions">
+      <button type="button" class="button" data-check="3">Check my answer</button>
+      <button type="button" class="quiet-button" data-hint="3" aria-expanded="false" aria-controls="hint-3">💡 Hint</button>
+    </p>
+    <p class="hint" id="hint-3" hidden>H sits exactly opposite S. Z sits exactly opposite A. Spell out the two words with the mirror strip.</p>
+    <p class="answer-line" id="answer-line-3" aria-live="polite"></p>
+
+    <div class="level-result" id="result-3" hidden>
+      <p class="solved-stamp">✅ Cracked: SAFE VAULT</p>
+      <p class="takeaway"><strong>Security lesson:</strong> a fixed mirror alphabet has no changeable key. Once someone learns the mirror rule, every message in the world written this way is broken forever. A lock with one setting is not a lock.</p>
+    </div>
+  </section>
+
+  <section class="level level-boss" id="level-4" data-level="4" aria-labelledby="level-4-title">
+    <div class="level-head">
+      <p class="level-tag level-tag-boss">Level 4 · Boss</p>
+      <h2 id="level-4-title" class="tilt"><span aria-hidden="true">👑 </span>Substitution Cipher</h2>
+      <p class="level-status" id="level-status-4">Unsolved</p>
+    </div>
+    <p>This spy scrambled the whole alphabet, not just shifted it. Every letter was swapped for a different one, and the same swap was used all the way through. That is a {% include term.html t="substitution cipher" %}.</p>
+    <p class="cipher-strip cipher-strip-boss" aria-label="Encrypted clue" id="boss-cipher">ZIT EQZ SGEAL ZIT UQZT</p>
+
+    <div class="boss-board">
+      <p class="boss-label">The decoded line so far</p>
+      <div class="boss-decode" id="boss-decode"></div>
+      <p class="boss-sub">Little letter on top is the spy's letter. Big letter underneath is your guess.</p>
+
+      <p class="boss-label">Your letter guesses</p>
+      <div class="letter-grid" id="letter-grid"></div>
+
+      <p class="level-actions">
+        <button type="button" class="button" id="boss-check">Check my code</button>
+        <button type="button" class="quiet-button" id="boss-frequency" aria-expanded="false" aria-controls="freq-panel">🔍 Spy clue: letter frequency</button>
+        <button type="button" class="quiet-button" data-hint="4" aria-expanded="false" aria-controls="hint-4">💡 Hint</button>
+      </p>
+      <p class="hint" id="hint-4" hidden>One three-letter word appears three times: ZIT. The most common three-letter English word is THE. So Z is T, I is H, and T is E. That cracks nine letters at once.</p>
+
+      <div class="freq-panel" id="freq-panel" hidden>
+        <h3><span aria-hidden="true">📊 </span>Letter frequency, the detective's ruler</h3>
+        <p>English leans on a few letters. A short secret cannot hide that lean. Compare the two columns. This counting trick is {% include term.html t="frequency analysis" %}.</p>
+        <div class="freq-cols">
+          <div>
+            <p class="freq-title">In everyday English</p>
+            <div id="freq-english"></div>
+          </div>
+          <div>
+            <p class="freq-title">In this secret message</p>
+            <div id="freq-puzzle"></div>
+          </div>
+        </div>
+        <p class="fine-print">Real tools do not have this problem. {% include term.html t="AES-256" %} scrambles raw bits, so the scrambled output looks like pure noise with no letter counts at all.</p>
+      </div>
+
+      <p class="answer-line" id="answer-line-4" aria-live="polite"></p>
+    </div>
+
+    <div class="level-result" id="result-4" hidden>
+      <p class="solved-stamp">✅ Cracked: THE CAT LOCKS THE GATE</p>
+      <p class="takeaway"><strong>Security lesson:</strong> even with trillions of ways to scramble 26 letters, human language leaves letter-frequency footprints. Real disk encryption such as {% include term.html t="AES-256" %} scrambles raw bits with 2<sup>256</sup> possible keys, so zero footprints remain. Even every supercomputer on Earth, working together, could not brute-force it.</p>
+    </div>
+  </section>
+
+  <section id="sticker">
+    <h2 class="tilt"><span aria-hidden="true">🕵️ </span>Master Codebreaker sticker</h2>
+    <p id="sticker-lock" class="sticker sticker-locked">Locked. Crack all four ciphers to earn it.</p>
+    <div id="sticker-win" hidden>
+      <p class="quest-sticker">🕵️ Master Codebreaker</p>
+      <p class="sticker">Bonus sticker unlocked. Cadet rank unchanged.</p>
+      <p>You broke a reverse code, a shift wheel, a mirror alphabet, and a full substitution puzzle. More importantly, you now know <em>why</em> they all fall: every one of them leaves a pattern a patient detective can follow.</p>
+      <p class="button-row">
+        <a class="button" href="{{ '/side-quests/encryption-basics/' | relative_url }}">Back to Secret Codes 101</a>
+        <a class="button button-quiet" href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Back to Lesson 1.15</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent">
+        <summary>Parent tip</summary>
+        <p>This lab teaches the failure of classical ciphers, which is exactly the reason modern encryption looks the way it does. Each level is a different failure: no key (reverse), too few keys (Caesar), a fixed key everyone can learn (mirror), and a big key space beaten by statistics rather than guessing (substitution).</p>
+        <p><strong>Level 4 is the one worth talking about.</strong> A substitution cipher has about 4 × 10<sup>26</sup> possible alphabets, which sounds unbreakable, and yet a human with a frequency chart and a guess at "THE" can open it in minutes. That is why real systems do not encrypt letters at all. They encrypt bits, in blocks, with a key that changes the output completely.</p>
+        <p><strong>Keep the distinction clear.</strong> A puzzle code protects a note from a bored sibling. It does not protect a bank account. The family's real locks live in the vault and the break-glass envelope, not in a spy game.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Believing a fun cipher protects something real.</strong> Fix: keep puzzles for games. Real secrets go in the password manager and the envelope.</li>
+          <li><strong>Typing a real password into an answer box.</strong> Fix: pretend answers only. The page sends nothing, but screens and browser histories are real.</li>
+          <li><strong>Assuming "more scrambled" means "safer".</strong> Fix: the substitution cipher is more scrambled than Caesar and still falls to counting. Strength comes from the key, not from how confusing it looks.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/caesar-cipher/' | relative_url }}">Caesar cipher</a></li>
+          <li><a href="{{ '/appendix/substitution-cipher/' | relative_url }}">Substitution cipher</a></li>
+          <li><a href="{{ '/appendix/frequency-analysis/' | relative_url }}">Frequency analysis</a></li>
+          <li><a href="{{ '/appendix/brute-force/' | relative_url }}">Brute force</a></li>
+          <li><a href="{{ '/appendix/aes-256/' | relative_url }}">AES-256</a></li>
+          <li><a href="{{ '/side-quests/encryption-basics/' | relative_url }}">Secret Codes 101</a></li>
+          <li><a href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Lesson 1.15: Lock the Disk</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><button type="button" class="quiet-button" id="breaker-reset">🔁 Clear this lab and start again</button></p>
+
+  {% include progress.html %}
+
+  <p class="button-row">
+    <a class="button" href="{{ '/side-quests/encryption-basics/' | relative_url }}">Back to Secret Codes 101</a>
+    <a class="button button-quiet" href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Back to Lesson 1.15</a>
+  </p>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</article>
+<script src="{{ '/assets/js/breaker.js' | relative_url }}"></script>

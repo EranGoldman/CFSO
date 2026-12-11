@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/sq-a-hardware-fit/"
   - label: "Choose Your Shield"
     path: "/lessons/a3-01-choose-shield/"
+  - label: "The Box Lives Here"
+    path: "/lessons/a1-17-box-lives-here/"
 ---

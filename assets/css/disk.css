@@ -1,0 +1,116 @@
+/* Lesson 15 disk lock: hard safety stop, OS lookup strip, step notes.
+   Shared type, pills, quiz, drawers, and progress live in passport.css and keys.css. */
+
+.safety-stop-hard {
+  background: #fff1d6;
+  border: 4px solid #b3261e;
+  border-left-width: 12px;
+}
+
+.safety-stop-lead {
+  margin: 0 0 0.6rem;
+  color: #7a130d;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.safety-stop-rule {
+  margin: 0.6rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 2px dashed #b3261e;
+}
+
+.safety-stop p:last-child {
+  margin-bottom: 0;
+}
+
+.os-heading {
+  margin: 1.3rem 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.os-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.os-card {
+  margin: 0;
+  padding: 0.85rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #d8e6ff;
+}
+
+.os-name {
+  margin: 0 0 0.2rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.os-tool {
+  margin: 0 0 0.3rem;
+  padding: 0.15rem 0.55rem;
+  display: inline-block;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.os-where {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.step-count {
+  margin: 0.9rem 0 0.2rem;
+  font-weight: 800;
+}
+
+.disk-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.disk-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+.quest-portal {
+  background: #fff8d6;
+  border: 4px dashed #1b263b;
+}
+
+.quest-portal h3 {
+  margin: 0.2rem 0 0.5rem;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.quest-portal .button {
+  margin-top: 0.2rem;
+}
+
+@media (max-width: 40rem) {
+  .safety-stop-lead {
+    font-size: 1.1rem;
+  }
+}

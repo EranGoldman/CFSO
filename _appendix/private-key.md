@@ -9,4 +9,6 @@ used_in:
     path: "/side-quests/passbolt-docker/"
   - label: "A Tunnel in the House"
     path: "/lessons/a3-11-tunnel-home/"
+  - label: "Secret Codes 101: How Encryption Works"
+    path: "/side-quests/encryption-basics/"
 ---

@@ -7,6 +7,8 @@ wikipedia: "https://en.wikipedia.org/wiki/Wi-Fi"
 used_in:
   - label: "Guests and Gadget Street"
     path: "/lessons/a2-08-guest-street/"
+  - label: "The Box Lives Here"
+    path: "/lessons/a1-17-box-lives-here/"
 ---
 
 Some routers have no guest setting. Writing that down is a finished lesson.

@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-02-passwords/"
   - label: "Three Keys Move In"
     path: "/lessons/a1-04-three-keys/"
+  - label: "Secret Codes 101: How Encryption Works"
+    path: "/side-quests/encryption-basics/"
 ---

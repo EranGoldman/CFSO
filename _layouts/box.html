@@ -1,0 +1,313 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-box"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🗺️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A fort map stays in the fort. Today you draw every gate, and nobody gets to photograph the key box." %}
+    {% capture goal_html %}
+    <p>By the end, one paper map shows where the post office sits and where every gadget with a tiny computer brain lives. Your Family Device Inventory list is updated too, so nothing on the network is a mystery.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>The router is the post office in the hallway. A post office in a shop window is easier for strangers to stare at. You still do not open the mailbags today.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Locks You Can Touch is done, and a parent walks with you. You will look, draw, and count. You will not unplug a cable, press a reset button, log in, or move the box. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="tiny-brain">
+    <h2 class="tilt"><span aria-hidden="true">🧠 </span>What counts as a smart device?</h2>
+    <div class="concept-card">
+      <p class="concept-lead">A {% include term.html t="CPU" %} is a tiny computer brain.</p>
+      <p>It is not just inside laptops and phones. Your router, smart TV, game console, smart speaker, doorbell, Wi-Fi printer, and even the robot vacuum all have a CPU inside.</p>
+      <p class="concept-rule"><strong>The rule:</strong> if it has a brain and connects to Wi-Fi, Bluetooth, or the internet, it goes on your map.</p>
+    </div>
+    <ul class="brain-list">
+      <li><span aria-hidden="true">🔌 </span><strong>Plugs in and thinks:</strong> a router, a TV, a console, a printer.</li>
+      <li><span aria-hidden="true">🔋 </span><strong>Charges and thinks:</strong> a phone, a tablet, a watch, a handheld console.</li>
+      <li><span aria-hidden="true">🤖 </span><strong>Hides and thinks:</strong> a speaker, a doorbell, a thermostat, a robot vacuum, a smart bulb.</li>
+    </ul>
+  </section>
+
+  <section id="legend">
+    <h2 class="tilt"><span aria-hidden="true">🗺️ </span>Spot every tiny brain</h2>
+    <p>These are the five symbols you will draw on your paper map. Read the list under each one, then go hunting.</p>
+
+    <p class="tally-line" id="tally-line" aria-live="polite">Marked 0 smart devices on my map!</p>
+
+    <ul class="tech-grid" id="tech-grid">
+      <li class="tech-tile" data-tech="network">
+        <button type="button" class="tech-tap" aria-pressed="false">
+          <span class="tech-icon" aria-hidden="true">📡</span>
+          <span class="tech-name">Network box <em>(the post office)</em></span>
+          <span class="tech-count" data-count hidden aria-hidden="true">0</span>
+        </button>
+        <p class="tech-list" id="tech-network">Modem, main Wi-Fi router, mesh Wi-Fi pods, switches.</p>
+        <p class="tech-flag"><span aria-hidden="true">👀 </span>Can a stranger see it, or its password sticker, from a window or the front door?</p>
+      </li>
+
+      <li class="tech-tile" data-tech="computers">
+        <button type="button" class="tech-tap" aria-pressed="false">
+          <span class="tech-icon" aria-hidden="true">💻</span>
+          <span class="tech-name">Desktops, laptops &amp; tablets</span>
+          <span class="tech-count" data-count hidden aria-hidden="true">0</span>
+        </button>
+        <p class="tech-list" id="tech-computers">Family PC, work desks, school laptops, iPads and Android tablets.</p>
+      </li>
+
+      <li class="tech-tile" data-tech="phones">
+        <button type="button" class="tech-tap" aria-pressed="false">
+          <span class="tech-icon" aria-hidden="true">📱</span>
+          <span class="tech-name">Phones &amp; wearables</span>
+          <span class="tech-count" data-count hidden aria-hidden="true">0</span>
+        </button>
+        <p class="tech-list" id="tech-phones">Phones and smartwatches. Mark the nighttime charging spot too!</p>
+      </li>
+
+      <li class="tech-tile" data-tech="screens">
+        <button type="button" class="tech-tap" aria-pressed="false">
+          <span class="tech-icon" aria-hidden="true">📺</span>
+          <span class="tech-name">Smart TVs, screens &amp; consoles</span>
+          <span class="tech-count" data-count hidden aria-hidden="true">0</span>
+        </button>
+        <p class="tech-list" id="tech-screens">Smart TVs, streaming sticks, smart displays, game consoles.</p>
+      </li>
+
+      <li class="tech-tile" data-tech="sneaky">
+        <button type="button" class="tech-tap" aria-pressed="false">
+          <span class="tech-icon" aria-hidden="true">🤖</span>
+          <span class="tech-name">Sneaky CPU appliances</span>
+          <span class="tech-count" data-count hidden aria-hidden="true">0</span>
+        </button>
+        <p class="tech-list" id="tech-sneaky">Smart speakers, doorbells, cameras, thermostats, robot vacuums, Wi-Fi printers, smart plugs and bulbs, smart kitchen and laundry machines.</p>
+      </li>
+    </ul>
+
+    <p class="tally-note">
+      <button type="button" class="quiet-button" id="tally-reset">Reset my tally</button>
+    </p>
+    <p class="fine-print">Tap a symbol each time you spot one on your walk. The tally stays in this browser and goes nowhere else. A paper tick works just as well.</p>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Six steps to a finished fort map</h2>
+    <p>One walk, one pencil, one parent. Tick each card only when it is really done.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 6 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="post">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">👀 </span>Find the post office, hands off today</h3>
+        <p>Walk with a parent and point at the modem and the main Wi-Fi {% include term.html t="router" %}. Say where they sit: hallway shelf, TV cupboard, top of the fridge. Then check one thing with your eyes only: can someone outside the window, or a visitor at the front door, see the box or its password sticker?</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">✋ </span>Do not unplug a cord, press a reset button, or slide the box today. Eyes and pencil only.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="sketch">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">✏️ </span>Sketch your home floor plan on paper</h3>
+        <p>Draw a simple box for each room: living room, kitchen, bedrooms, hallway, bathroom. Add a door and a couple of windows if you like. It does not have to be art. It has to be clear enough that a parent can point at a room and you both know which one.</p>
+        <p class="device-note"><span aria-hidden="true">🏠 </span>One floor is enough. If your home has two floors, draw the one where the box and the screens live.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="stamp">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🗺️ </span>Stamp every smart device, room by room</h3>
+        <p>Walk one room at a time and draw the five symbols wherever they belong: 📡 💻 📱 📺 🤖. Include the charging spot where the family phones sleep, because that is where the brains sit overnight.</p>
+        <p class="device-note"><span aria-hidden="true">🔍 </span>Count as you go. A room with nothing in it is a fine answer, and it still goes on the map as an empty room.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="inventory">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">📋 </span>Update your Family Device Inventory list</h3>
+        <p>Pull out the {% include term.html t="asset inventory" %} from the <em>Fort Roll Call</em> side quest, or start one today. Add every smart TV, mesh pod, printer, or smart appliance you just found. Then cross off anything retired, donated, or thrown away.</p>
+        <p class="device-note"><span aria-hidden="true">🧾 </span>The map shows where a gadget sits. The list shows what it is. A device that is on neither is the device everyone forgets.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="rule">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">📜 </span>Write your guest rule on the map</h3>
+        <p>Agree with a parent on one clear rule, then write it in the corner of the map. Here is a good one to say out loud:</p>
+        <p class="rule-quote">“Visitors ask a parent before joining Wi-Fi or plugging anything into our network. Nobody photographs the router sticker.”</p>
+        <p class="fine-print">One rule, not five. A rule that everyone can repeat from memory is a rule that survives a party.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="offline">
+        <p class="step-num" aria-hidden="true">6</p>
+        <h3><span aria-hidden="true">🔒 </span>Store the map offline</h3>
+        <p>Tuck the finished map and the updated inventory list into the family paper folder with a parent. Paper in a drawer beats a photo on a phone, because a photo syncs to the cloud and a phone gets lost.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🚫 </span>Never post a map of your rooms and gadgets online. It is a floor plan of your family's stuff, and it stays at home.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Six steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Walk the house with a parent, draw the floor plan, mark every gadget with a CPU, update the family inventory list, write one guest rule, and keep the map on paper at home.</p>
+    </noscript>
+  </section>
+
+  <section id="print-sheet">
+    <h2 class="tilt"><span aria-hidden="true">🖨️ </span>Print a blank Home Tech Map</h2>
+    <p>A {% include term.html t="home tech map" %} is the paper drawing of where every gadget sits. Print this page and draw on it, or copy the boxes onto any paper you already have. It is blank on purpose, so your house stays your house.</p>
+    <p><button type="button" class="button" id="print-map"><span aria-hidden="true">🖨️ </span>Print blank home map &amp; inventory sheet</button></p>
+
+    <div class="print-sheet" id="map-sheet">
+      <div class="sheet-head">
+        <div class="sheet-title-block">
+          <p class="sheet-title">MY HOME TECH MAP <span class="sheet-keep">(Keep Offline!)</span></p>
+          <p class="sheet-meta">Family: ______________________ · Date: ____________</p>
+        </div>
+        <ul class="sheet-legend" aria-label="Map symbols">
+          <li><span aria-hidden="true">📡</span> Network box</li>
+          <li><span aria-hidden="true">💻</span> Computer or tablet</li>
+          <li><span aria-hidden="true">📱</span> Phone or watch</li>
+          <li><span aria-hidden="true">📺</span> TV, screen, console</li>
+          <li><span aria-hidden="true">🤖</span> Sneaky CPU</li>
+        </ul>
+      </div>
+
+      <div class="map-grid" aria-hidden="true">
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="none" focusable="false" role="presentation">
+          <defs>
+            <pattern id="mapdot" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="2.3" fill="#b9c7dd"></circle>
+            </pattern>
+          </defs>
+          <rect width="1000" height="620" fill="url(#mapdot)"></rect>
+        </svg>
+        <p class="map-hint">Draw your rooms here, then stamp the symbols where each gadget lives.</p>
+      </div>
+
+      <div class="rule-box">
+        <p class="rule-box-label"><span aria-hidden="true">📜 </span>Guest rule</p>
+        <p class="rule-line">____________________________________________________________</p>
+        <p class="rule-line">____________________________________________________________</p>
+      </div>
+
+      <table class="log-table">
+        <caption>Inventory update log</caption>
+        <thead>
+          <tr>
+            <th scope="col">New / moved device</th>
+            <th scope="col">Room</th>
+            <th scope="col">Has a CPU?</th>
+            <th scope="col">Added to inventory?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <p class="sheet-foot">Keep this page at home. No serial numbers, no MAC addresses, no Wi-Fi name, no password.</p>
+    </div>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three quick questions. Pass them and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. One map, one list, one guest rule, kept on paper. That is a fort with a real gate list.</p>
+    </div>
+    <noscript>
+      <p>Guests ask a parent before joining Wi-Fi or plugging in. Smart TVs, printers, speakers, and robot vacuums all have a CPU. The map stays on paper because it is private family information.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You now know every gate in the fort, and a guest rule guards the front one.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>A location map plus a device inventory is real security architecture.</strong> Security teams keep both: an inventory says what exists, and a map says where it sits and who can reach it. That pairing is exactly what Arc 2 needs, because {% include term.html t="guest network" %} segmentation asks "which gadgets should not share a street with the family laptops?" Without a map, that question has no answer.</p>
+        <p><strong>Two quick physical details to check while walking around.</strong> First, is the router's default admin or Wi-Fi password sticker visible to a visitor, a cleaner, or a delivery driver at the door, or through a ground-floor window? Peel-and-hide it, photograph it into the vault, or write it on the enclosure sheet instead. Second, are indoor cameras and smart speakers only in rooms everyone in the house is comfortable with? A camera in a hallway is a family decision. A camera in a bathroom is never fine, and a camera a teenager does not know about is a trust problem, not a security win.</p>
+        <p><strong>Expect about twenty connected devices in a modern home.</strong> Most families guess five. The gap is the whole point of this lesson: smart plugs, doorbells, printers, vacuums, and old phones in drawers each hold a network connection and often stale {% include term.html t="firmware" %}.</p>
+        <p><strong>Let the child own the pencil, not the passwords.</strong> The map is a drawing exercise with a real security outcome. Your job is to open doors, confirm the room names, and keep the inventory list somewhere private.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Unplugging the router or bumping a cable while looking behind a shelf.</strong> Fix: eyes only today, and let a parent move anything. Undo: plug the lead back into the same socket and wait two minutes; if the internet stays down, a parent checks the cables and the modem lights, not a new password. A work call does not come back after a two-minute outage.</li>
+          <li><strong>Forgetting the "invisible" CPUs.</strong> Fix: walk the house once looking only for gadgets that plug in and think, and use the router's connected-devices page with a parent as a second check. Undo: add the missing gadget to the map and the inventory list as soon as you spot it. A smart TV, Wi-Fi printer, smart plug, or doorbell camera is a small computer with an account, and an account needs a password like any other.</li>
+          <li><strong>Photographing the finished map and sharing it.</strong> Fix: keep the only copy on paper in the family folder. Undo: delete the post if you still can, and treat the map as leaked, because it is. A floor plan plus a gear list tells a stranger where the router is, what the house contains, and which room to walk into.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson retires an old gadget properly.</p>
+        <ul>
+          <li><a href="{{ '/appendix/router/' | relative_url }}">Router</a></li>
+          <li><a href="{{ '/appendix/cpu/' | relative_url }}">CPU</a></li>
+          <li><a href="{{ '/appendix/asset-inventory/' | relative_url }}">Asset inventory</a></li>
+          <li><a href="{{ '/appendix/iot/' | relative_url }}">IoT</a></li>
+          <li><a href="{{ '/appendix/guest-network/' | relative_url }}">Guest network</a></li>
+          <li><a href="{{ '/appendix/physical-security/' | relative_url }}">Physical security</a></li>
+          <li><a href="{{ '/appendix/wi-fi/' | relative_url }}">Wi-Fi</a></li>
+          <li><a href="{{ '/appendix/break-glass-envelope/' | relative_url }}">Break-glass envelope</a></li>
+          <li><a href="{{ '/side-quests/device-inventory/' | relative_url }}">Side quest: Fort Roll Call</a></li>
+          <li><a href="{{ '/lessons/a1-18-goodbye-gadget/' | relative_url }}">Next: Goodbye, Old Gadget</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a1-18-goodbye-gadget/' | relative_url }}">Next lesson: Goodbye, Old Gadget</a></p>
+</article>
+<script src="{{ '/assets/js/box.js' | relative_url }}"></script>

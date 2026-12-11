@@ -394,6 +394,7 @@ add(dict(
 """,
 ))
 
+# a1-15-disk-lock is hand-built in _layouts/disk.html. Do not regenerate it.
 add(dict(
     slug="a1-15-disk-lock",
     title="Lock the Disk",
@@ -424,53 +425,54 @@ add(dict(
 add(dict(
     slug="a1-16-lost-phone",
     title="The Lost-Phone Plan",
-    description="Write the lost-phone steps on paper and put them in the envelope. Do not lock the phone you are holding.",
-    summary="Write a lost-phone plan with a parent and store it in the envelope.",
+    description="One paper plan covers every missing gadget: lost, stolen, sold, donated, or thrown away.",
+    summary="Any gadget can go missing. One paper plan covers all of them.",
     arc=1, number=16, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=116,
-    mission="Write the lost-phone steps on paper, put them in the envelope, and have a parent open the phone maker's official lost-device page. Do not remote-lock the phone you are holding.",
-    goal="By the end, the envelope contains a lost-phone plan and you have seen the maker's official page.",
+    mission="Write the one-page lost-device plan, put it in the envelope, deregister one old device, and say the zero-shame rule out loud.",
+    goal="By the end, one page in the envelope covers every family gadget that can go missing, and the old devices are signed out.",
     analogy="A lost phone is a house key left on a bus. The plan is who you call, and how a parent locks the door from another house.",
-    before="Locks You Can Touch and the envelope are done. The phone stays in the room. VERIFY the maker's lost-device page. Apple, Google, and other makers use different pages.",
-    parent="You open the official page. You do not sign the child into a device-finding account as the only owner. " + PILOT,
-    wrong="Remote-locking the only phone as a joke. Fix: unlock it with the screen lock you already tested. Undo: a parent uses the account that started the lock, from the maker's official page.",
-    quiz_q="Where does the lost-phone plan live?",
-    quiz_a="On paper in the break-glass envelope. Not as a photo in the camera roll.",
-    learn="The plan is used again on Incident Day. You write it now.",
-    links=[("/appendix/lost-device-plan/", "Lost-device plan"), ("/appendix/remote-lock/", "Remote lock"), ("/lessons/a1-17-box-lives-here/", "Next: The Box Lives Here")],
-    lead="You write the plan while the phone is still in the house.",
+    before="Locks You Can Touch and Lock the Disk are done, and the envelope has room for one more page. Pick one family gadget to start with. Nothing is wiped or locked today. VERIFY the finder page on the maker's own site.",
+    parent="Do the five-minute Deregister Audit once a year on Amazon, Apple, Google, streaming, and console accounts. Never remove a stolen phone from Find My, because that turns off the activation lock. " + PILOT,
+    wrong="Throwing a dead Kindle or tablet into the trash while it is still signed in. Fix: log in on another computer and remove the device first. Undo: deregister it now, then check the account purchase history for anything the family did not buy.",
+    quiz_q="Why was a stranger able to buy books on the family's account?",
+    quiz_a="The Kindle was dead but still signed in. A dead battery is not a sign-out.",
+    learn="The plan is used again on Incident Day. You write it now, while every gadget is still in the house.",
+    links=[("/appendix/lost-device-plan/", "Lost-device plan"), ("/appendix/remote-lock/", "Remote lock"), ("/appendix/device-finder/", "Device finder"), ("/lessons/a1-17-box-lives-here/", "Next: The Box Lives Here")],
+    lead="A missing gadget is a house key left on a bus. Today you write the plan before the bus leaves.",
     steps="""
-1. A {% include term.html t="lost-device plan" %} is the paper list for a missing phone: who to tell, how a parent locks it, how you prove it is yours.
-2. A {% include term.html t="remote lock" %} is a parent locking that phone from another screen. You will not press it today.
-3. On paper, write four lines: tell a parent, the parent opens the maker's official lost-device page, the parent can lock the phone, the unlock secret is in the envelope.
-4. A parent finds that official page by the phone maker's name and checks the result. Leave it open long enough to see it is the maker's site. VERIFY the address bar with a parent.
-5. Put the paper in the envelope and seal it again.
-6. Checkpoint: the plan is in the envelope, and the phone in your hand still unlocks with the screen lock.
+1. A {% include term.html t="lost-device plan" %} is the paper list for a missing gadget: who to tell, how a parent locks it, how you prove it is yours.
+2. A {% include term.html t="device finder" %} is the maker's official page. Apple, Google, and Microsoft each have one. Bookmark it on a calm day.
+3. A parent opens one signed-in devices list and removes one old gadget. That is a {% include term.html t="deregister" %}.
+4. On paper, write four lines: who to call first, the official finder addresses, the carrier number, and the serial number or {% include term.html t="IMEI" %}.
+5. Put the paper in the envelope. Say the zero-shame rule out loud together.
+6. Checkpoint: the plan is in the envelope, and the phone in your hand is still signed in, unlocked, and working.
 """,
 ))
 
 add(dict(
     slug="a1-17-box-lives-here",
     title="The Box Lives Here",
-    description="Sketch where the internet box sits and write one guest rule. Move the box only with a parent.",
-    summary="Draw where the router sits and agree that guests see locked screens.",
+    description="Map where the router sits and where every gadget with a CPU lives, then update the Family Device Inventory list.",
+    summary="Draw the fort map, stamp every gadget with a CPU, and keep the map on paper.",
     arc=1, number=17, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=117,
-    mission="Sketch where the internet box sits and write one guest rule: screens get locked. Move the box only if a parent agrees and you can put it back.",
-    goal="By the end, a sketch shows where the router sits, and guests have one written rule.",
+    mission="Draw the home map, stamp every gadget with a CPU, update the Family Device Inventory list, write one guest rule, and keep the map offline.",
+    goal="By the end, one paper map shows where the post office sits and where every gadget with a tiny computer brain lives, and the Family Device Inventory list is updated.",
     analogy="The router is the post office in the hallway. A post office in a shop window is easier for strangers to stare at. You still do not open the mailbags today.",
-    before="Locks You Can Touch is done. You will look at the box. You will not log in.",
-    parent="You decide if the box moves. Moving it can pause the internet. You can put it back. " + PILOT,
-    wrong="Unplugging the box to tidy a shelf during someone else's class. Fix: plug it back into the same power and the same wall lead. Undo: wait a few minutes. If the internet stays down, a parent checks the leads, not a new password.",
-    quiz_q="What is the guest rule from this lesson?",
-    quiz_a="Screens get locked when a guest is near. You do not hand a guest an unlocked phone.",
-    learn="The post office gets a fuller tour in the next arc. Today it is a box in a room.",
-    links=[("/appendix/router/", "Router"), ("/lessons/a1-18-goodbye-gadget/", "Next: Goodbye, Old Gadget"), ("/parents/", "Parent guide")],
-    lead="The internet box is furniture with a job. Today you draw it.",
+    before="Locks You Can Touch is done, and a parent walks with you. You will look, draw, and count. You will not unplug a cable, press a reset button, log in, or move the box.",
+    parent="You decide if the box moves. Moving it can pause the internet. Check whether the router sticker is visible to visitors or through a window, and whether indoor cameras sit only in rooms the whole family agrees on. " + PILOT,
+    wrong="Unplugging the box to tidy a shelf during someone else's class. Fix: eyes only today. Undo: plug the lead back into the same socket and wait two minutes; if the internet stays down, a parent checks the leads, not a new password.",
+    quiz_q="Why do we keep the finished map and the inventory list on paper instead of posting them online?",
+    quiz_a="Because a map of your rooms and devices is private family information. It stays at home.",
+    learn="The post office gets a fuller tour in the next arc. Today it is a box in a room, and a map of every gate in the fort.",
+    links=[("/appendix/router/", "Router"), ("/appendix/cpu/", "CPU"), ("/appendix/asset-inventory/", "Asset inventory"), ("/side-quests/device-inventory/", "Side quest: Fort Roll Call"), ("/lessons/a1-18-goodbye-gadget/", "Next: Goodbye, Old Gadget")],
+    lead="The internet box is furniture with a job. Today you draw every gate in the fort.",
     steps="""
-1. A {% include term.html t="router" %} is the post office in the house. It moves traffic between your home and the internet company. You will not log in.
-2. Walk to the box with a parent. Sketch the room. Mark the box. Notice if it sits in a window or under a pile of coats.
-3. Write one guest rule on the sketch: lock screens when a guest is in the room.
-4. Move the box only if a parent agrees and the leads can go back the same way. If you move it, wait until a phone loads one page, then you may leave it there.
-5. Checkpoint: the sketch exists, the guest rule is written, and the internet works as well as it did when you started.
+1. A {% include term.html t="CPU" %} is a tiny computer brain. It sits inside far more than laptops and phones.
+2. A {% include term.html t="router" %} is the post office in the house. Walk to it with a parent and look, hands off.
+3. Sketch one floor, a box per room. Then stamp the five symbols where each gadget lives.
+4. Update the {% include term.html t="asset inventory" %} from Fort Roll Call. Add the new gadgets, cross off the retired ones.
+5. Write one guest rule in the corner of the map, and keep the map and the list on paper at home.
+6. Checkpoint: the map exists, the inventory list matches it, the guest rule is written, and the internet works as well as it did when you started.
 """,
 ))
 

@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Wi-Fi"
 used_in:
   - label: "A New Doorbell Password"
     path: "/lessons/a2-07-wifi-password/"
+  - label: "The Box Lives Here"
+    path: "/lessons/a1-17-box-lives-here/"
 ---

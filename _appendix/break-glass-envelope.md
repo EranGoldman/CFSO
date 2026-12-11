@@ -29,6 +29,12 @@ used_in:
     path: "/lessons/a1-13-envelope/"
   - label: "Fine-Print Detective"
     path: "/side-quests/privacy-policy-detective/"
+  - label: "Lock the Disk"
+    path: "/lessons/a1-15-disk-lock/"
+  - label: "The Lost-Phone Plan"
+    path: "/lessons/a1-16-lost-phone/"
+  - label: "The Box Lives Here"
+    path: "/lessons/a1-17-box-lives-here/"
 ---
 
 This is a CFSO word. The Wikipedia page is about disaster recovery in general.

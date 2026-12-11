@@ -9,4 +9,8 @@ used_in:
     path: "/side-quests/passbolt-docker/"
   - label: "Three Copies, Two Kinds, One Far Away"
     path: "/lessons/a1-11-three-copies/"
+  - label: "Lock the Disk"
+    path: "/lessons/a1-15-disk-lock/"
+  - label: "The Lost-Phone Plan"
+    path: "/lessons/a1-16-lost-phone/"
 ---

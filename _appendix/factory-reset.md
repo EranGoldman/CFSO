@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Factory_reset"
 used_in:
   - label: "Goodbye, Old Gadget"
     path: "/lessons/a1-18-goodbye-gadget/"
+  - label: "The Lost-Phone Plan"
+    path: "/lessons/a1-16-lost-phone/"
 ---

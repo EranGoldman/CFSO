@@ -1,0 +1,239 @@
+/* Lesson 16 lost device: story callout, three-scene playbook, notes,
+   printable plan sheet. Shared type, pills, tabs, steps, quiz, drawers,
+   and progress live in passport.css, keys.css, and locks.css. */
+
+.lesson-subtitle {
+  margin: -0.2rem 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #4a3b6b;
+}
+
+/* True story */
+
+.story-callout {
+  margin: 0.9rem 0;
+  padding: 1rem 1.05rem;
+  background: #fffdf2;
+  border: 4px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 #ffe0b8;
+}
+
+.story-callout p {
+  margin: 0 0 0.6rem;
+}
+
+.story-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.story-lead {
+  font-weight: 800;
+}
+
+.story-beat {
+  padding: 0.35rem 0.7rem;
+  display: inline-block;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+  transform: rotate(-1.5deg);
+}
+
+.story-lesson {
+  margin-top: 0.9rem;
+  padding: 0.8rem 0.9rem;
+  background: #e5fff3;
+  border: 3px solid #0c6a3e;
+  border-radius: 16px;
+}
+
+.story-lesson-kicker {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-weight: 800;
+  color: #052216;
+}
+
+.story-lesson p:last-child {
+  margin-bottom: 0;
+}
+
+/* Playbook tabs: longer labels than the lesson 14 zones, so they stack
+   on a small screen instead of squeezing into a three-letter column. */
+
+#device-playbook .zone-tab {
+  text-align: left;
+}
+
+#device-playbook .zone-panel h3 {
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+/* Step cards hold a three-row OS strip, and one URL is longer than a
+   phone column. Keep the card from widening its grid column. */
+
+#mission-steps .step-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#mission-steps .os-tool {
+  overflow-wrap: anywhere;
+}
+
+#device-playbook .zone-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1.35rem;
+}
+
+#device-playbook .zone-list li {
+  margin: 0.55rem 0;
+}
+
+.zone-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+/* Step notes and the spoken rule */
+
+.device-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.device-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+.plan-mini {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+
+.plan-mini li {
+  margin: 0.35rem 0;
+}
+
+.shame-quote {
+  margin: 0.6rem 0;
+  padding: 0.8rem 0.9rem;
+  background: #fff1f6;
+  border: 3px dashed #1b263b;
+  border-radius: 16px;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+/* Printable plan sheet */
+
+.plan-sheet {
+  margin: 0.9rem 0;
+  padding: 1.1rem 1.15rem;
+  background: #fff;
+  border: 4px solid #1b263b;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 #d8e6ff;
+}
+
+.plan-sheet-title {
+  margin: 0 0 0.2rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.plan-sheet-sub {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.plan-lines {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.plan-lines li {
+  margin: 0 0 0.8rem;
+}
+
+.plan-line-label {
+  margin: 0 0 0.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.plan-line-fill {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.plan-sheet-foot {
+  margin: 0.9rem 0 0;
+  padding-top: 0.65rem;
+  border-top: 2px dashed #1b263b;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Print: the sheet travels to the printer, nothing else does. */
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .passport > :not(#plan-card) {
+    display: none !important;
+  }
+
+  #plan-card > :not(.plan-sheet) {
+    display: none !important;
+  }
+
+  .plan-sheet {
+    margin: 0;
+    border: 3px solid #000;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .lesson-subtitle {
+    font-size: 1.02rem;
+  }
+
+  #device-playbook .zone-tab {
+    flex: 1 1 100%;
+  }
+
+  .story-callout,
+  .plan-sheet {
+    padding: 0.9rem;
+  }
+
+  .plan-line-fill {
+    font-size: 0.95rem;
+  }
+}

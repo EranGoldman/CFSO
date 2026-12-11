@@ -1,0 +1,182 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-codes"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Lesson 1.15: Lock the Disk</a>
+      <span aria-hidden="true">→</span>
+      <span aria-current="page">Secret Codes 101</span>
+    </nav>
+    <p class="lesson-kicker">🧩 Side Quest · Optional Sticker</p>
+    <h1 class="tilt">Secret Codes 101: How Encryption Works</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🔐 </span>Sticker: Code Maker</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Secret soup, a recipe key, and one very nosy little brother." %}
+    {% capture goal_html %}
+    <p>Build a scrambled secret message with a key, and explain why real computer {% include term.html t="encryption" %} uses giant keys instead of simple alphabet tricks.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Encryption turns a plain diary page into secret soup using a recipe key. Without the right key, nobody can un-mix the soup.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Nothing but this page. No account, no app, no money. Everything below runs inside this browser and never leaves it. A parent does not need to sit with you for the toy, but show them the secret soup when you are done. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="cipher-toy">
+    <h2 class="tilt"><span aria-hidden="true">🧪 </span>The secret-soup machine</h2>
+    <p>A {% include term.html t="plaintext" %} is the normal, readable message. Push it through a {% include term.html t="cipher" %} with a key, and it becomes {% include term.html t="ciphertext" %}: the scrambled soup. Try it. The two boxes change as you type.</p>
+
+    <div class="toy" id="cipher-toy-box">
+      <label class="toy-label" for="toy-input">1. Type a silly word</label>
+      <input
+        id="toy-input"
+        type="text"
+        maxlength="24"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        placeholder="PANCAKE"
+        aria-describedby="toy-safety">
+      <p class="toy-ideas" id="toy-ideas">
+        <span>Try one:</span>
+        <button type="button" class="chip" data-word="PANCAKE">PANCAKE</button>
+        <button type="button" class="chip" data-word="DRAGON">DRAGON</button>
+        <button type="button" class="chip" data-word="SPY KIT">SPY KIT</button>
+        <button type="button" class="chip" data-word="HELLO CADET">HELLO CADET</button>
+      </p>
+
+      <label class="toy-label" for="toy-shift">2. Pick your key: shift every letter by <output id="toy-shift-out" for="toy-shift">3</output></label>
+      <input id="toy-shift" type="range" min="1" max="25" step="1" value="3">
+
+      <div class="toy-flow">
+        <div class="toy-box">
+          <p class="toy-box-label">Plaintext</p>
+          <p class="toy-box-text" id="toy-plain">PANCAKE</p>
+        </div>
+        <p class="toy-op" aria-hidden="true">+</p>
+        <div class="toy-box toy-box-key">
+          <p class="toy-box-label">Key</p>
+          <p class="toy-box-text" id="toy-key">3</p>
+        </div>
+        <p class="toy-op" aria-hidden="true">=</p>
+        <div class="toy-box toy-box-code">
+          <p class="toy-box-label">Ciphertext</p>
+          <p class="toy-box-text" id="toy-cipher">SDQFDNH</p>
+        </div>
+      </div>
+
+      <p class="toy-alphabet" id="toy-alphabet" aria-live="polite"></p>
+      <p class="toy-roundtrip" id="toy-roundtrip"></p>
+
+      <p class="toy-safety" id="toy-safety"><span aria-hidden="true">🚫 </span><strong>Silly words only.</strong> Never type a real {% include term.html t="password" %}, a real name, or your address. A key that lives in a toy is not a secret.</p>
+
+      <p><button type="button" class="button" id="toy-claim" disabled>I made my secret code</button></p>
+    </div>
+  </section>
+
+  <section id="two-kinds">
+    <h2 class="tilt"><span aria-hidden="true">🗝️ </span>Two kinds of locks</h2>
+    <p>Your toy used one key for both directions. Real computers use that trick, and one more. Tap nothing. Just read the two doors.</p>
+
+    <div class="kinds-grid">
+      <article class="kind-card kind-card-same">
+        <p class="kind-tag">Same-key lock</p>
+        <h3><span aria-hidden="true">🗝️ </span>Symmetric</h3>
+        <p><strong>One key locks it and unlocks it.</strong> Like your diary padlock: the same little key clicks shut and opens.</p>
+        <p>This is what a laptop's {% include term.html t="disk encryption" %} uses. Modern disk locks use a strong cipher called {% include term.html t="AES-256" %}, and the same key does both jobs.</p>
+        <p class="kind-verdict"><span aria-hidden="true">⚡ </span>Fast and super tough. The catch: whoever needs to read the soup also needs the key.</p>
+      </article>
+
+      <article class="kind-card kind-card-open">
+        <p class="kind-tag">Open-padlock trick</p>
+        <h3><span aria-hidden="true">🔓 </span>Asymmetric, or public key</h3>
+        <p>You hand out <strong>open padlocks</strong> that anyone may snap shut. Only <em>your</em> secret {% include term.html t="private key" %} can open them.</p>
+        <p>The padlock you give away is the {% include term.html t="public key" %}. The key you never give away is the private key. They are a matched pair, made together.</p>
+        <p class="kind-verdict"><span aria-hidden="true">🌐 </span>Used by HTTPS websites, passkeys, and the VPNs later in this course. Slower, but no secret key ever has to travel.</p>
+      </article>
+    </div>
+
+    <p class="fine-print">So why does a disk use the same-key kind? Because the key never has to travel anywhere. It stays inside the machine that already knows it.</p>
+  </section>
+
+  <section id="nested-quest">
+    <div class="nested-banner">
+      <p class="nested-tag"><span aria-hidden="true">🧩 </span>Nested Side Quest · Bonus Lab</p>
+      <h2 class="nested-title"><span aria-hidden="true">🕵️ </span>Ready to break real codes?</h2>
+      <p>Step into the <strong>Code Breaker Lab</strong>! Crack four famous ciphers, including Julius Caesar's secret shift code, and see with your own hands why weak encryption fails.</p>
+      <p class="fine-print">Four levels · Sliders, mirror alphabets, and a spy frequency chart · Optional bonus sticker.</p>
+      <p><a class="button" href="{{ '/side-quests/encryption-basics/code-breaker/' | relative_url }}">Enter the Code Breaker Lab</a></p>
+    </div>
+  </section>
+
+  <section id="sticker">
+    <h2 class="tilt"><span aria-hidden="true">🔐 </span>Code Maker sticker</h2>
+    <p id="sticker-lock" class="sticker sticker-locked">The sticker is locked. Build one secret word above.</p>
+    <div id="sticker-win" hidden>
+      <p class="quest-sticker">🔐 Code Maker</p>
+      <p class="sticker">Optional sticker unlocked. Cadet rank unchanged.</p>
+      <p>You turned plaintext into ciphertext and back with a key. When a computer does that to a whole disk, it uses a key so big that guessing it would take longer than the sun has left to shine.</p>
+    </div>
+    <p class="fine-print">Now tick what you really did in the Mission Checklist at the bottom of the page. Stickers are for fun. They do not move your rank.</p>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent">
+        <summary>Parent tip</summary>
+        <p>This quest is the intuition behind Lesson 1.15. A child who has moved a slider until a word appeared has felt, not memorized, why a fixed shift is hopeless and why a giant random key is not.</p>
+        <p><strong>The shift toy is deliberately weak.</strong> It has 25 keys, so it is a teaching tool, not a secret-keeping tool. Do not let it become the family's way to hide anything real. Real tools use {% include term.html t="AES-256" %}, where the key space is about 1.1 × 10<sup>77</sup> possibilities.</p>
+        <p><strong>Keep passwords out of the toy.</strong> Anything typed into a browser page can be seen by extensions, screen sharing, or someone standing behind the chair. The lesson says silly words only, and it means it.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Typing a real password into the toy.</strong> Fix: only pretend words, and change any password that was typed. The page keeps nothing, but the screen and the browser history are real.</li>
+          <li><strong>Thinking a secret code is the same as strong encryption.</strong> Fix: a shift cipher has 25 keys. That is a paper puzzle, not a lock.</li>
+          <li><strong>Sending a "secret" message and the key in the same chat.</strong> Fix: if the key travels next to the message, there is no lock at all. That is exactly the problem the open-padlock trick solves.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/encryption/' | relative_url }}">Encryption</a></li>
+          <li><a href="{{ '/appendix/symmetric-encryption/' | relative_url }}">Symmetric encryption</a></li>
+          <li><a href="{{ '/appendix/public-key/' | relative_url }}">Public key</a></li>
+          <li><a href="{{ '/appendix/aes-256/' | relative_url }}">AES-256</a></li>
+          <li><a href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Back to Lesson 1.15: Lock the Disk</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  {% include progress.html %}
+
+  <p class="button-row">
+    <a class="button" href="{{ '/side-quests/encryption-basics/code-breaker/' | relative_url }}">Bonus: enter the Code Breaker Lab</a>
+    <a class="button button-quiet" href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Back to Lesson 1.15</a>
+  </p>
+</article>
+<script src="{{ '/assets/js/codes.js' | relative_url }}"></script>

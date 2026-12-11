@@ -17,4 +17,6 @@ used_in:
     path: "/lessons/a1-06-passkeys/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
+  - label: "The Lost-Phone Plan"
+    path: "/lessons/a1-16-lost-phone/"
 ---

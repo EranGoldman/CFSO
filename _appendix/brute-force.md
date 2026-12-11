@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Brute-force_attack"
 used_in:
   - label: "The Bouncer"
     path: "/lessons/a4-07-bouncer/"
+  - label: "Code Breaker Lab: Crack the Ciphers!"
+    path: "/side-quests/encryption-basics/code-breaker/"
 ---

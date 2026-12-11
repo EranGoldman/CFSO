@@ -108,7 +108,7 @@ T("local storage", "A small save-slot in the browser on this computer. CFSO poin
 T("location sharing", "A phone telling an app where it is. This course leaves it off unless a parent wants it for one app.", "Telling the street which house is yours.", "Location-based service")
 T("log", "A written trail of events a program saw.", "The night watch notebook.", "Logging (computing)")
 T("login", "The moment an account opens because a username and a secret matched.", "The door opening after the right knock.", "Login")
-T("lost-device plan", "The paper steps for a missing phone: who to tell, how a parent locks it, and how you prove it is yours.", "A fire drill written before the fire.", "Mobile security", "This is a CFSO phrase. The Wikipedia page is about mobile security in general.")
+T("lost-device plan", "The paper steps for a missing gadget: who to tell, how a parent locks it, and how you prove it is yours.", "A fire drill written before the fire.", "Mobile security", "This is a CFSO phrase. One plan covers phones, tablets, consoles, laptops, and e-readers. The Wikipedia page is about mobile security in general.")
 T("Markdown", "A simple way to write text that becomes a web page.", "Plain sentences with a few marks that the press understands.", "Markdown")
 T("master password", "The one password that opens the vault. A parent knows it. A copy for emergencies lives in the envelope, not in a photo.", "The key to the key ring.", "Password manager")
 T("metric", "A number about a computer over time, such as how full the disk is.", "One thermometer on the wall.", "Network monitoring")
@@ -155,7 +155,7 @@ T("Raspberry Pi", "A small computer. This course uses one the family already own
 T("Raspberry Pi Imager", "The official program a parent uses to put a Raspberry Pi system on a card.", "The tool that copies the suitcase onto the card.", "Raspberry Pi OS", "VERIFY the Imager steps on the Raspberry Pi site. No separate Wikipedia page for the Imager was assumed. The link is the operating system article.")
 T("recovery code", "A backup code that opens an account if the second lock is lost. It lives in the envelope.", "A spare bolt, written on paper, not photographed.", "Multi-factor authentication")
 T("redact", "To black out family details before any note leaves the house.", "A thick pen on a diary page.", "Data anonymization")
-T("remote lock", "A parent's way to lock a missing phone from another screen. You do not press it on the phone you are holding.", "Locking the front door from a neighbour's house.", "Smartphone", "VERIFY the phone maker's official lost-device page. Menus differ.")
+T("remote lock", "A parent's way to lock a missing gadget from another screen. You do not press it on the device you are holding.", "Locking the front door from a neighbour's house.", "Smartphone", "Apple says Mark As Lost, Google says Secure Device, and Microsoft says Lock. VERIFY the label on the maker's official finder page. Menus differ and move.")
 T("repository", "A project folder that Git remembers.", "The notebook itself.", "Repository (version control)")
 T("resolver", "A DNS helper that looks names up. Unbound is the one this course runs itself.", "The clerk who walks to the shelves.", "Domain Name System")
 T("restore", "Putting a file back from a backup and opening it to prove the copy is real.", "Using the spare key and opening the door.", "Backup")
@@ -205,6 +205,25 @@ T("WPA", "The lock on Wi-Fi. A parent picks the strongest mode the router actual
 
 NOTE_FOOTER = "\n\nLast checked: 2026-12-09. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.\n"
 
+T("activation lock", "The maker's lock that keeps a stolen or erased phone useless until the owner's account releases it.", "A padlock a thief can see but cannot open, even after wiping the device.", "Find My", "This is the Apple name. Google's version is Factory Reset Protection. Both live inside the finder service, which is why removing a stolen device from Find My is a bad idea.")
+T("deregister", "Removing a gadget from the list of devices allowed on an account, so it no longer has a key to that account.", "Taking a name off the guest list, not just asking the guest to leave.", "Factory reset", "This is a CFSO word. The Wikipedia article covers the wipe half. Deregistering is the account half, and the two are not the same step.")
+T("device finder", "The maker's official page that shows where your gadgets are and can lock or erase them.", "The lost-and-found desk run by the shop that made the thing, not a stranger's noticeboard.", "Find My", "Apple calls it Find My (icloud.com/find), Google calls it Find Hub (android.com/find, formerly Find My Device), and Microsoft calls it Find My Device (account.microsoft.com/devices). VERIFY the current page and menu names on the maker's own site.")
+T("home tech map", "A paper drawing of the house that marks where every gadget with a CPU sits.", "A fort map with every gate drawn on it, kept inside the fort.", "Floor plan", "This is a CFSO phrase. The drawing pairs with the family asset inventory: the map says where, the list says what. Keep it on paper and off the internet.")
+T("IMEI", "The unique number a phone or mobile tablet uses to identify itself on a mobile network.", "The licence plate of a phone. It stays with the device.", "International Mobile Equipment Identity", "Dial *#06# on most phones to show it. A parent writes it on the paper plan. A carrier can block a stolen IMEI from the mobile network.")
+T("serial number", "The unique number a maker prints on a gadget so it can be identified later.", "The licence plate of a laptop, tablet, or console.", "Serial number", "The sticker is often on the base, under a cover, or inside the settings screen. Write it on the paper plan, not only in the device.")
+
+# Side quest terms: Secret Codes 101 and the Code Breaker Lab.
+T("AES-256", "The strong same-key cipher used by modern disk encryption, with a 256-bit key.", "A padlock with 2 to the power 256 possible keys. Nobody is trying them all.", "Advanced Encryption Standard", "VERIFY the exact mode and key length on the device's own page. FileVault, BitLocker, and LUKS all use AES, but the settings are not identical.")
+T("Caesar cipher", "A cipher that moves every letter the same number of steps down the alphabet.", "A dial with 25 clicks. Turn it until the words appear.", "Caesar cipher")
+T("Cipher", "A set of rules for scrambling a message so it hides.", "A recipe for secret soup.", "Cipher")
+T("Ciphertext", "The scrambled message that comes out of a cipher.", "Secret soup. You need the recipe key to un-mix it.", "Ciphertext")
+T("Encryption key", "The secret number or recipe that scrambles a message and unscrambles it again.", "The recipe card for the soup. Without it, there is no un-mixing.", "Key (cryptography)")
+T("Frequency analysis", "Counting how often each letter appears, to guess what a substitution cipher means.", "A detective counting footprints to work out who walked through the mud.", "Frequency analysis")
+T("Plaintext", "The readable message before encryption turns it into soup.", "The diary page as you wrote it, before the lock and the recipe.", "Plaintext")
+T("Recovery key", "A long spare key that opens an encrypted disk when the normal login cannot. It lives on paper in the envelope.", "The spare key to a diary lock, kept in a sealed box in the hall.", "Key (cryptography)", "A system may call it a recovery key or a recovery password. BitLocker shows a 48-digit recovery password; FileVault shows a long recovery key. Either way it goes on paper in the break-glass envelope, never in a photo.")
+T("Substitution cipher", "A cipher that swaps each letter for a different one, using a scrambled alphabet.", "A secret code book where A means Q and B means W.", "Substitution cipher")
+T("Symmetric encryption", "One key both locks and unlocks the message. Laptop disk encryption uses this kind.", "A diary padlock with one little key that clicks shut and opens.", "Symmetric-key_algorithm")
+
 
 def collect_uses():
     uses = {name: [] for name in TERMS}
@@ -216,7 +235,8 @@ def collect_uses():
             if len(parts) > 2 and re.search(r"^published:\s*false\s*$", parts[1], re.M):
                 continue
             title = re.search(r'^title:\s*"(.*)"\s*$', parts[1], re.M).group(1)
-            url = f"/lessons/{path.stem}/"
+            permalink = re.search(r'^permalink:\s*"?(/\S*?)"?\s*$', parts[1], re.M)
+            url = permalink.group(1) if permalink else f"/lessons/{path.stem}/"
         else:
             title = "CFSO meets ISO 27001"
             url = "/parents/iso-27001/"

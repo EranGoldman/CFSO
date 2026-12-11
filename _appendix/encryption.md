@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-11-three-copies/"
   - label: "Lock the Disk"
     path: "/lessons/a1-15-disk-lock/"
+  - label: "Secret Codes 101: How Encryption Works"
+    path: "/side-quests/encryption-basics/"
 ---

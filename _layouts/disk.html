@@ -1,0 +1,220 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-disk"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">💿 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A locked screen is not the same as a locked disk. Today you check the disk." %}
+    {% capture goal_html %}
+    <p>By the end, you can say whether the disk is encrypted, a parent has written the recovery key on paper, and the computer still starts.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Disk encryption is a diary with a lock. Stealing the diary does not let a stranger read the pages.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Your break-glass envelope exists, and a parent picks one family computer. This sitting ends when the status is known and the computer still boots. You will not buy anything, and you will not reinstall a system today. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="safety-stop">
+    <h2 class="tilt"><span aria-hidden="true">🚨 </span>Safety stop, read this first</h2>
+    <div class="safety-stop safety-stop-hard">
+      <p class="safety-stop-lead"><span aria-hidden="true">🛑 </span>NEVER flip disk encryption ON until a parent is ready to save the <strong>recovery key</strong> on paper inside the Break-Glass Envelope (Lesson 1.13)!</p>
+      <p>A {% include term.html t="recovery key" %} is the spare key for the whole disk. Turning encryption on creates it, so the envelope has to be open on the table with a pen in hand <em>before</em> you touch the switch.</p>
+      <p class="safety-stop-rule"><strong>The rule: paper first, switch second.</strong> A recovery key that exists only on the screen you just encrypted is not saved at all. If the motherboard dies next month, that screen is gone too.</p>
+    </div>
+    <p class="fine-print">This is a grown-up-speed job. If the computer is five minutes from being needed for school, you are allowed to stop at "the status is off, we will do it Saturday".</p>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your six-step disk check</h2>
+    <p>One computer, one parent, one envelope. Tick each step only when it is really done.</p>
+
+    <h3 class="os-heading"><span aria-hidden="true">💿 </span>Where the lock hides on your computer</h3>
+    <p>Every system gives this lock a different name. Find your row, then look for those exact words.</p>
+    <ul class="os-strip">
+      <li class="os-card">
+        <p class="os-name"><span aria-hidden="true">🍎 </span>Mac</p>
+        <p class="os-tool">FileVault</p>
+        <p class="os-where">System Settings, then Privacy &amp; Security.</p>
+      </li>
+      <li class="os-card">
+        <p class="os-name"><span aria-hidden="true">🪟 </span>Windows</p>
+        <p class="os-tool">Device encryption or BitLocker</p>
+        <p class="os-where">Settings, then Privacy &amp; security. Many Home PCs show Device encryption; Pro editions show BitLocker.</p>
+      </li>
+      <li class="os-card">
+        <p class="os-name"><span aria-hidden="true">🐧 </span>Linux</p>
+        <p class="os-tool">LUKS</p>
+        <p class="os-where">Usually chosen while Linux is being installed. It is not a switch you flip on later.</p>
+      </li>
+      <li class="os-card">
+        <p class="os-name"><span aria-hidden="true">📱 </span>Phones, tablets, Chromebooks</p>
+        <p class="os-tool">On automatically</p>
+        <p class="os-where">Once a screen PIN or passcode is set, the storage is encrypted for you. Nothing to flip.</p>
+      </li>
+    </ul>
+    <p class="fine-print">Menu names move between versions, and some PCs hide the switch from the child account. Read the screen together with a parent, and check the maker's own help page before you click anything you do not recognize.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 6 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="find">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🔎 </span>Find the lock</h3>
+        <p>Open the page named in your row above. Read the words on the screen with a parent until you spot the lock. Some PCs hide it in a menu called Privacy, Security, or Protection. Say the name of the page out loud.</p>
+        <p class="disk-note"><span aria-hidden="true">⏱️ </span>Thirty seconds of reading beats an hour of guessing.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="status">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🗣️ </span>Say the status out loud</h3>
+        <p>Say the word on the screen so a parent hears it: <strong>On</strong> or <strong>Off</strong>. Write that word and today's date on the envelope margin. On is a finished, winning answer.</p>
+        <p class="fine-print">Already on? Skip to the restart step. The lock is doing its job, and now you both know it.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="paper">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">📝 </span>Paper first, switch second</h3>
+        <p>Open the {% include term.html t="break-glass envelope" %} on the table. A parent holds the pen. When the screen shows the recovery key or a 48-digit recovery password, it goes onto paper <strong>before</strong> anything else.</p>
+        <p class="disk-note disk-note-warn"><span aria-hidden="true">🚫 </span>Not a photo. Not a note app. Not "I will write it later". Later is exactly when the screen is gone.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="switch">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🔐 </span>Flip the one switch, with a parent driving</h3>
+        <p>Only if the status is Off, the screen shows a single switch, and a parent says yes. A parent clicks. You read the words on the screen out loud and write the key down.</p>
+        <p class="fine-print">On Linux, encryption is a choice made while installing, so this step becomes "write down what we found". Never reinstall a working family computer just to add a lock.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="finish">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">⏳ </span>Let it finish, or write a date</h3>
+        <p>Encryption can run for hours on a full drive. Keep the computer plugged in, awake, and on the charger. Do not force it off in the middle.</p>
+        <p class="disk-note"><span aria-hidden="true">📅 </span>If it cannot finish today, write <strong>FINISH BY ___</strong> on the envelope and leave the computer usable. That is a real, finished step.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="restart">
+        <p class="step-num" aria-hidden="true">6</p>
+        <h3><span aria-hidden="true">🔁 </span>Restart together, the proof</h3>
+        <p>Restart the computer, log in, and open one photo. That proves the new lock did not trap the family outside its own files.</p>
+        <p class="disk-note"><span aria-hidden="true">🔑 </span>If it asks for the recovery key, a parent reads it from the paper in the envelope. That is the envelope doing its job.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Six steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Find the disk-encryption status and read it aloud, write the recovery key on paper in the envelope before turning anything on, let encryption finish, and restart together to prove the computer still boots.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Two quick questions. Pass them and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Paper first, switch second, restart third. That order never changes.</p>
+    </div>
+    <noscript>
+      <p>The recovery key goes on paper in the envelope before encryption is turned on, and you restart afterward to prove the computer still boots.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>A {% include term.html t="screen lock" %} protects a device that is awake. The {% include term.html t="disk encryption" %} lock protects the files on a device that is off and in someone else's hands. That is the difference in one line, and it is the whole reason this lesson exists.</p>
+        <p><strong>Find the key before you trust the lock.</strong> FileVault shows a recovery key when it is enabled. BitLocker generates a 48-digit recovery password, and on a PC signed in with a Microsoft account that key may also be copied to the account's device page. Check where it went, then still write it on paper in the envelope. A key you cannot find on the worst day is not a key.</p>
+        <p><strong>Windows Home and Windows Pro differ.</strong> Full BitLocker management is usually a Pro feature, while many Home machines offer the simpler Device encryption. If the switch is missing, that is an answer, not a failure: write "not offered on this PC" on the envelope and move on.</p>
+        <p><strong>Time and risk.</strong> A large, older drive can take hours, and the machine must stay powered. Never start encryption right before school, a trip, or a deadline. Newer Macs with Apple silicon or a T2 chip encrypt as they write, so the wait is short there.</p>
+        <p><strong>Do not encrypt a dying drive.</strong> If the disk is clicking, full, or already showing errors, take a {% include term.html t="backup" %} first. Encryption is not a repair, and it will not save files that a failing drive is about to lose.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Encryption is on and the recovery key is nowhere.</strong> Fix: paper first, every time, before the switch. Undo: if the machine still boots, turn the key up in the settings and write it down now. If it does not boot, stop and use the maker's official recovery steps with a parent.</li>
+          <li><strong>A parent cannot unlock the family computer.</strong> Fix: a parent account exists, and the recovery key is in the envelope. A device only one child can open is one forgotten digit from a factory reset.</li>
+          <li><strong>Force-shutting-down halfway through encryption.</strong> Fix: keep it plugged in and let it finish. Undo: restart and let it resume; if it will not, a parent uses the recovery key and the maker's repair page. Do not keep pressing buttons.</li>
+          <li><strong>Thinking encryption is a backup.</strong> Encryption stops a thief from reading a stolen disk. It does not bring back a deleted photo or a file a scammer scrambled. The Arc 1 backups still do that job.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson checks that a missing phone can be locked and found.</p>
+        <ul>
+          <li><a href="{{ '/appendix/disk-encryption/' | relative_url }}">Disk encryption</a></li>
+          <li><a href="{{ '/appendix/encryption/' | relative_url }}">Encryption</a></li>
+          <li><a href="{{ '/appendix/recovery-key/' | relative_url }}">Recovery key</a></li>
+          <li><a href="{{ '/appendix/disk/' | relative_url }}">Disk</a></li>
+          <li><a href="{{ '/appendix/break-glass-envelope/' | relative_url }}">Break-glass envelope</a></li>
+          <li><a href="{{ '/lessons/a1-16-lost-phone/' | relative_url }}">Next: The Lost-Phone Plan</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. The disk is the layer under the screen lock, and now you know its name.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="side-quest-portal">
+    <h2 class="tilt"><span aria-hidden="true">🌍 </span>Optional side quest</h2>
+    <div class="quest-callout quest-portal">
+      <p class="quest-kicker"><span aria-hidden="true">🔐 </span>Side quest · Optional sticker</p>
+      <h3>Secret Codes 101: How Encryption Works</h3>
+      <p>Discover how {% include term.html t="encryption" %} scrambles secrets into soup, and unlock a bonus <strong>Code Breaker Lab</strong> where you crack real spy ciphers: Julius Caesar's shift code, a mirror alphabet, and a boss-level substitution puzzle.</p>
+      <p class="fine-print">Optional sticker · Does not block Cadet rank · About 10 minutes.</p>
+      <p><a class="button" href="{{ '/side-quests/encryption-basics/' | relative_url }}">Enter the side quest</a></p>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a1-16-lost-phone/' | relative_url }}">Next lesson: The Lost-Phone Plan</a></p>
+</article>
+<script src="{{ '/assets/js/disk.js' | relative_url }}"></script>

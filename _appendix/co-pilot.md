@@ -31,6 +31,16 @@ used_in:
     path: "/side-quests/passbolt-docker/"
   - label: "Fine-Print Detective"
     path: "/side-quests/privacy-policy-detective/"
+  - label: "Lock the Disk"
+    path: "/lessons/a1-15-disk-lock/"
+  - label: "Secret Codes 101: How Encryption Works"
+    path: "/side-quests/encryption-basics/"
+  - label: "Code Breaker Lab: Crack the Ciphers!"
+    path: "/side-quests/encryption-basics/code-breaker/"
+  - label: "The Lost-Phone Plan"
+    path: "/lessons/a1-16-lost-phone/"
+  - label: "The Box Lives Here"
+    path: "/lessons/a1-17-box-lives-here/"
 ---
 
 This is a CFSO word. Do not open an aircraft co-pilot article. Parental controls are a nearby idea, not the same job.

@@ -7,6 +7,10 @@ wikipedia: "https://en.wikipedia.org/wiki/Disk_encryption"
 used_in:
   - label: "Lock the Disk"
     path: "/lessons/a1-15-disk-lock/"
+  - label: "Secret Codes 101: How Encryption Works"
+    path: "/side-quests/encryption-basics/"
+  - label: "Code Breaker Lab: Crack the Ciphers!"
+    path: "/side-quests/encryption-basics/code-breaker/"
 ---
 
 FileVault, BitLocker, and Linux disk locks differ. VERIFY the steps for the one computer in the room. Encryption can take longer than the lesson.

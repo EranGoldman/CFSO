@@ -9,6 +9,8 @@ used_in:
     path: "/lessons/a1-14-locks/"
   - label: "Pocket Keyring"
     path: "/side-quests/mobile-vault-app/"
+  - label: "Lock the Disk"
+    path: "/lessons/a1-15-disk-lock/"
 ---
 
 This is a CFSO phrase. The Wikipedia page is computer security in general.
