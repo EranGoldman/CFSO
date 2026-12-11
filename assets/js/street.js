@@ -6,7 +6,7 @@
   root.setAttribute("data-ready", "yes");
 
   var STORE = "cfso.street.v1";
-  var STEPS = ["notes", "devices", "colour", "draw", "safety"];
+  var STEPS = ["notes", "devices", "color", "draw", "safety"];
   var QUESTIONS = [
     {
       prompt: "What is a subnet in Internet City?",
@@ -180,7 +180,8 @@
   cards.forEach(function (card, cardIndex) {
     var id = "pair-" + (cardIndex + 1);
     card.setAttribute("data-pair", id);
-    var pairName = "pair " + (cardIndex + 1);
+    var ips = card.querySelectorAll(".pair-ip");
+    var pairName = ips.length === 2 ? ips[0].textContent.trim() + " and " + ips[1].textContent.trim() : "this pair";
     card.querySelectorAll(".pair-choice").forEach(function (button) {
       var isSame = button.getAttribute("data-pick") === "same";
       button.setAttribute("aria-label", (isSame ? "Same street" : "Different street") + " for " + pairName);
@@ -204,11 +205,7 @@
         renderCard(card);
         if (gameFeedback) {
           gameFeedback.textContent = "";
-          gameFeedback.appendChild(mascotLine(
-            card.getAttribute("data-answer") === "same"
-              ? "Yes! Both addresses start with " + card.getAttribute("data-streets") + ", so they chat right on the street."
-              : "Yes! " + card.getAttribute("data-streets") + " are not one street, so the router gate passes the message along."
-          ));
+          gameFeedback.appendChild(mascotLine(card.getAttribute("data-yes") || "Yes! Same first three numbers means same street."));
         }
         renderScore();
         persist();

@@ -91,7 +91,7 @@ layout: default
       <p class="game-score" id="game-score" aria-live="polite">0 of 4 answered.</p>
 
       <div class="game-grid">
-        <article class="pair-card" data-answer="same" data-streets="192.168.1 and 192.168.1" data-hint="Look at group three: both say 192.168.1. Same street, so they can chat without the gate.">
+        <article class="pair-card" data-answer="same" data-yes="Yes! Both start with 192.168.1, so they chat right on the street and never touch the highway." data-hint="Look at group three: both say 192.168.1. Same street, so they can chat without the gate.">
           <p class="pair-label">Pair 1</p>
           <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">192.168.1.42</span></p>
           <div class="pair-choices">
@@ -101,7 +101,7 @@ layout: default
           <p class="pair-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Same Street!</strong> Both start with <code>192.168.1</code>, so they talk directly and never touch the highway.</p>
         </article>
 
-        <article class="pair-card" data-answer="highway" data-streets="192.168.1 and 192.168.50" data-hint="Group three is 1 on one side and 50 on the other. Two different streets, so the gate has to help.">
+        <article class="pair-card" data-answer="highway" data-yes="Yes! Street .1 and street .50 are two different roads, so the router gate passes the message along." data-hint="Group three is 1 on one side and 50 on the other. Two different streets, so the gate has to help.">
           <p class="pair-label">Pair 2</p>
           <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">192.168.50.10</span></p>
           <div class="pair-choices">
@@ -111,7 +111,7 @@ layout: default
           <p class="pair-reveal" hidden><span aria-hidden="true">🛣️ </span><strong>Different Street!</strong> Street <code>.1</code> and street <code>.50</code> are two roads, so the router gate has to pass the message along.</p>
         </article>
 
-        <article class="pair-card" data-answer="same" data-streets="10.0.0 and 10.0.0" data-hint="Both start with 10.0.0. A different numbers game, but the same street rule.">
+        <article class="pair-card" data-answer="same" data-yes="Yes! Both live on 10.0.0. Different street name, same rule: they chat locally." data-hint="Both start with 10.0.0. A different numbers game, but the same street rule.">
           <p class="pair-label">Pair 3</p>
           <p class="pair-ips"><span class="pair-ip">10.0.0.5</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">10.0.0.19</span></p>
           <div class="pair-choices">
@@ -121,7 +121,7 @@ layout: default
           <p class="pair-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Same Street!</strong> Both live on <code>10.0.0</code>. Different street name, same rule: they chat locally.</p>
         </article>
 
-        <article class="pair-card" data-answer="highway" data-streets="192.168.1 and the public internet" data-hint="203.0.113.8 is a public address out in Internet City, not a house on your street. That one always takes the highway.">
+        <article class="pair-card" data-answer="highway" data-yes="Yes! 203.0.113.8 is a public address out in Internet City, not a house on your street, so the message leaves through the gate." data-hint="203.0.113.8 is a public address out in Internet City, not a house on your street. That one always takes the highway.">
           <p class="pair-label">Pair 4</p>
           <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip pair-ip-public">203.0.113.8</span></p>
           <div class="pair-choices">
@@ -141,8 +141,8 @@ layout: default
   </section>
 
   <section id="steps">
-    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Five steps: look, colour, draw</h2>
-    <p>No router changes today. You read numbers off screens, colour them on paper, and draw one road. A parent holds the device and taps.</p>
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Five steps: look, color, draw</h2>
+    <p>No router changes today. You read numbers off screens, color them on paper, and draw one road. A parent holds the device and taps.</p>
 
     <p class="step-count" id="step-count" aria-live="polite">0 of 5 steps done.</p>
 
@@ -163,9 +163,9 @@ layout: default
         <button type="button" class="button step-done" aria-pressed="false">Step done</button>
       </article>
 
-      <article class="step-card" data-step="colour">
+      <article class="step-card" data-step="color">
         <p class="step-num" aria-hidden="true">3</p>
-        <h3><span aria-hidden="true">🎨 </span>Colour-code the street name</h3>
+        <h3><span aria-hidden="true">🎨 </span>Color-code the street name</h3>
         <p>Write the three addresses on paper. Underline the <strong>first three numbers</strong> in blue: that is the street name. Circle the <strong>last number</strong> in yellow: that is each gadget's house number.</p>
         <p class="device-note"><span aria-hidden="true">🟦🟨 </span>Look along the blue parts. They should match. If one does not, that device may be on a different street, and that is worth writing down.</p>
         <button type="button" class="button step-done" aria-pressed="false">Step done</button>
