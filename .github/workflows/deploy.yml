@@ -81,6 +81,10 @@ jobs:
           for needle in ("./data:/data", "./output/public:", "./output/paid:"):
               if needle not in text:
                   sys.exit("missing project path " + needle)
+          deploy = Path(".github/workflows/deploy.yml").read_text()
+          for name in ("cert.md", "about.md", "index.md", "404.html"):
+              if ("            " + name + " \\") not in deploy:
+                  sys.exit("deploy copy list is missing " + name)
           PY
 
       - name: Unit tests
@@ -309,6 +313,7 @@ jobs:
             _config.yml \
             _config.docker.yml \
             404.html \
+            cert.md \
             about.md \
             index.md \
             parents.md \
@@ -505,6 +510,10 @@ jobs:
           chmod 1777 data
           # This project's app and web only. Other Compose projects stay up.
           if ! compose --profile build run --rm --build jekyll-build; then
+            exit 1
+          fi
+          if ! test -f output/public/cert/index.html; then
+            echo "certificate check page was not built" >&2
             exit 1
           fi
           if ! grep -q 'could not be sent' app/cfso/web.py; then
