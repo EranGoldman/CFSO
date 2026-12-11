@@ -33,7 +33,7 @@
 <p>GDPR Article 8 applies when a site relies on a child's consent for an online service offered directly to a child. Luxembourg's Law of 1 August 2018 did not set a lower age, so that age stays 16. A child under 16 cannot give that consent alone. A parent or legal guardian has to give it or allow it.</p>
 <p>This site does not ask a child to consent, to register, or to pay. The register page is for a parent. Arc 1 can be read with no account.</p>
 <p>The nickname form asks for a nickname of 1 to 40 characters. It refuses an email address. It has no box for a legal name, a birthday, or a school. It does not test whether the nickname is a real name. If you type a real name, it is stored as the nickname.</p>
-<p>The public certificate shows the nickname only if you tick "Show this nickname on the public certificate page". Otherwise the page says the parent chose to leave the nickname off. It always shows this sentence: "{{ disclaimer }}"</p>
+<p>The public certificate shows the nickname only if you tick "Show this nickname on the public certificate page". Otherwise the page says the parent chose to leave the nickname off. The certificate itself is issued by Aumint Academy and carries the learner's real name.</p>
 
 <h2>What we process, why, and how long</h2>
 <p>The legal basis is GDPR Article 6. "Until you delete the account" means until <a href="/delete-account">Delete this account</a> removes the live rows.</p>
@@ -84,7 +84,7 @@
       <td>Until you clear this site's data in the browser.</td>
     </tr>
     <tr>
-      <td>The public certificate page at <code>/certs/</code> plus an id. It shows the rank (Cadet, Officer, Chief, or Exam), the issue date, and the sentence in the disclaimer. It shows the nickname only if you ticked the box.</td>
+      <td>The public certificate page at <code>/certs/</code> plus an id. It shows the rank (Cadet, Officer, Chief, or Exam) and the issue date. It shows the nickname only if you ticked the box. The certificate itself is issued by Aumint Academy.</td>
       <td>Article 6(1)(b).</td>
       <td>Until you delete the account. The link then stops working.</td>
     </tr>
@@ -145,12 +145,12 @@
 <p>The site does not check an identity document. You are responsible for that tick being true.</p>
 
 <h2>What you are buying</h2>
-<p>Arc 1 is free to read with no account. Other chapters open after a parent pays a one-time fee. The fee is not a subscription. Nothing renews.</p>
+<p>Arc 1 is free to read with no account. Other chapters open after a parent pays a one-time fee of EUR 35. That fee covers the full course and the real Aumint Academy certificate. The fee is not a subscription. Nothing renews.</p>
 <p>"Lifetime" means for as long as cfso.online offers the paid chapters that payment opened. If Aumint.io S.à r.l.-S stops offering them, it will post a notice on the site with as much warning as it reasonably can.</p>
 <p>You must verify the parent email before you pay. The account page shows this server's switch. With <code>per_student</code>, one payment opens the paid chapters for one nickname. With <code>per_family</code>, one payment covers every nickname on the account. An account holds up to 8 nicknames.</p>
 <p>The payment is for your family, for the nickname or the account that switch covers. You may read the lessons and use the labs at home. You may not resell access, copy the lessons to sell them, scrape the site, or run the lessons as a commercial course.</p>
 <p>Paid chapters open when Stripe confirms the payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
-<p>The amount and the currency are the Stripe Price. They are shown on Stripe's page before you pay. They are not written into this website's files. This website does not add a tax line of its own. The amount you confirm on Stripe is the amount you pay.</p>
+<p>The price is EUR 35, paid once. The amount you confirm on Stripe is the amount you pay. This website does not add a tax line of its own.</p>
 <p>Aumint.io S.à r.l.-S is registered for Luxembourg VAT under LU33372867. The invoice for a payment should show the VAT that applies to that sale. The amount you confirm on Stripe is the amount you pay.</p>
 <p>The pay button appears only when the Stripe keys are set and these pages are marked ready on the server. The operator can close checkout again by turning that switch off.</p>
 
@@ -161,8 +161,8 @@
 <p>The exam is a paid page. It stays closed until the question bank has at least 80 questions. The exam page says when it is still closed.</p>
 
 <h2>Certificates</h2>
-<p>A certificate is a page on this site. The link looks like <code>/certs/</code> followed by an id. Anyone with the link can open it. The page shows the rank (Cadet, Officer, Chief, or Exam), the issue date, and this sentence: "{{ disclaimer }}" It shows the nickname only if you ticked that box. It has no QR code. It is not a digitally signed file.</p>
-<p>It is a learning certificate from this blog. It is not an official qualification. This site does not use the words "accredited" or "official certification".</p>
+<p>The certificate is a real certificate issued by Aumint Academy. The course covers about 90% of the CISSP certificate material. The certificate is issued when the learner passes the final exam. Access to the full course and the certificate is EUR 35, paid once.</p>
+<p>The public certificate page looks like <code>/certs/</code> followed by an id. Anyone with the link can open it. It shows the rank (Cadet, Officer, Chief, or Exam) and the issue date. It shows the nickname only if you ticked that box. Aumint Academy needs the learner's real name and a real postal address to issue the certificate; a parent provides those details, not the child.</p>
 <p>We may remove a certificate that was issued by mistake or obtained by fraud. The control you can use yourself is <a href="/delete-account">Delete this account</a>, which removes every certificate on the account. A refund does not, by itself, take the certificate page down. The <a href="/refunds">refunds</a> page says what a refund does close.</p>
 
 <h2>Your account</h2>
@@ -234,7 +234,7 @@ Date: [TODAY'S DATE]
     <li>Decide how long login-try rows are kept. The software currently keeps them with no expiry, including after account deletion.</li>
     <li>Keep accounting documents in the seller's books for 10 years from the close of the financial year (Code de commerce, article 16). This app deletes payment rows when the account is deleted. Do not tell parents the website archives invoices for 10 years until a real process does that, and then describe it in "Accounting copies".</li>
     <li>Do not write that a refund takes the certificate page down, unless the software is changed to do that. Today the link keeps working until the account is deleted.</li>
-    <li>Do not write that a parent can enter a child's legal name in a separate box, or that a certificate has a QR code or a digital signature. Those are not in the software.</li>
+    <li>Do not write that a parent can enter the learner's legal name in a box on this site, or that a certificate has a QR code or a digital signature, unless the software is changed to do that. Today the parent provides the name and postal address to Aumint Academy outside this site.</li>
     <li>Effective date of these pages: 2026-12-11. Change the date at the top if you edit them again.</li>
     <li>Read <a href="/privacy">/privacy</a>, <a href="/terms">/terms</a>, and <a href="/refunds">/refunds</a> on the live site. Then set <code>LEGAL_READY=true</code>.</li>
   </ul>

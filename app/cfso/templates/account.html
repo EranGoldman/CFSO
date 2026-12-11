@@ -4,7 +4,7 @@
 <h1 class="tilt">Parent desk</h1>
 <p>Signed in as {{ current_parent.email }}.</p>
 {% if need_paid %}
-<p class="box box-warning">That chapter is paid. Pick a nickname, then pay once for that nickname. Arc 1 stays free.</p>
+<p class="box box-warning">That chapter is paid. Pick a nickname, then pay once (EUR 35) for that nickname. Arc 1 stays free.</p>
 {% endif %}
 {% if current_student %}
 <p>Selected nickname: <strong>{{ current_student.nickname }}</strong>.</p>
@@ -16,6 +16,7 @@
 {% else %}
 <p>No nickname is selected. <a href="/students">Add one</a>.</p>
 {% endif %}
+<p>Full course plus the real Aumint Academy certificate: EUR 35, paid once. The certificate is issued when the final exam is finished.</p>
 <p>This server's switch is <code>{{ access_scope }}</code>. <code>per_student</code> means one payment opens every paid chapter for one nickname. <code>per_family</code> means one payment covers every nickname on the account.</p>
 {% if payments_configured and legal_ready %}
 <form method="post" action="/checkout/start">

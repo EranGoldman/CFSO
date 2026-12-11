@@ -16,3 +16,5 @@ permalink: /about/
 {% endif %}
 
 <p>A parent is the co-pilot. Read the <a href="{{ '/parents/' | relative_url }}">parent guide</a> before a lesson that touches a router, a disk, or money.</p>
+
+<p>The full course plus the real Aumint Academy certificate costs EUR 35, paid once. The certificate is issued after the final exam. The course covers about 90% of the CISSP certificate material. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.</p>

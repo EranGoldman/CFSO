@@ -2,7 +2,7 @@
 {% block title %}Exam{% endblock %}
 {% block main %}
 <h1 class="tilt">Exam</h1>
-<p>{{ disclaimer }}</p>
+<p>{{ cert_statement }} {{ price_statement }}</p>
 {% if not open_now %}
 <p class="box box-cost">The exam is not open yet. The question bank needs at least 80 questions before a paper can be drawn.</p>
 {% elif not unlocked %}

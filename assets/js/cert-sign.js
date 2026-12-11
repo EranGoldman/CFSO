@@ -1,4 +1,4 @@
-/* Practice certificates for Lesson 1.
+/* Cadet certificates for Lesson 1.
    No secret key lives here, and a real name is never put in a token.
    window.CFSO_CERT_SIGN(payload) may replace the preview signer.
    It receives { v, k, d, m, n? } and must not be given a real name.

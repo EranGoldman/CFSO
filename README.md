@@ -13,6 +13,8 @@ Six side quests are optional and do not move Officer or Chief. The older sample 
 
 On GitHub Pages every published lesson is public, and ticks stay in the browser. The Docker build keeps Arc 1 public and serves arcs 2–6 after a parent pays. A logged-in parent stores ticks for one nickname.
 
+The course price is EUR 35, paid once. That covers the full course and the real Aumint Academy certificate, which is issued after the final exam and covers about 90% of the CISSP certificate material. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
+
 The GitHub repository is https://github.com/erangoldman/CSFO.
 The live site is https://cfso.online/.
 

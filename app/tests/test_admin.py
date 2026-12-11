@@ -1,6 +1,6 @@
 from sqlalchemy import select
 
-from cfso import create_app
+from cfso import billing, create_app
 from cfso.db import Session
 from cfso.models import Certificate, Parent, Purchase, Student
 from tests.conftest import csrf, register_and_login
@@ -110,3 +110,138 @@ def test_bad_admin_email_refuses_to_boot(database_url):
         assert "ADMIN_EMAILS" in str(exc)
     else:
         raise AssertionError("a bad operator email should stop the app")
+
+
+def test_non_operator_cannot_mark_a_parent_paid(client):
+    register_and_login(client, "other@example.com")
+    token = csrf(client)
+    client.post("/students", data={"csrf_token": token, "nickname": "Fox"})
+    db = Session()
+    parent = db.scalar(select(Parent).where(Parent.email == "other@example.com"))
+    student = db.scalar(select(Student).where(Student.parent_id == parent.id))
+    parent_id, student_id = parent.id, student.id
+    Session.remove()
+
+    token = csrf(client)
+    denied = client.post(
+        "/admin/parents/" + parent_id + "/paid",
+        data={"csrf_token": token, "student_id": student_id},
+    )
+    assert denied.status_code == 403
+    db = Session()
+    assert db.scalar(select(Purchase).where(Purchase.parent_id == parent_id)) is None
+    Session.remove()
+
+
+def test_operator_marks_a_nickname_paid_then_undoes_it(client, app):
+    app.config["SETTINGS"].admin_emails = frozenset({"boss@example.com"})
+    register_and_login(client, "other@example.com")
+    token = csrf(client)
+    client.post("/students", data={"csrf_token": token, "nickname": "Fox"})
+    db = Session()
+    parent = db.scalar(select(Parent).where(Parent.email == "other@example.com"))
+    student = db.scalar(select(Student).where(Student.parent_id == parent.id))
+    parent_id, student_id = parent.id, student.id
+    Session.remove()
+
+    register_and_login(client, "boss@example.com")
+    token = csrf(client)
+    granted = client.post(
+        "/admin/parents/" + parent_id + "/paid",
+        data={"csrf_token": token, "student_id": student_id},
+        follow_redirects=True,
+    )
+    assert granted.status_code == 200
+    assert b"Marked as paid" in granted.data
+    db = Session()
+    purchases = db.scalars(select(Purchase).where(Purchase.parent_id == parent_id)).all()
+    assert len(purchases) == 1
+    purchase = purchases[0]
+    assert purchase.status == "paid"
+    assert purchase.scope == "per_student"
+    assert purchase.student_id == student_id
+    assert purchase.stripe_price_id == "operator-manual"
+    assert purchase.paid_at is not None
+    assert billing.has_unlock(db, parent_id, student_id)
+    purchase_id = purchase.id
+    Session.remove()
+
+    token = csrf(client)
+    again = client.post(
+        "/admin/parents/" + parent_id + "/paid",
+        data={"csrf_token": token, "student_id": student_id},
+        follow_redirects=True,
+    )
+    assert b"Already marked as paid" in again.data
+    db = Session()
+    assert len(db.scalars(select(Purchase).where(Purchase.parent_id == parent_id)).all()) == 1
+    Session.remove()
+
+    token = csrf(client)
+    undone = client.post(
+        "/admin/parents/" + parent_id + "/paid/" + purchase_id + "/undo",
+        data={"csrf_token": token},
+        follow_redirects=True,
+    )
+    assert undone.status_code == 200
+    assert b"The manual grant is removed" in undone.data
+    db = Session()
+    assert not billing.has_unlock(db, parent_id, student_id)
+    assert db.get(Purchase, purchase_id).status == "revoked"
+    Session.remove()
+
+
+def test_admin_paid_grant_needs_csrf(client, app):
+    app.config["SETTINGS"].admin_emails = frozenset({"boss@example.com"})
+    register_and_login(client, "other@example.com")
+    token = csrf(client)
+    client.post("/students", data={"csrf_token": token, "nickname": "Fox"})
+    db = Session()
+    parent = db.scalar(select(Parent).where(Parent.email == "other@example.com"))
+    student = db.scalar(select(Student).where(Student.parent_id == parent.id))
+    parent_id, student_id = parent.id, student.id
+    Session.remove()
+
+    register_and_login(client, "boss@example.com")
+    blocked = client.post(
+        "/admin/parents/" + parent_id + "/paid",
+        data={"student_id": student_id},
+    )
+    assert blocked.status_code == 400
+    db = Session()
+    assert db.scalar(select(Purchase).where(Purchase.parent_id == parent_id)) is None
+    Session.remove()
+
+
+def test_operator_marks_a_family_paid(client, app):
+    app.config["SETTINGS"].access_scope = "per_family"
+    app.config["SETTINGS"].admin_emails = frozenset({"boss@example.com"})
+    register_and_login(client, "other@example.com")
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    db = Session()
+    parent = db.scalar(select(Parent).where(Parent.email == "other@example.com"))
+    parent_id = parent.id
+    student_ids = [
+        student.id for student in db.scalars(select(Student).where(Student.parent_id == parent_id)).all()
+    ]
+    Session.remove()
+
+    register_and_login(client, "boss@example.com")
+    token = csrf(client)
+    granted = client.post(
+        "/admin/parents/" + parent_id + "/paid",
+        data={"csrf_token": token},
+        follow_redirects=True,
+    )
+    assert granted.status_code == 200
+    assert b"Marked as paid" in granted.data
+    db = Session()
+    purchase = db.scalar(select(Purchase).where(Purchase.parent_id == parent_id))
+    assert purchase.scope == "per_family"
+    assert purchase.student_id is None
+    assert purchase.stripe_price_id == "operator-manual"
+    for student_id in student_ids:
+        assert billing.has_unlock(db, parent_id, student_id)
+    Session.remove()

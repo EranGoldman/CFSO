@@ -9,7 +9,7 @@
   var params = new URLSearchParams(window.location.search);
   var token = params.get("token") || "";
   if (!token) {
-    status.textContent = "Open a certificate link to check it. Lesson 1 makes a practice link.";
+    status.textContent = "Open a certificate link to check it. Lesson 1 makes a Cadet certificate link.";
     return;
   }
   var result = window.CFSOCert.verifyToken(token);
@@ -23,7 +23,7 @@
   }
   status.textContent = result.verified
     ? "A signer checked this Cadet certificate."
-    : "This is a practice Cadet certificate made in a browser. This website did not store it.";
+    : "This is a Cadet certificate made in this browser. This website did not store it.";
   if (result.payload.m === "code" && result.payload.n) {
     nameLine.textContent = "Codename: " + result.payload.n;
   } else {

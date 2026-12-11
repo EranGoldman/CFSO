@@ -24,7 +24,7 @@ add(dict(
 3. Your {% include term.html t="rank" %} starts at Cadet. {% include term.html t="points" %} go up when you finish a lesson. They are saved as {% include term.html t="local storage" %} in this browser. There is no account and no public name.
 4. A {% include term.html t="mission" %} is a real task in the house. Ticking a box is not the mission. Doing the thing is the mission.
 5. The {% include term.html t="quiz" %} at the end is a quick check. A {% include term.html t="parent check" %} means a parent saw you do the mission.
-6. Write your first name on paper only. Draw a badge and write Cadet. A parent signs it. That paper is your first {% include term.html t="certificate" %}. It is a learning certificate from this blog, not an official qualification.
+6. Write your first name on paper only. Draw a badge and write Cadet. A parent signs it. That paper is your first rank card. The real Aumint Academy certificate comes after the final exam.
 7. Checkpoint: the paper has a signature, and nobody typed a password into this website.
 """,
 ))
@@ -545,7 +545,7 @@ add(dict(
     wrong="A parent answers the hard questions. Fix: hand the mouse back and let the child choose. Undo: a retake reshuffles the choices, so a second attempt is practice rather than a repeat.",
     quiz_q="What score passes the Cadet exam?",
     quiz_a="12 out of 15, which is 80 percent. A retake reshuffles the answer choices.",
-    learn="The exam is a learning check from this blog, not an accredited qualification. It stays in this browser.",
+    learn="The Cadet exam is a checkpoint. The real Aumint Academy certificate comes after the final exam.",
     links=[("/appendix/exam/", "Exam"), ("/appendix/pass-mark/", "Pass mark"), ("/lessons/a2-01-post-office/", "Next arc: The Post Office in the Hallway")],
     lead="Fifteen real choices stand between Cadet and the streets under the house.",
     steps="""

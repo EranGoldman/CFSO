@@ -64,13 +64,15 @@ SMTP_PASSWORD_FILE=/run/secrets/smtp_password
 
 Losing `fernet.key` means those sealed files cannot be opened. Keep a second copy with the age backup identity, on paper, outside the site directory and outside the backup folder.
 
-In the Stripe Dashboard, create a one-time Price and put its id in `STRIPE_PRICE_ID`. That id is not a key. Point a webhook at `https://cfso.online/webhooks/stripe` (use the staging name until DNS moves) for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, and `charge.refunded`. Seal the endpoint's signing secret as `stripe_webhook_secret`, and the secret key as `stripe_secret_key`.
+In the Stripe Dashboard, create a one-time Price of EUR 35 and put its id in `STRIPE_PRICE_ID`. That id is not a key. Point a webhook at `https://cfso.online/webhooks/stripe` (use the staging name until DNS moves) for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, and `charge.refunded`. Seal the endpoint's signing secret as `stripe_webhook_secret`, and the secret key as `stripe_secret_key`.
 
 The privacy, terms, and refund pages are `/privacy`, `/terms`, and `/refunds`. Read them, set `CONTACT_EMAIL` to the address parents should write to, then set `LEGAL_READY=true`.
 
 `SECRET_KEY` and `AUTH_INTERNAL_TOKEN` still live in `.env` because the process has to boot before it can open a sealed file. Keep that file mode `600`. They are not Stripe keys and they are not the mailbox password.
 
 `ADMIN_EMAILS` is a comma-separated list of parent emails. Those parents, after they verify and log in, can open `/admin`. Leave it empty and the desk stays closed for everyone.
+
+On `/admin`, open a parent to mark one nickname (in `per_student` mode) or the whole account (in `per_family` mode) as paid by hand. Use it for a bank transfer or a gift, never for a card payment. The grant is stored as a purchase with price id `operator-manual`, and the same page has an Undo button while the grant is still paid.
 
 ## On the VPS
 
@@ -87,4 +89,4 @@ docker compose exec -T app python -c "import urllib.request; urllib.request.urlo
 6. Take one backup and run the restore drill in `docs/restore-drill.md` before you send any parent to the new host.
 7. When the staging name looks right, point DNS for `cfso.online` at this VPS.
 
-The price the parent pays is the Stripe Price in `STRIPE_PRICE_ID`. It is not written in this repository.
+The price the parent pays is the Stripe Price in `STRIPE_PRICE_ID`. Keep it at EUR 35, the price shown on the site.

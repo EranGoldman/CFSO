@@ -338,7 +338,7 @@ add(dict(
     wrong="Committing the real WireGuard config because it was faster. Fix: delete it, treat the key as burned, make a new key pair, and commit only the template. Undo: the envelope holds the new private key.",
     quiz_q="What goes into Git at the end of this arc?",
     quiz_a="A template with placeholders. Not the private key, not recovery codes, not the real home prefix.",
-    learn="This is the Chief milestone in the course plan when the main-path points are all earned. The certificate is a learning certificate from the CFSO blog, not an official qualification.",
+    learn="This is the Chief milestone in the course plan when the main-path points are all earned. The real Aumint Academy certificate comes after the final exam.",
     links=[("/appendix/template/", "Template"), ("/appendix/script/", "Script"), ("/lessons/a4-01-tiny-room/", "Next arc: A Tiny Room Far Away")],
     lead="You save the shape of the fort. You leave the keys in the envelope.",
     steps="""
@@ -346,6 +346,6 @@ add(dict(
 2. A {% include term.html t="script" %} here means a short checklist a parent can repeat. It can be a file of steps with blanks. It is not a place to paste live keys.
 3. A parent copies the Pi-hole and WireGuard ideas into a file that uses words like PRIVATE-KEY-HERE and HOME-PREFIX-HERE. Follow Git's own steps to commit and push to the private repository.
 4. Clone the repository again, or pull it. Open the file. Search for a real key. You should not find one.
-5. Checkpoint: a parent agrees the search is clean. The Chief certificate can be printed from this blog when your points reach this lesson. The sentence on it says it is a learning certificate, not an official qualification.
+5. Checkpoint: a parent agrees the search is clean. Reaching this lesson on the main path is the Chief point in the course plan. The real Aumint Academy certificate comes after the final exam.
 """,
 ))

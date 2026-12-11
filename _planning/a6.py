@@ -243,16 +243,16 @@ add(dict(
     slug="a6-10-exam",
     title="How the Exam Works",
     description="Read the pass mark and the three parent missions. Nobody creates an account on the blog.",
-    summary="Learn the exam rules: 32 of 40, three real missions, a free printable card first.",
+    summary="Learn the exam rules: 32 of 40, three real missions, and the real Aumint Academy certificate.",
     arc=6, number=10, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=610,
     mission="Read the pass mark and the three missions aloud. A parent agrees to be the examiner. No one creates an account on the blog.",
     goal="By the end, a parent has agreed to mark the exam and you know the pass mark.",
-    analogy="The exam is a practice drill with a score, like a school quiz that stays in the house. It is not a government licence.",
+    analogy="The exam is the last drill before a real certificate from Aumint Academy. It is a serious check, not a guessing game.",
     before="Incident Day's three parts are done. The question bank is a pile of questions on this site when it is published. This lesson explains the rules. It does not ask you to pass today unless a parent wants to start.",
-    parent="You are the examiner for the three missions. You do not ask the child for a postal address. A printable card is 0 EUR. Any plastic card is ordered by you, from a printer you choose, after you VERIFY the shop. " + PILOT,
-    wrong="Typing a home address into this website to order a card. Fix: this site does not ask for one. Close any page that does. Undo: if an address was typed into some other shop, a parent handles that account.",
+    parent="You are the examiner for the three missions. Access to the full course and the certificate is EUR 35, paid once. The real Aumint Academy certificate is issued when the final exam is passed. The course covers about 90% of the CISSP certificate material. To issue the certificate, Aumint Academy needs the learner's real name and a real postal address; you provide those details, and the child does not type them. " + PILOT,
+    wrong="1. Typing the learner's real name or address into a lesson page. Fix: a parent provides those details to Aumint Academy, never through a public lesson. Undo: if they were typed into a public page, close it and tell a parent. 2. Starting the exam before a parent is in the room. Fix: close it. Undo: a retake can draw a new set of questions, and mission signatures from a finished attempt can stay valid. 3. Skipping the final exam and expecting the certificate. Fix: the certificate is issued only when the final exam is finished. Undo: sit the exam when a parent is ready.",
     quiz_q="What is a pass?",
-    quiz_a="32 correct answers out of 40, plus all three parent-signed missions. The certificate and the card say they are learning props from this blog, not an official qualification.",
+    quiz_a="32 correct answers out of 40, plus all three parent-signed missions. When the final exam is passed, Aumint Academy issues the real certificate. The course covers about 90% of the CISSP certificate material.",
     learn="Questions are drawn from a bank. Each one points back at a lesson. A retake can draw different questions. Mission signatures can stay valid.",
     links=[("/appendix/exam/", "Exam"), ("/appendix/pass-mark/", "Pass mark"), ("/parents/", "Parent guide")],
     lead="You learn the rules of the last test before anyone starts the clock.",
@@ -260,7 +260,7 @@ add(dict(
 1. An {% include term.html t="exam" %} here is 40 multiple-choice questions plus three real missions. A {% include term.html t="question bank" %} is the larger pile the 40 are drawn from.
 2. The {% include term.html t="pass mark" %} is 32 out of 40, and all three missions: restore a practice file, show that DNS is not open to the internet, and follow one incident card without sending a family log to a third-party model.
 3. Points stay in this browser. There is no leaderboard and no account.
-4. A parent says they will watch the missions. The printable card, if you pass later, is 0 EUR and does not need your address. The sentence on it matches the rank certificates: a learning certificate from the CFSO blog, not an official qualification.
+4. A parent says they will watch the missions. Access to the full course and the certificate is EUR 35, paid once. The real Aumint Academy certificate is issued when you pass the final exam. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
 5. Checkpoint: a parent has agreed to be the examiner, and nobody created a blog account.
 """,
 ))

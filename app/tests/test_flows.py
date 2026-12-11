@@ -5,7 +5,7 @@ from sqlalchemy import select
 
 from cfso.db import Session
 from cfso.models import Parent, Purchase, Student
-from cfso.web import CERT_DISCLAIMER
+from cfso.web import CERT_STATEMENT
 
 from tests.conftest import csrf, register_and_login
 
@@ -93,7 +93,7 @@ def test_login_and_nickname_and_hidden_certificate(client):
     Session.remove()
     assert cert is not None
     page = client.get(f"/certs/{cert.id}")
-    assert CERT_DISCLAIMER.encode() in page.data
+    assert CERT_STATEMENT.encode() in page.data
     assert b"Fox" not in page.data
     token = csrf(client)
     client.post(
@@ -257,6 +257,7 @@ def test_legal_pages_state_the_rules(client):
     assert b"has not been supplied" not in privacy.data
     assert b"cfso_session" in privacy.data
     assert b"one-time fee" in terms.data
+    assert b"EUR 35" in terms.data
     assert b"Aumint.io S.\xc3\xa0 r.l.-S" in terms.data
     assert b"14 days" in refunds.data
     assert b"certificates stay until you delete the account" in refunds.data

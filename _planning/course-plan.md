@@ -109,7 +109,7 @@ Hardware cell: `1` old PC, `2` Pi, `3` free VPS, `4` paid VPS. "Not used" means 
 
 | # | Post title (fun, kid-friendly) | Part | Rank level | Time | Cost (EUR) | Hardware path (old PC / Pi / free VPS / paid VPS) | Mission (real-world task) | Pts (base + bonus) | Cumulative pts | Prerequisite posts | New appendix terms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A1-01 | Your CFSO Passport | 1 of 1 | Cadet | 10 min | 0 | 1 Family computer or paper · 2 not used · 3 not used · 4 not used | Read the co-pilot rule aloud, write "Cadet" on a paper passport, and have a parent sign it. The name stays on paper. | 25 (10+5+5+5) | 25 · Cadet certificate | None | CFSO, co-pilot, rank, points, mission, quiz, parent check, certificate, local storage |
+| A1-01 | Your CFSO Passport | 1 of 1 | Cadet | 10 min | 0 | 1 Family computer or paper · 2 not used · 3 not used · 4 not used | Read the co-pilot rule aloud, write "Cadet" on a paper passport, and have a parent sign it. The name stays on paper. | 25 (10+5+5+5) | 25 · Cadet rank card | None | CFSO, co-pilot, rank, points, mission, quiz, parent check, certificate, local storage |
 | A1-02 | Passwords That Don't Suck | 1 of 1 | Cadet | 10 min | 0 | 1 Family computer or paper · 2 not used · 3 not used · 4 not used | Write the three passphrase rules on paper and, with a parent, mark yes or no to "we reuse a password" without saying any password out loud. | 25 (10+5+5+5) | 50 | A1-01 | password, passphrase, account |
 | A1-03 | The Family Vault | 1 of 2 | Cadet | 15 min | 0 | 1 Family computer or phone · 2 not used · 3 not used · 4 not used | A parent creates the vault and opens it once. The kid can see that it opens. The kid does not leave the room as the only person who knows the master password. | 25 (10+5+5+5) | 75 | A1-02 | password manager, vault, master password |
 | A1-04 | Three Keys Move In | 2 of 2 | Cadet | 15 min | 0 | 1 Family computer or phone · 2 not used · 3 not used · 4 not used | With a parent, save three kid or non-critical logins. Prove one new key works. Do not practice on a parent's bank or main email. | 25 (10+5+5+5) | 100 | A1-03 | username, login |
@@ -273,11 +273,11 @@ Side quests add **235** maximum points. **VERIFY before publishing:** Ventoy's c
 
 | Badge | Threshold this course uses | Post that awards it | What the reader has just proved |
 | --- | --- | --- | --- |
-| Cadet | 0 points to hold the rank. The printable certificate is awarded at the end of A1-01 (25 on the meter) so it marks a signed passport, not an empty browser. | A1-01 Your CFSO Passport | Co-pilot rule, said aloud, parent signature on paper. |
+| Cadet | 0 points to hold the rank. The Cadet rank card is awarded at the end of A1-01 (25 on the meter) so it marks a signed passport, not an empty browser. | A1-01 Your CFSO Passport | Co-pilot rule, said aloud, parent signature on paper. |
 | Officer | **510** main-path points | A1-20 The Cadet CFSO Exam | Habits, a tested restore, a sealed envelope, locks, a disposal checklist, and a passed Cadet exam. The streets come next. |
 | Chief | **1,135** main-path points | A3-13 Save the Shape, Not the Secrets | Home DNS filter, a tunnel or a written CGNAT stop, and a private repo with no private keys in it. |
 
-Each of those three posts ends by printing that rank's certificate in the browser. The certificate says: "Learning certificate from the CFSO blog, not an official qualification." The name is typed for the print and not stored.
+Each of those three posts ends by printing that rank's card in the browser. The real certificate from Aumint Academy is issued when the final exam is finished. The course covers about 90% of the CISSP certificate material.
 
 **Why 510 and 1,135, instead of 250 and 600.** The brief's thresholds do not land on a finished skill.
 
@@ -294,7 +294,7 @@ A reader who skips quizzes reaches the same posts later. The meter stores the po
 
 ## 6. Exam plan
 
-Platform note, 2026-12-09. Arc 1 can still be read with no account, and logged-out ticks stay in that browser. A parent may register, verify an email, and pay. A child does not get a login and does not type a card. Paid chapters, the exam, and server-side ticks need that parent account and a selected nickname. The certificate sentence below is unchanged.
+Platform note, 2026-12-09. Arc 1 can still be read with no account, and logged-out ticks stay in that browser. A parent may register, verify an email, and pay. A child does not get a login and does not type a card. Paid chapters, the exam, and server-side ticks need that parent account and a selected nickname. The certificate wording below is current.
 
 Unlocked by finishing A6-10. Taken in the browser. Scored on the server once the question bank has at least 80 questions. The bank in the repo starts empty, so the exam page stays closed until those questions exist.
 
@@ -316,11 +316,11 @@ Unlocked by finishing A6-10. Taken in the browser. Scored on the server once the
 2. **Show the phone book is not on the street.** The reader shows DNS working for one device and shows the router or cloud firewall page where port 53 is not open to the internet. Home-only readers use the home helper. Cloud readers also show that the path is WireGuard. Maps to A3-10 or A4-10.
 3. **One incident card.** The parent draws weird login, missing phone, or locked files. The reader follows that Incident Day post using the envelope, and does not paste a family log into a third-party model. Maps to A6-07, A6-08, or A6-09.
 
-**Card request, after a pass.**
+**Certificate, after a pass.**
 
-1. The site offers a printable card first, at EUR 0, drawn in the browser. The name is typed that moment and not stored.
-2. The page says the card is a learning prop from the blog, not an official qualification. Same sentence as the certificates.
-3. A parent who wants plastic orders it themselves from a printer the parent chooses. The site does not ask the child for an address, a payment card, or a photo. **VERIFY before publishing** any print shop, price, or order link. Until that check exists, the page names no shop.
+1. The real certificate is issued by Aumint Academy when the final exam is finished.
+2. The full course and the certificate cost EUR 35, paid once.
+3. Aumint Academy needs the learner's real name and a real postal address. A parent provides them. A child does not type them.
 
 ---
 
@@ -350,7 +350,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | break-glass envelope | A sealed paper envelope a parent opens only when the family is locked out. | A1-13 | Disaster recovery. This is a CFSO word. |
 | brute force | Guessing a password by trying huge numbers of them. | A4-07 | Brute-force attack |
 | budget alert | A warning the cloud company sends before a bill grows. | A4-03 | No single article. Closest: Cloud computing. VERIFY. |
-| certificate | A printable page that says you finished a CFSO rank. It is a learning certificate, not an official qualification. | A1-01 | Certificate. This is a CFSO word; do not link to professional certification schemes as if they were this. |
+| certificate | A real certificate from Aumint Academy, issued after the final exam. The course covers about 90% of the CISSP certificate material. | A1-01 | Certificate. Aumint Academy needs the learner's real name and a real postal address. A parent provides them. |
 | CFSO | Chief Family Security Officer: the kid who looks after the family's devices, with a parent as co-pilot. | A1-01 | Information security. This is a CFSO word. |
 | CGNAT | A shared front door at the ISP, so a visitor on the internet cannot knock straight on your house. | A3-12 | Carrier-grade NAT |
 | clone | A second copy of a Git repository on a computer you control. | A3-06 | Clone (computing) — VERIFY; Git documents this under Git |
@@ -379,7 +379,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | encryption | Scrambling something so only the person with the key can read it. | A1-15 | Encryption |
 | e-waste | Old devices that should be wiped and then recycled, not thrown in a drawer forever or sold with your files still on them. | A1-18 | Electronic waste |
 | ESG | Environmental, Social, and Governance: three questions before gear leaves the house. | A1-18 | Environmental, social, and governance |
-| exam | The scored check. Arc 1 has 15 questions; the final exam has 40 plus three parent missions. | A1-20, A6-10 | Exam. This is a CFSO word; it is not a school diploma. |
+| exam | The scored check. Arc 1 has 15 questions; the final exam has 40 plus three parent missions and leads to the real Aumint Academy certificate. | A1-20, A6-10 | Exam. The course covers about 90% of the CISSP certificate material. |
 | export | A copy of settings you can carry to another machine. | A4-12 | No single article. Closest: Backup. |
 | factory reset | Putting a device back to the empty state it had when it was new. | A1-18 | Factory reset |
 | Fail2ban | A bouncer that temporarily blocks addresses which keep guessing passwords. | A4-07 | Fail2ban |
@@ -552,7 +552,7 @@ No purchases, no router login.
 | 3 | A1-07, A1-08, A1-09 |
 | 4 | A1-10, A1-11, A1-12 |
 | 5 | A1-13, A1-14, A1-15 |
-| 6 | A1-16, A1-17, A1-18 and the Officer certificate |
+| 6 | A1-16, A1-17, A1-18 and the Officer rank card |
 
 ### Phase 2. Streets and a helper that boots (weeks 7–12)
 
@@ -571,7 +571,7 @@ No purchases, no router login.
 | --- | --- |
 | 13 | A3-07, A3-08, A3-09 |
 | 14 | A3-10, A3-11, A3-12 |
-| 15 | A3-13 and the Chief certificate, SQ-C1, SQ-C2 |
+| 15 | A3-13 and the Chief rank card, SQ-C1, SQ-C2 |
 | 16 | SQ-C3, A4-01, A4-02 |
 | 17 | A4-03, A4-04, A4-05 |
 | 18 | A4-06, A4-07, A4-08 |
@@ -620,7 +620,7 @@ Week 26 is also the slip week if Wazuh or the cloud DNS proof overruns.
 - Telegram bot steps, on a parent account.
 - Ventoy, Secure Boot behavior, and the chosen Linux image's download URL.
 - Jekyll and GitHub Pages current workflow. This repo deploys with GitHub Pages; the side quest must match the live method.
-- Any EUR amount: spare disk, USB stick, Raspberry Pi, paid VPS monthly price, plastic card printing. No number goes in a post until it is checked. Paid posts also show how to cancel and how to delete resources.
+- Any EUR amount: spare disk, USB stick, Raspberry Pi, paid VPS monthly price, certificate delivery. No number goes in a post until it is checked. Paid posts also show how to cancel and how to delete resources.
 - Wikipedia titles marked VERIFY in section 7, especially coined CFSO words. Do not link "Co-pilot" to the aircraft article.
 
 **Could confuse a 12-year-old:**
@@ -636,7 +636,7 @@ Week 26 is also the slip week if Wazuh or the cloud DNS proof overruns.
 - Wazuh and Ollama both have a proud stop: "this computer is too small, the lighter tool stays." Write that stop as a win.
 - Ignore / Check / Act must not sound like the kid is allowed to block a sibling. Act means "do the next step with a parent."
 - Incident Day must not use the only family email, the only phone, or a real malware sample.
-- The exam is not a school grade. The certificate sentence has to be on the exam result page too.
+- The real Aumint Academy certificate statement has to be on the exam result page too.
 - The existing roadmap on the site names different arcs (passwords as Arc 2, backups as Arc 3, the shield as Arc 6). Publishing both maps will strand readers.
 
 **Open questions for the editor:**
@@ -683,7 +683,7 @@ Week 26 is also the slip week if Wazuh or the cloud DNS proof overruns.
 | Side quests | 1 × 35 + 5 × 40 | 235 |
 | Everything | 79 | **2,420** |
 
-Running totals at arc boundaries: 510, 745, 1,135, 1,530, 1,845, 2,185. Officer is marked on A1-20 at 510. Chief is marked on A3-13 at 1,135. Cadet is held from 0 and the certificate prints at A1-01. The 250 and 600 marks from the original brief fall at A1-10 (250) and inside A2-06 (610), which is why section 5 moves them.
+Running totals at arc boundaries: 510, 745, 1,135, 1,530, 1,845, 2,185. Officer is marked on A1-20 at 510. Chief is marked on A3-13 at 1,135. Cadet is held from 0 and the Cadet rank card prints at A1-01. The real Aumint Academy certificate is issued after the final exam. The 250 and 600 marks from the original brief fall at A1-10 (250) and inside A2-06 (610), which is why section 5 moves them.
 
 **Hours.** 79 × 30 minutes = 39.5 hours, plus the adult ISO page which is not in the kids' total.
 

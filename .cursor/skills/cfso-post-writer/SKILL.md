@@ -147,17 +147,17 @@ Run this before finishing any post. Report any failures to the user.
 - Arc 1 is free. A missing `access` on an Arc 1 lesson stays free. A missing `access` on any other lesson is paid. `side_quest: true` keeps those points off the Officer and Chief lines.
 - Base points come from the lesson rank: 10 Cadet, 15 Officer, 20 Chief. Optional `extra_points` are added when the mission is ticked.
 - The lesson layout includes the Mission Checklist. The four saved keys stay `done`, `quiz`, `mission`, and `parent_check`. The card shows 5 XP for each tick, 20 XP in all. Rank points on the server stay separate: base points when `done` is ticked, plus 5, plus 5, plus 5, plus any `extra_points` on the mission.
-- Main-path ranks: Cadet from 0, the Cadet certificate at 25 points, Officer at 510, Chief at 1135. Side-quest points are stickers and do not move Officer or Chief.
+- Main-path ranks: Cadet from 0, the Cadet rank card at 25 points, Officer at 510, Chief at 1135. Side-quest points are stickers and do not move Officer or Chief.
 - Arc 1 can be read with no account. Ticks for a logged-out reader stay in localStorage on that browser.
 - A parent may register, verify an email, and add student nicknames. The parent pays. The child does not get a login and does not type a card.
 - When a parent is logged in and a nickname is selected, ticks are stored for that nickname.
 - One payment unlocks the paid chapters for one nickname, unless the server switch `ACCESS_SCOPE` is `per_family`.
-- The public certificate may show the nickname only when the parent has ticked that box. It always says: "Learning certificate from the CFSO blog, not an official qualification."
-- Never use the words "accredited" or "official certification".
+- The certificate is real: it is issued by Aumint Academy, and the course covers about 90% of the CISSP certificate material. Access to the full course and the certificate is EUR 35, paid once. The certificate is issued when the final exam is finished.
+- Never claim the certificate is an ISC2 CISSP certificate. It is an Aumint Academy certificate.
 - No analytics, no leaderboard, no third-party scripts.
-- A printable certificate stays available. Never ask a child for an address. A parent orders any plastic card themselves.
+- Aumint Academy needs the learner's real name and a real postal address to issue the certificate. A parent provides them. A child does not type them.
 - Missions must be real-world actions (restore a file, check a setting), not clicking.
-- The exam is a paid page. It stays closed until the question bank has at least 80 questions. Every exam question links back to the lesson it tests.
+- The exam is a paid page included in the EUR 35 full-course fee. It stays closed until the question bank has at least 80 questions. Every exam question links back to the lesson it tests. A pass issues the real Aumint Academy certificate.
 
 ## Post Skeleton
 

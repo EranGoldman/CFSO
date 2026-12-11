@@ -417,7 +417,7 @@
       nameOut.classList.toggle("is-placeholder", !ready);
     }
     if (stamp) {
-      stamp.textContent = "Practice print";
+      stamp.textContent = "Cadet certificate";
     }
     state.cert = ready;
     persist();
@@ -446,7 +446,7 @@
       currentMatrix = window.CFSOCert.qrMatrix(url);
       var drew = qrHost ? window.CFSOCert.paintQr(qrHost, currentMatrix) : false;
       if (stamp) {
-        stamp.textContent = signed.verified ? "Checked" : "Practice print";
+        stamp.textContent = signed.verified ? "Checked" : "Cadet certificate";
       }
       if (openLink) {
         openLink.href = url;
@@ -529,7 +529,7 @@
     ctx.fillStyle = "#04240c";
     ctx.font = "700 22px Verdana, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText((stamp && stamp.textContent) || "Practice print", 5, 12);
+    ctx.fillText((stamp && stamp.textContent) || "Cadet certificate", 5, 12);
     ctx.restore();
     if (currentMatrix) {
       var quiet = 4;

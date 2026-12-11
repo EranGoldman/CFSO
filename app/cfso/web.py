@@ -19,7 +19,7 @@ from cfso import exam as exam_mod
 from cfso import progress as progress_mod
 from cfso.db import Session
 from cfso.catalog import points_for
-from cfso.models import Certificate, ExamAttempt, LoginAttempt, Parent, Student, utcnow
+from cfso.models import Certificate, ExamAttempt, LoginAttempt, Parent, Purchase, Student, utcnow
 from cfso.security import (
     LOGIN_LIMIT,
     LOGIN_WINDOW,
@@ -38,12 +38,20 @@ from cfso.security import (
 
 bp = Blueprint("site", __name__)
 
-CERT_DISCLAIMER = "Learning certificate from the CFSO blog, not an official qualification."
+CERT_STATEMENT = "Real certificate from Aumint Academy. The course covers about 90% of the CISSP certificate material."
+PRICE_STATEMENT = "Access to the full course and the certificate is EUR 35, paid once. The certificate is issued when the final exam is finished."
 KIND_LABELS = {
     "cadet": "Cadet",
     "officer": "Officer",
     "chief": "Chief",
     "exam": "Exam",
+}
+ADMIN_NOTES = {
+    "paid": "Marked as paid. Paid chapters are open.",
+    "already": "Already marked as paid. Nothing changed.",
+    "need_nickname": "Pick a nickname first. A per-student payment opens one nickname.",
+    "revoked": "The manual grant is removed. Paid chapters are closed again for it.",
+    "not-manual": "That payment came from Stripe, so it stays. Only a manual grant can be removed here.",
 }
 
 
@@ -159,7 +167,8 @@ def _inject():
         "current_parent": parent,
         "current_student": _student(parent),
         "is_admin": bool(parent and _settings().is_admin_email(parent.email)),
-        "disclaimer": CERT_DISCLAIMER,
+        "cert_statement": CERT_STATEMENT,
+        "price_statement": PRICE_STATEMENT,
         "contact_email": _settings().contact_email,
     }
 
@@ -186,11 +195,7 @@ def admin_home():
     )
 
 
-@bp.get("/admin/parents/<parent_id>")
-def admin_parent(parent_id: str):
-    _admin, bounce = _require_admin()
-    if bounce:
-        return bounce
+def _parent_or_404(parent_id: str) -> Parent:
     try:
         uuid.UUID(parent_id)
     except ValueError:
@@ -198,7 +203,51 @@ def admin_parent(parent_id: str):
     parent = _db().get(Parent, parent_id)
     if parent is None:
         abort(404)
-    return render_template("admin_parent.html", record=admin_mod.parent_record(_db(), parent))
+    return parent
+
+
+@bp.get("/admin/parents/<parent_id>")
+def admin_parent(parent_id: str):
+    _admin, bounce = _require_admin()
+    if bounce:
+        return bounce
+    parent = _parent_or_404(parent_id)
+    return render_template(
+        "admin_parent.html",
+        record=admin_mod.parent_record(_db(), parent, _settings()),
+        note=ADMIN_NOTES.get(request.args.get("note") or "", ""),
+    )
+
+
+@bp.post("/admin/parents/<parent_id>/paid")
+def admin_mark_paid(parent_id: str):
+    _admin, bounce = _require_admin()
+    if bounce:
+        return bounce
+    check_csrf()
+    parent = _parent_or_404(parent_id)
+    settings = _settings()
+    student = None
+    if settings.access_scope == "per_student":
+        student = _db().get(Student, request.form.get("student_id") or "")
+        if student is None or student.parent_id != parent.id:
+            abort(404)
+    note = admin_mod.mark_paid(_db(), settings, parent, student)
+    return redirect("/admin/parents/" + parent.id + "?note=" + note)
+
+
+@bp.post("/admin/parents/<parent_id>/paid/<purchase_id>/undo")
+def admin_undo_paid(parent_id: str, purchase_id: str):
+    _admin, bounce = _require_admin()
+    if bounce:
+        return bounce
+    check_csrf()
+    parent = _parent_or_404(parent_id)
+    purchase = _db().get(Purchase, purchase_id)
+    if purchase is None or purchase.parent_id != parent.id:
+        abort(404)
+    note = "revoked" if admin_mod.revoke_paid(_db(), purchase) else "not-manual"
+    return redirect("/admin/parents/" + parent.id + "?note=" + note)
 
 
 @bp.get("/healthz")

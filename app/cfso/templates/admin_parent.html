@@ -3,11 +3,28 @@
 {% block main %}
 <p><a href="/admin">Back to the operator desk</a></p>
 <h1 class="tilt">{{ record.email }}</h1>
+{% if note %}
+<p class="box box-checkpoint">{{ note }}</p>
+{% endif %}
 <ul>
   <li>Verified: {{ "yes" if record.verified else "no" }}</li>
   <li>Joined: {{ record.created_on }}</li>
   <li>Guardian tick version: <code>{{ record.consent_version }}</code></li>
 </ul>
+<h2>Paid access</h2>
+<p>This server's switch is <code>{{ record.access_scope }}</code>. A manual grant opens paid chapters without Stripe. Use it for a bank transfer or a gift, not for a card payment. If a Stripe checkout is still open, ask the parent to close it so they are not charged twice.</p>
+{% if record.access_scope == "per_family" %}
+{% if record.family_paid %}
+<p class="box box-checkpoint">This account is marked as paid. Every nickname is open.</p>
+{% else %}
+<form method="post" action="/admin/parents/{{ record.id }}/paid">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <button class="button" type="submit">Mark account as paid</button>
+</form>
+{% endif %}
+{% elif not record.students %}
+<p>Add a nickname first. A per-student payment opens one nickname.</p>
+{% endif %}
 <h2>Nicknames</h2>
 {% if record.students %}
 <div class="table-wrap">
@@ -19,6 +36,7 @@
       <th>Lessons done</th>
       <th>Certificates</th>
       <th>Latest exam</th>
+      <th>Paid</th>
     </tr>
   </thead>
   <tbody>
@@ -31,6 +49,19 @@
       <td>
         {% if student.exam %}
         {{ student.exam }}{% if student.exam_passed %} passed{% endif %}
+        {% endif %}
+      </td>
+      <td>
+        {% if student.paid %}
+        paid
+        {% elif record.access_scope == "per_student" %}
+        <form method="post" action="/admin/parents/{{ record.id }}/paid">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="student_id" value="{{ student.id }}">
+          <button class="button" type="submit">Mark paid</button>
+        </form>
+        {% else %}
+        not paid
         {% endif %}
       </td>
     </tr>
@@ -53,6 +84,7 @@
       <th>Price</th>
       <th>Paid</th>
       <th>Checkout</th>
+      <th>Undo</th>
     </tr>
   </thead>
   <tbody>
@@ -61,9 +93,17 @@
       <td>{{ purchase.status }}</td>
       <td>{{ purchase.scope }}</td>
       <td>{{ purchase.nickname }}</td>
-      <td><code>{{ purchase.price_id }}</code></td>
+      <td><code>{{ purchase.price_id }}</code>{% if purchase.manual %} (operator){% endif %}</td>
       <td>{{ purchase.paid_on }}</td>
       <td><code>{{ purchase.session_id }}</code></td>
+      <td>
+        {% if purchase.can_revoke %}
+        <form method="post" action="/admin/parents/{{ record.id }}/paid/{{ purchase.id }}/undo">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="button" type="submit">Undo</button>
+        </form>
+        {% endif %}
+      </td>
     </tr>
     {% endfor %}
   </tbody>

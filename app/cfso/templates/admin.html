@@ -23,6 +23,7 @@
   <li>Exam bank: {{ status.exam_questions }} questions, {{ "open" if status.exam_open else "closed" }}</li>
 </ul>
 <h2>Parents</h2>
+<p>Open a parent to mark a nickname or the account as paid by hand.</p>
 <form method="get" action="/admin">
   <p><label>Find a parent email<br><input type="text" name="q" value="{{ query }}" maxlength="80"></label></p>
   <button class="button" type="submit">Find</button>

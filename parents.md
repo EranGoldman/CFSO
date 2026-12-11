@@ -23,8 +23,10 @@ permalink: /parents/
 <p>Tell your child the envelope exists and who may open it. Do not ask them to memorise what is inside.</p>
 
 <h2 id="payment-cards">Payment cards</h2>
+<p>The course has one fee: EUR 35, paid once. It covers every paid chapter and the real Aumint Academy certificate. Arc 1 stays free to read with no account.</p>
+<p>The certificate is issued when the learner passes the final exam. The course covers about 90% of the CISSP certificate material. Aumint Academy needs the learner's real name and a real postal address to issue the certificate. You provide those details as the parent. Your child does not type them.</p>
 {% if site.accounts_enabled %}
-<p>The paid chapters have one fee. You pay it. Your child does not type the card. The payment page belongs to Stripe, and you leave this blog to reach it. Arc 1 stays free to read with no account.</p>
+<p>You pay the fee. Your child does not type the card. The payment page belongs to Stripe, and you leave this blog to reach it.</p>
 <p>If a lesson page asks anyone to type a card into the lesson, close it. The lessons do not do that.</p>
 {% else %}
 <aside class="box box-warning">
@@ -32,7 +34,7 @@ permalink: /parents/
 </aside>
 {% endif %}
 <p>Cloud servers and free virtual machines belong in the same rule. The lesson <a href="{{ '/lessons/a3-01-choose-shield/' | relative_url }}">Choose Your Shield</a> lists cheaper choices first. Cloud lessons include a cost warning. A parent sets a budget alert before any virtual machine exists.</p>
-<p>If you want the adult map from these habits to ISO 27001, read <a href="{{ '/parents/iso-27001/' | relative_url }}">CFSO meets ISO 27001</a>. That page is not a kids' lesson and it is not a certification.</p>
+<p>If you want the adult map from these habits to ISO 27001, read <a href="{{ '/parents/iso-27001/' | relative_url }}">CFSO meets ISO 27001</a>. That page is a grown-up map, not a kids' lesson.</p>
 
 <h2 id="arcs">The six arcs</h2>
 <p>The lessons are written. Your child can start at Arc 1. You sit in the chair when a later arc changes the house.</p>
