@@ -141,6 +141,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/passkeys.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-06-passkeys",
     title="Tap Instead of Type",

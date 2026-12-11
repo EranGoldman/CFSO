@@ -13,6 +13,8 @@ used_in:
     path: "/side-quests/mobile-vault-app/"
   - label: "Pocket Bolt"
     path: "/side-quests/mobile-mfa-app/"
+  - label: "Tap Instead of Type"
+    path: "/lessons/a1-06-passkeys/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
 ---

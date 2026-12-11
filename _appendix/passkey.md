@@ -11,4 +11,4 @@ used_in:
 
 On 2026-12-09 Wikipedia resolved this title to Passkey. Many sites still have no passkey switch. Stopping is a finished lesson. VERIFY the article title.
 
-Last checked: 2026-12-09. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.
+Last checked: 2026-12-11. Wikipedia is the grown-up link. Firefox 122's notes say a Mac can store the passkey in iCloud Keychain. Firefox does not keep its own passkey vault.

@@ -1,0 +1,196 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-passkeys"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">👆 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Some doors open with a tap. Some doors are not ready yet, and that is still a win." %}
+    {% capture goal_html %}
+    <p>By the end, you will have one {% include term.html t="passkey" %}, or a written note that the chosen site has no passkey switch yet.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A passkey is a house key that stays in your pocket. You show the pocket. You do not recite the key.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> The Second Lock is done. A parent picks one kid or non-critical account. Many sites still have no passkey switch. Stopping is a finished lesson. Do not type a real password on this page.</p>
+  </header>
+
+  <section id="where">
+    <h2 class="tilt"><span aria-hidden="true">🗺️ </span>Where does my passkey live?</h2>
+    <p>Look here before anyone taps Add passkey. The pop-up should name the pocket you picked. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <div class="track-switch" role="tablist" aria-label="Where a passkey can live">
+      <button type="button" class="track-tab" id="tab-mac" role="tab" aria-selected="true" aria-controls="panel-mac">🍎 Mac + iPhone</button>
+      <button type="button" class="track-tab" id="tab-firefox" role="tab" aria-selected="false" aria-controls="panel-firefox">🦊 Firefox</button>
+      <button type="button" class="track-tab" id="tab-vault" role="tab" aria-selected="false" aria-controls="panel-vault">🔐 Family vault</button>
+      <button type="button" class="track-tab" id="tab-other" role="tab" aria-selected="false" aria-controls="panel-other">📱 Other homes</button>
+    </div>
+
+    <div class="track-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+      <p>On a Mac, Apple can keep the passkey in iCloud Keychain. That list can show up on the family's other Apple devices. A parent confirms with Touch ID or the Mac password.</p>
+      <p>Apple's Passwords app is the newer home for that list. Apple's own page says the app starts with macOS Sequoia, iOS 18, and iPadOS 18. Older Macs still use iCloud Keychain.</p>
+      <p>Safari uses the Mac's prompt. Firefox 122 and later can save a passkey into iCloud Keychain on a Mac. Mozilla wrote that in the Firefox 122 notes.</p>
+      <p class="home-tip"><strong>Mixed-family tip.</strong> A Mac can also hand the passkey to a {% include term.html t="password manager" %} such as Bitwarden or 1Password. Then the key is not stuck on Apple devices only. Bitwarden's Mac page says to turn the desktop app on as the passkey provider. 1Password's Mac page says that autofill needs macOS 14 or later, and a parent can turn off Apple's Passwords autofill so the two do not both grab the save.</p>
+    </div>
+
+    <div class="track-panel" id="panel-firefox" role="tabpanel" aria-labelledby="tab-firefox" hidden>
+      <p>Firefox can create and use a passkey. Firefox's own password list does not keep passkeys.</p>
+      <p>Firefox hands the key to the computer, or to a vault add-on. On a Mac, Firefox 122 can use iCloud Keychain. On Windows 11 and on macOS 13.4, Mozilla's security team said Firefox can also offer a nearby phone. That phone sign-in is not on Linux in Firefox.</p>
+      <div class="paper-stop">
+        <p><strong>Pick ONE vault per Firefox profile.</strong> Bitwarden's help says two passkey helpers can collide. If Bitwarden and 1Password are both on in Firefox, they fight over the pop-up. A parent leaves one on and turns the other one's passkey prompt off.</p>
+      </div>
+    </div>
+
+    <div class="track-panel" id="panel-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+      <p>The family {% include term.html t="vault" %} is the best pocket when the house has a mix of computers and phones. The passkey sits next to the login and syncs wherever that vault is signed in.</p>
+      <p>Bitwarden can save passkeys in the browser add-on, the phone app, and the desktop app. On a Mac, and on Windows 11 with the desktop app, Bitwarden can also be the computer's passkey provider. 1Password saves passkeys on Mac, iPhone, Windows, and Android too. A parent still picks one vault, not both at once.</p>
+    </div>
+
+    <div class="track-panel" id="panel-other" role="tabpanel" aria-labelledby="tab-other" hidden>
+      <div class="home-grid">
+        <article class="home-card">
+          <h3>Android and Chrome</h3>
+          <p>Google Password Manager can hold the passkey, or the family vault app can. A parent picks one.</p>
+        </article>
+        <article class="home-card">
+          <h3>Windows Hello <span class="warn-pill">⚠️ Stuck on 1 PC!</span></h3>
+          <p>A passkey saved only with Windows Hello stays on that PC. Microsoft calls that device-bound. Pair it with a synced family vault, or keep the old login.</p>
+        </article>
+        <article class="home-card">
+          <h3>Linux</h3>
+          <p>Use the vault's browser add-on, or a hardware key. Mozilla said Firefox on Linux has no built-in passkey pocket, and the phone QR sign-in is not there yet.</p>
+        </article>
+        <article class="home-card">
+          <h3>📷 Phone QR handoff</h3>
+          <p>On a shared computer, a parent can scan a QR code with the kid's phone. The passkey stays in the phone. Firefox offers that nearby-phone sign-in on Windows 11 and macOS 13.4, not on Linux.</p>
+        </article>
+        <article class="home-card">
+          <h3>🔑 Hardware key</h3>
+          <p>A YubiKey is a small key you tap. Bitwarden says a passkey on that kind of key cannot be copied. A spare key belongs in the {% include term.html t="break-glass envelope" %}. Do not buy one for this lesson.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣 </span>Five small moves</h2>
+
+    <article class="step-card" data-step="pick">
+      <p class="step-num" aria-hidden="true">1</p>
+      <h3>Pick one kid door</h3>
+      <p>Choose one kid or non-critical account. A parent opens that site's own security page. Look for a passkey switch. The label differs. If it is missing, write the site name and the words "no passkey switch today." That note finishes the lesson.</p>
+      <button type="button" class="button step-done" aria-pressed="false">We looked</button>
+    </article>
+
+    <article class="step-card" data-step="home">
+      <p class="step-num" aria-hidden="true">2</p>
+      <h3>Choose the pocket</h3>
+      <p>If the switch is there, pick where the passkey will live before anyone taps Add. Family vault for a mixed house. Apple's list if every device is an Apple device. Write the choice on the same paper.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The pocket is chosen</button>
+    </article>
+
+    <article class="step-card" data-step="make">
+      <p class="step-num" aria-hidden="true">3</p>
+      <h3>Create it with a tap</h3>
+      <p>A parent creates the passkey. The computer or phone asks for Touch ID, Face ID, or a PIN. Open the real browser. Do not use the tiny browser inside a chat app or a game.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The passkey exists, or we stopped</button>
+    </article>
+
+    <article class="step-card" data-step="test">
+      <p class="step-num" aria-hidden="true">4</p>
+      <h3>Test the tap</h3>
+      <p>If you made a passkey, log out and sign back in with the tap. If the tap fails, the old password is still the door. Do not delete it.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The tap worked, or we did not need one</button>
+    </article>
+
+    <article class="step-card" data-step="keep">
+      <p class="step-num" aria-hidden="true">5</p>
+      <h3>Keep the backup door</h3>
+      <p>Write which vault or device holds the passkey. On day one, do not delete the password or the paper recovery codes.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The note is written</button>
+    </article>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A note that the site has no passkey switch still counts. Ticking a box is not the tap.</p>
+    </div>
+    <noscript>
+      <p>If the site has no passkey switch, write that down. Stopping is a finished lesson. Firefox does not keep its own synced passkey vault.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You approve the device that holds the passkey. You stay able to log in another way. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+        <p>Pick one passkey provider. Bitwarden says to turn passkeys off in the browser add-on if the desktop app is already the provider, so the prompts do not collide.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The password was removed before the tap sign-in worked.</strong> Fix: stop before any remove button. Undo: use the recovery codes from the last lesson, or the password still saved in the vault.</li>
+          <li><strong>The passkey was saved in the wrong pocket.</strong> Fix: sign in with the old password and remove that passkey on the site, then make a new one in the vault you chose. Undo: the paper note says which pocket you meant.</li>
+          <li><strong>Two vault add-ons both popped up in Firefox.</strong> Fix: turn passkeys off in one of them. Undo: the site still has the password until you delete it on purpose.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Mailbox rules come next.</p>
+        <ul>
+          <li><a href="{{ '/appendix/passkey/' | relative_url }}">Passkey</a></li>
+          <li><a href="{{ '/lessons/a1-07-mailbox/' | relative_url }}">Next: Mailbox Rules</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-07-mailbox/' | relative_url }}">Next lesson: Mailbox Rules</a></p>
+</article>
+<script src="{{ '/assets/js/passkeys.js' | relative_url }}"></script>
