@@ -1,0 +1,120 @@
+/* Fort Roll Call. Body type stays on .passport. */
+
+.privacy-stop,
+.bonus-card {
+  margin: 0.8rem 0;
+  padding: 0.75rem 0.85rem;
+  background: #fffbe6;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #ffe066;
+  border-radius: 16px;
+}
+
+.find-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.find {
+  padding: 0.5rem 0.7rem;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b263b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.find[aria-pressed="true"] {
+  background: #d9f5d9;
+}
+
+.find-gate {
+  background: #fff8d6;
+}
+
+.front-gate {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #ffe066;
+  font-size: 0.9rem;
+}
+
+.device-map {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.6rem 0;
+  font-size: 0.95rem;
+}
+
+.device-map th,
+.device-map td {
+  border: 2px solid #1b263b;
+  padding: 0.55rem 0.35rem;
+  text-align: left;
+  height: 2.2rem;
+}
+
+.device-map th {
+  background: #ffe066;
+}
+
+.code-chip {
+  padding: 0.05rem 0.3rem;
+  border-radius: 6px;
+  background: #eef5ff;
+  font-family: "Segoe UI", Verdana, sans-serif;
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .wave,
+  .skip-link,
+  .no-print,
+  .mission-check,
+  .goal-card,
+  .pill-row,
+  #mission-progress,
+  #mission-progress-label {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+
+  body,
+  main,
+  .passport {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  main {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .device-map th {
+    background: #fff !important;
+  }
+}

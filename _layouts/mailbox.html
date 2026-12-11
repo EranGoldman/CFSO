@@ -1,0 +1,190 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-mailbox"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">✉️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Read the envelope. Leave the letter's buttons closed." %}
+    {% capture goal_html %}
+    <p>By the end, you can name the parts of an {% include term.html t="email" %} and leave links closed.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Email is a letter in a mailbox. The envelope shows a name. The name can be copied by a stranger.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Tap Instead of Type is done. The letter below is pretend. It has no real {% include term.html t="link" %}. Later, a parent opens one boring email in the real {% include term.html t="inbox" %}. You point. You do not click.</p>
+  </header>
+
+  <section id="inspect">
+    <h2 class="tilt"><span aria-hidden="true">✉️ </span>Inspect the envelope</h2>
+    <p>Tap each yellow spot. A {% include term.html t="sender" %} is the address after the @ sign. An {% include term.html t="attachment" %} is a file riding with the letter. Nothing on this card opens a page or a file.</p>
+    <div class="mail-card" role="group" aria-label="Pretend email. Practice only.">
+      <p class="mail-flag">Pretend letter · not a real message</p>
+      <button type="button" class="hotspot mail-from" data-spot="from" aria-controls="clue-from" aria-expanded="false">
+        <span class="mail-label">From</span>
+        <span class="mail-name">GamePrize Support</span>
+        <span class="mail-addr">&lt;winner@totally-real-free-coins.xyz&gt;</span>
+      </button>
+      <button type="button" class="hotspot mail-subject" data-spot="subject" aria-controls="clue-subject" aria-expanded="false">
+        <span class="mail-label">Subject</span>
+        <span class="mail-subject-text">URGENT! Claim before midnight!</span>
+      </button>
+      <button type="button" class="hotspot mail-body" data-spot="body" aria-controls="clue-body" aria-expanded="false">
+        <span class="mail-label">Message</span>
+        <span class="mail-copy">Congrats winner!!! Your acount is locked until you claim 10,000 free coins. Tell us your password so we can send them.</span>
+      </button>
+      <button type="button" class="hotspot mail-cta" data-spot="link" aria-controls="clue-link" aria-expanded="false">Claim my coins</button>
+      <button type="button" class="hotspot mail-file" data-spot="file" aria-controls="clue-file" aria-expanded="false">
+        <span class="mail-label">File</span>
+        <span>prize-coins.zip</span>
+      </button>
+    </div>
+    <div class="clue-stack" aria-live="polite">
+      <p class="spot-clue" id="clue-from" hidden><strong>Display name.</strong> Anyone can type a famous name. Always read the part after the @ sign. This address is made up for the lesson.</p>
+      <p class="spot-clue" id="clue-subject" hidden><strong>Subject line.</strong> Words like URGENT try to make you click before you think. A real shop can wait.</p>
+      <p class="spot-clue" id="clue-body" hidden><strong>Message.</strong> Weird spelling and a request for a password are clues. A real shop does not ask you to type a password into a letter.</p>
+      <p class="spot-clue" id="clue-link" hidden><strong>Button.</strong> Leave it closed. If a letter says an account has a problem, a parent opens the real app, or types the shop's address. Do not use a button inside the letter.</p>
+      <p class="spot-clue" id="clue-file" hidden><strong>Attachment.</strong> A surprise file is a mystery box from a stranger. Do not open it. Show a parent.</p>
+    </div>
+    <p id="spot-count">0 of 5 clues.</p>
+    <p id="spot-done" class="sticker" hidden>Five clues. Nothing opened.</p>
+    <aside class="master-key">
+      <h3>Why your mailbox is the master key</h3>
+      <p>Almost every website sends a "Forgot password" letter to your email. Whoever can open your mailbox can try to open your other doors. That is why the mailbox itself needs a strong second lock.</p>
+    </aside>
+    <noscript>
+      <p>Anyone can fake the display name, the logo, and the urgent story. Read the address after the @ sign. Leave buttons and surprise files closed. If an account has a problem, open the real app yourself.</p>
+    </noscript>
+  </section>
+
+  <section id="email-mfa">
+    <h2 class="tilt"><span aria-hidden="true">🔒 </span>Email and the second lock</h2>
+    <p>Lesson 5 put a {% include term.html t="two-factor authentication" %} on one important account. Email can play two different parts in that lock.</p>
+    <div class="mfa-grid">
+      <article class="mfa-card">
+        <h3>Email me a 6-digit code</h3>
+        <p>Some sites send the second code to your inbox.</p>
+        <p class="mfa-label mfa-yes">Helps</p>
+        <ul>
+          <li>It works without a phone. A tablet is enough, which helps a younger kid.</li>
+          <li>A parent can spot login tries in a mailbox they already watch.</li>
+          <li>It is stronger than a password alone.</li>
+        </ul>
+        <p class="mfa-label mfa-no">Hurts</p>
+        <ul>
+          <li>One broken lock. If someone opens the mailbox, they can read the password reset and the code in the same place.</li>
+          <li>A fake site can ask you to paste that code. That is {% include term.html t="phishing" %}.</li>
+          <li>The code can arrive late, or hide in junk mail.</li>
+        </ul>
+        <p class="mfa-verdict"><strong>CFSO verdict.</strong> Use an {% include term.html t="authenticator app" %} or a {% include term.html t="passkey" %} first. Email codes are a backup for a low-stakes kid account, and only when that mailbox already has a strong second lock.</p>
+      </article>
+      <article class="mfa-card">
+        <h3>A second lock on the mailbox itself</h3>
+        <p>This is the lock on the email account, not a code the shop emails to you.</p>
+        <p class="mfa-label mfa-yes">Helps</p>
+        <ul>
+          <li>It guards the master key for the other accounts.</li>
+          <li>You hear sooner when someone tries to get in.</li>
+        </ul>
+        <p class="mfa-label mfa-no">Hurts</p>
+        <ul>
+          <li>A lost phone can lock you out. Paper recovery codes stay in the parent's {% include term.html t="break-glass envelope" %}.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="real-look">
+    <h2 class="tilt"><span aria-hidden="true">👀 </span>One real letter</h2>
+    <article class="real-card">
+      <p>A parent opens one ordinary email. Not a strange one. You point at the sender, the subject, and one link or file if it has one. You do not open them. If you needed that shop, you would use a bookmark or an address a parent typed.</p>
+      <button type="button" class="button" id="real-done" aria-pressed="false">We pointed, and we left it closed</button>
+    </article>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The pretend letter stayed closed. Ticking a box is not the same as pointing at a real email with a parent.</p>
+    </div>
+    <noscript>
+      <p>A stranger can fake the display name, the logo, and the urgent story. Check the real address and leave links closed. An authenticator app is safer than email codes, because a broken mailbox would hold both the password reset and the code.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Pick a boring real email for the first look, not a suspicious one. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The break-glass envelope stays on paper with you.</p>
+        <p>Email codes are a weak second lock for the family mailbox. Prefer an authenticator app or a passkey on that inbox. If a kid account can only email a code, that inbox needs its own second lock first.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>An unexpected file was opened to see what it was.</strong> Fix: close it, and do not type a password into any page it shows. Undo: a parent checks that account from the usual bookmark, not from the letter.</li>
+          <li><strong>A button inside a real letter was clicked.</strong> Fix: close the page and do not type. Undo: a parent opens the shop from a bookmark and checks the second lock.</li>
+          <li><strong>The family mailbox uses email codes as its only extra lock.</strong> Fix: add an authenticator app or a passkey on that mailbox, with paper recovery codes stored first. Undo: the codes in the break-glass envelope.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Phish Food comes next.</p>
+        <ul>
+          <li><a href="{{ '/appendix/email/' | relative_url }}">Email</a></li>
+          <li><a href="{{ '/appendix/sender/' | relative_url }}">Sender</a></li>
+          <li><a href="{{ '/appendix/attachment/' | relative_url }}">Attachment</a></li>
+          <li><a href="{{ '/lessons/a1-08-phish/' | relative_url }}">Next: Phish Food</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-08-phish/' | relative_url }}">Next lesson: Phish Food</a></p>
+</article>
+<script src="{{ '/assets/js/mailbox.js' | relative_url }}"></script>

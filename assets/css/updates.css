@@ -1,0 +1,38 @@
+/* Lesson 9 real-versus-fake update box. Step cards live in keys.css. */
+
+.compare-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.compare-yes,
+.compare-no {
+  padding: 0.85rem 0.9rem;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+}
+
+.compare-yes {
+  background: #f3fff6;
+}
+
+.compare-no {
+  background: #fff1f1;
+}
+
+.compare-yes h3,
+.compare-no h3 {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+}
+
+.where-list {
+  margin: 0.4rem 0 0.6rem;
+}
+
+@media (min-width: 800px) {
+  .compare-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

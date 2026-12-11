@@ -7,6 +7,8 @@ wikipedia: "https://en.wikipedia.org/wiki/Passkey"
 used_in:
   - label: "Tap Instead of Type"
     path: "/lessons/a1-06-passkeys/"
+  - label: "Mailbox Rules"
+    path: "/lessons/a1-07-mailbox/"
 ---
 
 On 2026-12-09 Wikipedia resolved this title to Passkey. Many sites still have no passkey switch. Stopping is a finished lesson. VERIFY the article title.

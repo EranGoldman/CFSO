@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-08-phish/"
   - label: "Pocket Keyring"
     path: "/side-quests/mobile-vault-app/"
+  - label: "Mailbox Rules"
+    path: "/lessons/a1-07-mailbox/"
 ---

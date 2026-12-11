@@ -168,6 +168,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/mailbox.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-07-mailbox",
     title="Mailbox Rules",
@@ -195,6 +196,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/phish.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-08-phish",
     title="Phish Food",
@@ -223,6 +225,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/updates.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-09-updates",
     title="Update O'Clock",

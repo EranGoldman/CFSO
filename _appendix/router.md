@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-17-box-lives-here/"
   - label: "The Post Office in the Hallway"
     path: "/lessons/a2-01-post-office/"
+  - label: "Fort Roll Call"
+    path: "/side-quests/device-inventory/"
 ---

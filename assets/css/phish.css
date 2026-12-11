@@ -1,0 +1,87 @@
+/* Lesson 8 phishing practice. Body type stays on .passport. */
+
+.stat-grid,
+.shield-grid,
+.phish-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stat-tile,
+.shield-card,
+.phish-card {
+  padding: 0.85rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+}
+
+.stat-tile h3,
+.shield-card h3,
+.phish-card h3 {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.1rem;
+}
+
+.shame-tile {
+  background: #fff6f6;
+}
+
+.source-note {
+  font-size: 0.95rem;
+  color: #3d4c5c;
+}
+
+.shield-card {
+  background: #f3fff6;
+}
+
+.mock-from,
+.mock-body {
+  margin: 0.35rem 0;
+  padding: 0.55rem 0.65rem;
+  background: #fffef6;
+  border-radius: 12px;
+}
+
+.phish-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.pick {
+  padding: 0.5rem 0.7rem;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b263b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pick.is-right {
+  background: #d9f5d9;
+}
+
+.pick.is-wrong {
+  background: #ffd6d6;
+}
+
+.phish-card.is-done {
+  outline: 3px solid #2e7d32;
+}
+
+@media (min-width: 800px) {
+  .stat-grid,
+  .phish-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shield-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

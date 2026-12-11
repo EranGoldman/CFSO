@@ -1,0 +1,171 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-updates"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🔄 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A real update waits in Settings. A shouting banner is not the fort's rule book." %}
+    {% capture goal_html %}
+    <p>By the end, you can find the {% include term.html t="update" %} screen and either install with a parent or show that the device is already up to date.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>An update is a newer page in the fort's rule book. Old pages still have holes that builders already patched.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Phish Food is done. A parent picks one phone or computer. Plug it in if it has a battery. Do not update the router today. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="real-or-fake">
+    <h2 class="tilt"><span aria-hidden="true">🔍 </span>Real update or fake trap</h2>
+    <div class="compare-row">
+      <article class="compare-yes">
+        <h3>✅ Real update</h3>
+        <p>You open it. It lives in Settings, or in the official store app that came with the device. Windows uses Windows Update. A Mac uses System Settings. An iPhone or iPad uses Settings. Android and a Chromebook use their own Settings too. The words differ. A parent reads the label on this device.</p>
+      </article>
+      <article class="compare-no">
+        <h3>❌ Fake pop-up trap</h3>
+        <p>A flashing banner on a website yells that the computer is infected and says to click here to update now. Close that tab. Tell a parent. A real update does not demand a card in the middle of a video.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣 </span>Five small moves</h2>
+    <p>An update is a newer copy of {% include term.html t="software" %}. Software means the programs, including apps. The {% include term.html t="operating system" %} is the base software that starts the device. It gets updates too.</p>
+
+    <article class="step-card" data-step="pick">
+      <p class="step-num" aria-hidden="true">1</p>
+      <h3>Pick one device and plug it in</h3>
+      <p>One phone or one computer. If it has a battery, plug in the power. Ask a parent before any restart. The router stays alone today.</p>
+      <button type="button" class="button step-done" aria-pressed="false">Plugged in, or it has no battery</button>
+    </article>
+
+    <article class="step-card" data-step="where">
+      <p class="step-num" aria-hidden="true">2</p>
+      <h3>Where is Settings?</h3>
+      <ul class="where-list">
+        <li><strong>Windows 11:</strong> Start, then Settings, then Windows Update.</li>
+        <li><strong>Windows 10:</strong> Start, then Settings, then Update &amp; Security, then Windows Update.</li>
+        <li><strong>Mac:</strong> Apple menu, then System Settings, then General, then Software Update.</li>
+        <li><strong>iPhone or iPad:</strong> Settings, then General, then Software Update.</li>
+        <li><strong>Android:</strong> Settings, then System, then Software update. A Pixel may say Software updates. Other phones use different words.</li>
+        <li><strong>Chromebook:</strong> the time at the bottom right, then Settings, then About ChromeOS, then Check for updates. Plug it in.</li>
+      </ul>
+      <p>App updates can also live in the official store: the App Store, Google Play, or the Microsoft Store. Not a banner on a random site.</p>
+      <button type="button" class="button step-done" aria-pressed="false">We found the right door</button>
+    </article>
+
+    <article class="step-card" data-step="open">
+      <p class="step-num" aria-hidden="true">3</p>
+      <h3>Open the real screen together</h3>
+      <p>A parent opens that Settings page. You point. You do not install a download from a website that shouted at you.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The real screen is open</button>
+    </article>
+
+    <article class="step-card" data-step="read">
+      <p class="step-num" aria-hidden="true">4</p>
+      <h3>Read it, then a parent decides</h3>
+      <p>If updates are waiting, the device is plugged in, and a parent says yes, the parent starts them. If the screen already says up to date, that is the win.</p>
+      <button type="button" class="button step-done" aria-pressed="false">We read the screen</button>
+    </article>
+
+    <article class="step-card" data-step="wait">
+      <p class="step-num" aria-hidden="true">5</p>
+      <h3>Leave it awake</h3>
+      <p>Do not power it off in the middle. Ask a parent before a restart. When it wakes again, the device should still open. That is the checkpoint.</p>
+      <button type="button" class="button step-done" aria-pressed="false">It still opens</button>
+    </article>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The real mission is still the update screen on one device, with a parent.</p>
+    </div>
+    <noscript>
+      <p>A real update is in the device's own Settings or the official store. A banner that says the computer is infected gets closed. Tell a parent.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You approve the install. Pick a time when nobody needs the device for school in the next hour. Apple says a Mac laptop should be plugged in to download updates on its own. Google says a Chromebook update is happier on power, and a Pixel update is large, so Wi-Fi and a charged battery help. Menus on other Android phones differ.</p>
+        <p>{% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>A pop-up said the computer is infected and asked for a card.</strong> Fix: close it. Updates come from the device's own Settings, not from a scary ad. Undo: if a card page opened, check the bank, then check the device from the official store.</li>
+          <li><strong>The device was powered off in the middle.</strong> Fix: plug it in and let it finish after a parent says yes. Undo: if it will not start, use the maker's own recovery steps, not a download from a search ad.</li>
+          <li><strong>The Settings words did not match this page.</strong> Fix: stop and read the label on the device. A missing menu is a pause, not a hunt through random websites.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Social Street Smarts comes next. The house map is an optional sticker.</p>
+        <ul>
+          <li><a href="{{ '/appendix/update/' | relative_url }}">Update</a></li>
+          <li><a href="{{ '/appendix/operating-system/' | relative_url }}">Operating system</a></li>
+          <li><a href="{{ '/lessons/a1-10-social/' | relative_url }}">Next: Social Street Smarts</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <aside class="quest-callout" id="side-quest">
+    <p class="quest-kicker">Optional sticker · Does not block Cadet rank</p>
+    <h2 class="tilt">🗺️ Optional Side Quest: Fort Roll Call!</h2>
+    <p>Go on a house scavenger hunt with a parent. Map every phone, laptop, router, TV, and smart gadget, and spot which ones need updates.</p>
+    <p><a class="button" href="{{ '/side-quests/device-inventory/' | relative_url }}">Start Fort Roll Call</a></p>
+  </aside>
+
+  <p><a class="button" href="{{ '/lessons/a1-10-social/' | relative_url }}">Next lesson: Social Street Smarts</a></p>
+</article>
+<script src="{{ '/assets/js/updates.js' | relative_url }}"></script>

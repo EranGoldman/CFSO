@@ -1,0 +1,198 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-phish"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🎣 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A logo can be copied. A pause cannot." %}
+    {% capture goal_html %}
+    <p>By the end, you can name one clue that a letter is {% include term.html t="phishing" %}, using the examples in this lesson.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Phishing is a fake letter that copies a real shop's logo and asks you to hand over a key.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Mailbox Rules is done. Every message below is pretend. None of them is a real {% include term.html t="link" %}. Do not hunt for real phishing in a mailbox today.</p>
+  </header>
+
+  <section id="why-big">
+    <h2 class="tilt"><span aria-hidden="true">📊 </span>Why phishing is a big deal</h2>
+    <p>These numbers are reports people sent in. They are not every scam in the world. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <div class="stat-grid">
+      <article class="stat-tile">
+        <h3>🏆 The top reported trap</h3>
+        <p>In 2025, people sent the FBI <strong>191,561</strong> phishing and spoofing reports. That was the biggest count on the FBI's list, more than twice the next type. The losses written on those reports were <strong>$215,843,126</strong>, about three times the 2024 number for the same category. All reported online-crime losses that year were about <strong>$20.9 billion</strong>.</p>
+      </article>
+      <article class="stat-tile">
+        <h3>⏱️ The fast click</h3>
+        <p>Verizon's 2024 report looked at practice emails from 2023. Among people who clicked, the middle time from opening the mail to clicking was <strong>21 seconds</strong>. A slow breath still helps. Count to 10 before you touch a button.</p>
+      </article>
+      <article class="stat-tile">
+        <h3>🤖 Neat spelling can be fake</h3>
+        <p>The FBI's 2025 report says artificial intelligence can make fake messages look neat and polite. That year, more than <strong>22,000</strong> complaints mentioned AI. Good spelling does not prove a message is real.</p>
+      </article>
+      <article class="stat-tile shame-tile">
+        <h3>❤️ Scammers try to use fear and shame</h3>
+        <p>Phishing is not only about passwords or money. Some people send scary or threatening messages. They pretend you are in big trouble, or they claim they have a secret about you, so you panic and obey. People who felt terrified, ashamed, or trapped, and tried to handle it alone, have been hurt very deeply. You never have to face a scary message alone.</p>
+      </article>
+    </div>
+    <p class="source-note">Sources: FBI Internet Crime Report 2025 (complaints filed with IC3; one crime type per complaint; phishing losses in 2024 were $70,013,036; total 2025 losses were $20.877 billion). Verizon 2024 Data Breach Investigations Report (practice emails, median click time). The FBI report does not give a number of minutes for writing one fake email.</p>
+  </section>
+
+  <section id="rules">
+    <h2 class="tilt"><span aria-hidden="true">🛡️ </span>Three rules</h2>
+    <div class="shield-grid">
+      <article class="shield-card">
+        <h3>1. Do not trust a screen on its own</h3>
+        <p>Logos, names, prizes, and scary alerts can be copied. Check outside the message. A parent opens the real app, or types the address.</p>
+      </article>
+      <article class="shield-card">
+        <h3>2. Do not cooperate with a scammer</h3>
+        <p>Do not reply. Do not pay. Do not click. Do not send a secret or a photo to make a threat stop. Cooperating teaches them to push harder.</p>
+      </article>
+      <article class="shield-card">
+        <h3>3. Tell a trusted adult right away</h3>
+        <p>Freeze. Do not click. Show a parent or another trusted adult, even if you already tapped by mistake. Telling an adult does not get you in trouble. It stops the scammer's power.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="spot">
+    <h2 class="tilt"><span aria-hidden="true">🎣 </span>Spot the phish!</h2>
+    <p>Four pretend messages. Tap one label on each. An ordinary letter can still be real: a library note, from the library address a parent already uses, about a book they already reserved. If a real letter feels odd, ask in person.</p>
+    <div class="phish-grid">
+      <article class="phish-card" data-card="mail" data-answer="phish">
+        <h3>Email</h3>
+        <p class="mock-from">From: City Bank Security &lt;help@city-bank-secure-login.xyz&gt;</p>
+        <p class="mock-body">Your account dies in one hour. Tap here now or your money is gone.</p>
+        <div class="phish-picks">
+          <button type="button" class="pick" data-pick="phish">🎣 Phishing trap!</button>
+          <button type="button" class="pick" data-pick="safe">✅ Safe</button>
+        </div>
+        <p class="why-right" hidden>Phish. The name says a bank. The address after the @ sign is a made-up shop. The one-hour threat is there to rush you. Close it. A parent opens the bank from a bookmark.</p>
+        <p class="why-wrong" hidden>This one is a trap. A famous bank name is easy to type. Read the address, leave the button closed, and show a parent.</p>
+      </article>
+      <article class="phish-card" data-card="sms" data-answer="phish">
+        <h3>{% include term.html t="SMS" %}</h3>
+        <p class="mock-from">Text: Parcel desk</p>
+        <p class="mock-body">Package waiting. You did not order one. A short link says pay a fee today.</p>
+        <div class="phish-picks">
+          <button type="button" class="pick" data-pick="phish">🎣 Phishing trap!</button>
+          <button type="button" class="pick" data-pick="safe">✅ Safe</button>
+        </div>
+        <p class="why-right" hidden>Phish. A package nobody ordered, plus a short link and a fee, is a rush. Close it. A parent checks the shop's own site, not the text.</p>
+        <p class="why-wrong" hidden>This text is a trap until a parent checks the real shop. Do not open the short link.</p>
+      </article>
+      <article class="phish-card" data-card="chat" data-answer="phish">
+        <h3>Game chat</h3>
+        <p class="mock-from">Player you do not know</p>
+        <p class="mock-body">Free legendary coins. Send your password in this chat and they are yours.</p>
+        <div class="phish-picks">
+          <button type="button" class="pick" data-pick="phish">🎣 Phishing trap!</button>
+          <button type="button" class="pick" data-pick="safe">✅ Safe</button>
+        </div>
+        <p class="why-right" hidden>Phish. A prize from a stranger is the bait. A real game does not ask for your password in chat. Close it and tell a parent.</p>
+        <p class="why-wrong" hidden>A free prize that needs your password is a trap. Do not send it. Show a parent.</p>
+      </article>
+      <article class="phish-card" data-card="scare" data-answer="phish">
+        <h3>Scary message</h3>
+        <p class="mock-from">Unknown name</p>
+        <p class="mock-body">We have a secret about you. Reply in 10 minutes and send a photo, or we tell your school.</p>
+        <div class="phish-picks">
+          <button type="button" class="pick" data-pick="phish">🎣 Phishing trap!</button>
+          <button type="button" class="pick" data-pick="safe">✅ Safe</button>
+        </div>
+        <p class="why-right" hidden>Phish. Fear and shame are the tools. Do not reply. Do not send a photo. Show a trusted adult now. Asking for help is the right move.</p>
+        <p class="why-wrong" hidden>This is a threat, not a friend. Do not reply and do not send anything. Show a trusted adult. You are not in trouble for asking.</p>
+      </article>
+    </div>
+    <div id="phish-feedback" class="quiz-feedback" aria-live="polite"></div>
+    <p id="spot-count">0 of 4 labeled.</p>
+    <p id="spot-done" class="sticker" hidden>Four labels. Zero clicks.</p>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Tell a parent one clue you used. The four messages stay pretend.</p>
+    </div>
+    <noscript>
+      <p>Phishing rushes you with fear, excitement, or a fake emergency. If a scary message demands a reply, do not answer and show a trusted adult.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Criminals do aim fear, shame, and fake threats at children and teens. Some claim they already have a picture or a secret. The FBI's 2025 Internet Crime Report says IC3 referred more than 5,700 submissions involving minors to NCMEC. That sentence sits in the report's sextortion section. The same report says shame and fear often stop people from asking for help.</p>
+        <p><strong>Zero-shame promise.</strong> Say this out loud with your child now: "If you ever get a scary, weird, or embarrassing message, or even click one by accident, bring it straight to me. You will never be punished for asking for help."</p>
+        <p>If a real strange letter is already in the inbox, delete or report it with the mail service's own button. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you. If a password was typed into a strange page, change it from a bookmark, then check the second lock.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>A real strange link was opened to test it.</strong> Fix: if a page asks for a password, close it and do not type. Undo: a parent changes that password from a bookmark, then checks the second lock.</li>
+          <li><strong>Someone replied, or sent a photo, to make a threat stop.</strong> Fix: stop. Do not send more. Show a trusted adult the message that is already on the screen. Undo: the adult uses the app's own report button. A reply is not a promise you must keep.</li>
+          <li><strong>A kid tried to handle the scare alone.</strong> Fix: the zero-shame promise. Asking is the win. Undo: sit together, close the chat, and do not keep the secret from the adult.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Update O'Clock comes next.</p>
+        <ul>
+          <li><a href="{{ '/appendix/phishing/' | relative_url }}">Phishing</a></li>
+          <li><a href="{{ '/lessons/a1-09-updates/' | relative_url }}">Next: Update O'Clock</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-09-updates/' | relative_url }}">Next lesson: Update O'Clock</a></p>
+</article>
+<script src="{{ '/assets/js/phish.js' | relative_url }}"></script>

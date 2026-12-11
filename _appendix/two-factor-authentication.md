@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-05-second-lock/"
   - label: "Pocket Bolt"
     path: "/side-quests/mobile-mfa-app/"
+  - label: "Mailbox Rules"
+    path: "/lessons/a1-07-mailbox/"
 ---

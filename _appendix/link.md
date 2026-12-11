@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Hyperlink"
 used_in:
   - label: "Mailbox Rules"
     path: "/lessons/a1-07-mailbox/"
+  - label: "Phish Food"
+    path: "/lessons/a1-08-phish/"
 ---

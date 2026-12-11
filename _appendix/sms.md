@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-05-second-lock/"
   - label: "Pocket Bolt"
     path: "/side-quests/mobile-mfa-app/"
+  - label: "Phish Food"
+    path: "/lessons/a1-08-phish/"
 ---

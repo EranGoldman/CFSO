@@ -1,0 +1,189 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-fort"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header class="no-print">
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">📝 </span>Paper or printable sheet</li>
+      <li><span aria-hidden="true">🤝 </span>Parent co-pilot required</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A map stays in the fort. It does not go on the internet." %}
+    {% capture goal_html %}
+    <p>Walk through your home with a parent and list every gadget connected to Wi-Fi, so no forgotten device is left with an unlocked door.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A fort guard can't lock every gate if they don't have a map of the castle. In a 2023 US survey, homes had about 21 connected devices on average. Lots of them are easy to forget.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Update O'Clock is done, or a parent is walking with you. Paper and a pen are enough. Do not buy anything. Do not type a card.</p>
+    <aside class="privacy-stop">
+      <p><strong>Privacy stop.</strong> Keep your device map offline, on paper or in a parent's private file. Never post serial numbers, MAC addresses, or home network details online.</p>
+    </aside>
+  </header>
+
+  <section id="hunt" class="no-print">
+    <h2 class="tilt"><span aria-hidden="true">🏠 </span>Room-by-room roll call</h2>
+    <p id="found-count" aria-live="polite">Found 0 devices so far!</p>
+    <p>Tap a gadget when you see it. This list is a starter. Your house can have fewer. Nothing you tap is sent anywhere.</p>
+
+    <h3>💻 Computers and tablets</h3>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="laptop-mac" aria-pressed="false">Mac laptop</button>
+      <button type="button" class="find" data-find="laptop-win" aria-pressed="false">Windows laptop</button>
+      <button type="button" class="find" data-find="chromebook" aria-pressed="false">Chromebook</button>
+      <button type="button" class="find" data-find="desktop" aria-pressed="false">Desktop PC</button>
+      <button type="button" class="find" data-find="ipad" aria-pressed="false">iPad</button>
+      <button type="button" class="find" data-find="android-tablet" aria-pressed="false">Android tablet</button>
+      <button type="button" class="find" data-find="ereader" aria-pressed="false">E-reader</button>
+    </div>
+
+    <h3>📱 Phones and wearables</h3>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="parent-phone" aria-pressed="false">Parent phone</button>
+      <button type="button" class="find" data-find="kid-phone" aria-pressed="false">Kid phone</button>
+      <button type="button" class="find" data-find="watch" aria-pressed="false">Smartwatch or fitness tracker</button>
+    </div>
+
+    <h3>🌐 Network and Wi-Fi <span class="front-gate">⭐ Front gate!</span></h3>
+    <p>The {% include term.html t="router" %} is the main gate. The modem, mesh nodes, and switches stand next to it.</p>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="modem" aria-pressed="false">Internet modem</button>
+      <button type="button" class="find find-gate" data-find="router" aria-pressed="false">Main Wi-Fi router</button>
+      <button type="button" class="find" data-find="mesh" aria-pressed="false">Mesh node or extender</button>
+      <button type="button" class="find" data-find="switch" aria-pressed="false">Network switch</button>
+    </div>
+
+    <h3>📺 Entertainment and games</h3>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="tv" aria-pressed="false">Smart TV</button>
+      <button type="button" class="find" data-find="roku" aria-pressed="false">Roku</button>
+      <button type="button" class="find" data-find="appletv" aria-pressed="false">Apple TV</button>
+      <button type="button" class="find" data-find="firetv" aria-pressed="false">Fire TV</button>
+      <button type="button" class="find" data-find="chromecast" aria-pressed="false">Chromecast</button>
+      <button type="button" class="find" data-find="switch-console" aria-pressed="false">Nintendo Switch</button>
+      <button type="button" class="find" data-find="playstation" aria-pressed="false">PlayStation</button>
+      <button type="button" class="find" data-find="xbox" aria-pressed="false">Xbox</button>
+    </div>
+
+    <h3>🏠 Smart home and hidden gadgets</h3>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="speaker" aria-pressed="false">Smart speaker</button>
+      <button type="button" class="find" data-find="doorbell" aria-pressed="false">Video doorbell</button>
+      <button type="button" class="find" data-find="camera" aria-pressed="false">Camera or baby monitor</button>
+      <button type="button" class="find" data-find="thermostat" aria-pressed="false">Smart thermostat</button>
+      <button type="button" class="find" data-find="plug" aria-pressed="false">Smart plug or lights</button>
+      <button type="button" class="find" data-find="vacuum" aria-pressed="false">Robot vacuum</button>
+      <button type="button" class="find" data-find="printer" aria-pressed="false">Wi-Fi printer</button>
+    </div>
+
+    <h3>📦 Forgotten drawer gear</h3>
+    <div class="find-grid">
+      <button type="button" class="find" data-find="old-phone" aria-pressed="false">Old phone</button>
+      <button type="button" class="find" data-find="spare-tablet" aria-pressed="false">Spare tablet</button>
+      <button type="button" class="find" data-find="retired-laptop" aria-pressed="false">Retired laptop</button>
+      <button type="button" class="find" data-find="old-router" aria-pressed="false">Old router</button>
+    </div>
+  </section>
+
+  <section id="print-sheet">
+    <h2 class="tilt no-print"><span aria-hidden="true">🖨️ </span>Family device map</h2>
+    <h2 class="print-only">Family device map</h2>
+    <p>Write on paper. A green dot means the maker still sends security updates. A red dot means retired: when a maker stops sending security patches for an old phone, router, or smart gadget, flag it for a parent to unplug, replace, or move off the main network.</p>
+    <p class="no-print"><button type="button" class="button" id="print-map">Print blank sheet</button></p>
+    <table class="device-map">
+      <thead>
+        <tr>
+          <th>Device and room</th>
+          <th>Type or brand</th>
+          <th>Main user</th>
+          <th>Auto-update on?</th>
+          <th>Still supported?</th>
+          <th>Last checked</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td><td>🟢 / 🔴</td><td></td></tr>
+      </tbody>
+    </table>
+    <p class="print-note">Keep this page at home. Do not post it. No serial numbers. No MAC addresses. No Wi-Fi name or password.</p>
+  </section>
+
+  <section id="bonus" class="no-print">
+    <h2 class="tilt"><span aria-hidden="true">🎁 </span>Bonus peek</h2>
+    <article class="bonus-card">
+      <p>With a parent, peek at the router's Connected devices screen. Did it spot a mystery gadget your eyes missed? The menu name differs. Use the maker's own guide. Do not change a setting today.</p>
+      <p>A name like <span class="code-chip">esp_</span> plus a few letters is often a tiny chip inside a plug, a bulb, or a printer. It is not a monster. A parent can unplug one suspect at a time and watch which name disappears.</p>
+    </article>
+  </section>
+
+  <section id="parent-extra" class="no-print">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Security people call this list an {% include term.html t="asset inventory" %}. A look every three months is a strong home habit in this course, especially {% include term.html t="firmware" %} on the router and the apps for smart-home gadgets. The same list later helps Arc 2, Guests and Gadget Street, where guest Wi-Fi is a separate street from the family's devices.</p>
+        <p>{% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you. The device map stays offline.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The router list shows a scary code such as esp_4a8b.</strong> Fix: do not panic. It is often a smart plug, a bulb, or a printer. Unplug suspects one by one until the name vanishes. Undo: plug the known devices back in. Do not post the code.</li>
+          <li><strong>An old drawer phone was turned on before anyone checked it.</strong> Fix: turn it off again. A parent looks for updates, or leaves it off the main Wi-Fi if the maker no longer sends patches. Undo: the paper map now has a red dot for that device.</li>
+          <li><strong>The map was typed into a chat or a public page.</strong> Fix: delete that post if you still can. Undo: keep the only copy on paper at home. Change the Wi-Fi password from the router's own page if a password was included.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <div class="no-print">
+    {% include progress.html %}
+  </div>
+
+  <section id="sticker" class="no-print">
+    <h2 class="tilt"><span aria-hidden="true">🗺️ </span>Fort Cartographer</h2>
+    <p>This {% include term.html t="quiz" %} is one question. It unlocks a sticker. It does not change Cadet rank.</p>
+    <div id="quiz-app">
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Unlock the sticker</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">🗺️ Fort Cartographer</p>
+      <p>The map stays at home. Optional sticker. Cadet rank is unchanged.</p>
+    </div>
+    <noscript>
+      <p>The device map stays on paper or in a parent's private file. Do not post it.</p>
+    </noscript>
+    <p><a class="button" href="{{ '/lessons/a1-09-updates/' | relative_url }}">Back to Update O'Clock</a></p>
+    <p><a class="button" href="{{ '/lessons/a1-10-social/' | relative_url }}">Next lesson: Social Street Smarts</a></p>
+  </section>
+</article>
+<script src="{{ '/assets/js/fort.js' | relative_url }}"></script>

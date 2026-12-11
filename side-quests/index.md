@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Side quests"
-description: "Optional lessons: check an old computer, install Linux with Ventoy, publish a practice blog, try a local vault lab, put kid keys on a phone, or add a second lock."
+description: "Optional lessons: check an old computer, install Linux with Ventoy, publish a practice blog, try a local vault lab, put kid keys on a phone, add a second lock, or map the house's gadgets."
 permalink: /side-quests/
 ---
 
