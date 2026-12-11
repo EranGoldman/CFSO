@@ -119,9 +119,9 @@ Hardware cell: `1` old PC, `2` Pi, `3` free VPS, `4` paid VPS. "Not used" means 
 | A1-09 | Update O'Clock | 1 of 1 | Cadet | 10 min | 0 | 1 One family phone or computer · 2 not used · 3 not used · 4 not used | Show a parent the update screen on one device. Install waiting updates only if the parent agrees and the device is plugged in. | 25 (10+5+5+5) | 225 | A1-01 | update, software, operating system |
 | A1-10 | Social Street Smarts | 1 of 1 | Cadet | 10 min | 0 | 1 Family phone · 2 not used · 3 not used · 4 not used | With a parent, tighten one real privacy setting, or write "no social account yet" and the one setting you will check on day one. | 25 (10+5+5+5) | 250 | A1-08, A1-09 | social network, profile, privacy setting, location sharing |
 | A1-11 | Three Copies, Two Kinds, One Far Away | 1 of 1 | Cadet | 15 min | 0 | 1 Family computer plus a spare disk already owned · 2 not used · 3 not used · 4 not used | Copy one chosen folder to a second kind of storage and open one file from that copy. A parent picks where the far copy will live later. | 25 (10+5+5+5) | 275 | A1-01 | backup, 3-2-1 rule |
-| A1-12 | The Restore Drill | 1 of 1 | Cadet | 30 min | 0 | 1 Same computer and spare copy as A1-11 · 2 not used · 3 not used · 4 not used | Hide a practice copy of one file (never the only copy) and put it back from the spare. A parent watches the file open. | 35 (10+5+5+5+10) | 310 | A1-11 | restore |
-| A1-13 | The Break-Glass Envelope | 1 of 1 | Cadet | 30 min | 0 | 1 Paper, envelope, pen · 2 not used · 3 not used · 4 not used | Seal recovery codes and the "where the spare disk lives" note in an envelope. A parent stores it. No photo of the paper. | 25 (10+5+5+5) | 335 | A1-05, A1-12 | break-glass envelope |
-| A1-14 | Locks You Can Touch | 1 of 1 | Cadet | 30 min | 0 | 1 Family phone or computer · 2 not used · 3 not used · 4 not used | Turn on a screen lock, lock the screen, and unlock it with a parent watching. Name the door that already locks when you leave. | 25 (10+5+5+5) | 360 | A1-01 | screen lock, physical security |
+| A1-12 | The Restore Drill | 1 of 1 | Cadet | 10 min | 0 | 1 Same computer and spare copy as A1-11 · 2 not used · 3 not used · 4 not used | Hide a practice copy of one file (never the only copy) and put it back from the spare. A parent watches the file open. | 35 (10+5+5+5+10) | 310 | A1-11 | restore |
+| A1-13 | The Break-Glass Envelope | 1 of 1 | Cadet | 10 min | 0 | 1 Paper, envelope, pen, clear tape · 2 not used · 3 not used · 4 not used | Seal recovery codes and the "where the spare disk lives" note in an envelope. A parent stores it. No photo of the paper. | 25 (10+5+5+5) | 335 | A1-05, A1-12 | break-glass envelope, break-glass access |
+| A1-14 | Locks You Can Touch | 1 of 1 | Cadet | 10 min | 0 | 1 Family phone or computer · 2 not used · 3 not used · 4 not used | Turn on a screen lock, lock the screen, and unlock it with a parent watching. Name the door that already locks when you leave. | 25 (10+5+5+5) | 360 | A1-01 | screen lock, physical security |
 | A1-15 | Lock the Disk | 1 of 1 | Cadet | 30 min | 0 | 1 Family computer · 2 not used · 3 not used · 4 not used | Read the disk-encryption status aloud. If the switch is a single setting and the parent agrees, turn it on and put the unlock note in the envelope. If encryption would take hours, the win is the status plus a date on the envelope. The computer must still boot when you stop. | 25 (10+5+5+5) | 385 | A1-13, A1-14 | disk, encryption, disk encryption |
 | A1-16 | The Lost-Phone Plan | 1 of 1 | Cadet | 30 min | 0 | 1 Family phone, looked at, not wiped · 2 not used · 3 not used · 4 not used | Write the lost-phone steps on paper, put them in the envelope, and have a parent open the phone maker's official lost-device page. Do not remote-lock the phone you are holding. | 25 (10+5+5+5) | 410 | A1-13, A1-14 | lost-device plan, remote lock |
 | A1-17 | The Box Lives Here | 1 of 1 | Cadet | 30 min | 0 | 1 Paper sketch of the room · 2 not used · 3 not used · 4 not used | Sketch where the internet box sits and write one guest rule: screens get locked. Move the box only if a parent agrees and you can put it back. | 25 (10+5+5+5) | 435 | A1-14 | router |
@@ -343,6 +343,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | blocklist | A list of names Pi-hole refuses to look up. | A3-07 | Blacklist (computing) — VERIFY; Pi-hole's own word is blocklist, and the Wikipedia title may differ |
 | boot | The moment a computer starts and looks for an operating system. | SQ-B2 | Booting |
 | bot | A program that sends a message when something happens. A parent owns it. | A6-06 | Chatbot — VERIFY; a Telegram bot article may fit better |
+| break-glass access | One deliberately slow, offline way back into an account, kept for the day every normal key is gone. | A1-13 | Disaster recovery. This is a CFSO word. |
 | break-glass envelope | A sealed paper envelope a parent opens only when the family is locked out. | A1-13 | Disaster recovery. This is a CFSO word. |
 | brute force | Guessing a password by trying huge numbers of them. | A4-07 | Brute-force attack |
 | budget alert | A warning the cloud company sends before a bill grows. | A4-03 | No single article. Closest: Cloud computing. VERIFY. |
@@ -362,6 +363,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | DHCP | The doorman that hands each device a house number for a while. | A2-05 | Dynamic Host Configuration Protocol |
 | DHCP reservation | A note that tells the doorman to keep giving one device the same house number. | A3-04 | Dynamic Host Configuration Protocol |
 | digest | A short daily note: what looked fine, what a human should check. | A6-05 | No single article. This is a CFSO word. Closest: Log file. |
+| disaster recovery testing | Testing a backup on purpose, while things are calm, so you know it will work on a bad day. | A1-12 | Disaster recovery |
 | disk | The part of a computer that keeps files when the power is off. | A1-15 | Disk storage |
 | disk encryption | A lock on the disk so a stolen computer does not give away its files. | A1-15 | Disk encryption |
 | disk image | A file that holds a whole operating system, ready to be copied onto a disk or a USB stick. | SQ-B1 | Disk image |
@@ -516,10 +518,12 @@ Locked analogies, reused whenever the word appears:
 | CGNAT | one shared front door for many houses |
 | open resolver | a phone book left on the pavement for strangers |
 | backup | three copies of a treasure map |
+| break-glass access | a glass box with a hammer beside it |
 | password manager | a key ring |
 | passkey | a house key that stays in your pocket |
 | phishing | a fake letter with a real shop's logo |
 | disk encryption | a diary with a lock |
+| disaster recovery testing | a fire drill, before there is any smoke |
 | SOC | a night watch with a notebook |
 | LLM | a well-read parrot that suggests and never decides |
 

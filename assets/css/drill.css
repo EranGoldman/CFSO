@@ -1,0 +1,237 @@
+/* Lesson 12 restore drill: safety banner, step notes, drill stamp.
+   Shared type, pills, quiz, drawers, and progress live in passport.css and keys.css. */
+
+.drill-banner {
+  margin: 0.9rem 0;
+  padding: 1rem 1.1rem;
+  background: #fff1d6;
+  border: 3px solid #1b263b;
+  border-left: 10px solid #e8590c;
+  border-radius: 20px;
+}
+
+.drill-banner p {
+  margin: 0 0 0.55rem;
+}
+
+.drill-banner p:last-child {
+  margin-bottom: 0;
+}
+
+.drill-banner-lead {
+  font-weight: 800;
+}
+
+.drill-banner-never {
+  padding-top: 0.5rem;
+  border-top: 2px dashed #1b263b;
+}
+
+.step-list {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.step-count {
+  font-weight: 800;
+}
+
+.step-card h3 {
+  margin: 0 0 0.35rem;
+}
+
+.drill-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.golden-rule {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #fff6dc;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #ffe066;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-card.is-done {
+  background: #f3fff4;
+}
+
+.step-card.is-done .step-done {
+  background: #d8f5dc;
+}
+
+.fine-print {
+  font-size: 1rem;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* Drill stamp simulator */
+
+.stamp-board {
+  margin: 0.9rem 0;
+  padding: 1rem;
+  background: #fffdf2;
+  border: 3px dashed #1b263b;
+  border-radius: 22px;
+}
+
+.stamp-group {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.stamp-group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-weight: 800;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  padding: 0.5rem 0.85rem;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #f0f7ff;
+}
+
+.chip[aria-pressed="true"] {
+  background: #ffe066;
+}
+
+.stamp-tick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.stamp-tick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.stamp-mark {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 3px solid #1b263b;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.stamp-tick input:checked + .stamp-mark {
+  background: #7dffa8;
+}
+
+.stamp-tick input:checked + .stamp-mark::after {
+  content: "✔";
+  font-weight: 800;
+  line-height: 1;
+}
+
+.stamp-tick input:focus-visible + .stamp-mark {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.stamp-tick:has(input:checked) {
+  background: #f3fff4;
+}
+
+.stamp-hint {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+}
+
+.stamp-result {
+  margin-top: 0.9rem;
+  padding: 1rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.stamp-seal {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.5rem 1rem;
+  border: 4px solid #1b263b;
+  border-radius: 999px;
+  background: #ffe066;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+.stamp-date {
+  margin: 0.2rem 0;
+  font-weight: 800;
+}
+
+.stamp-detail {
+  margin: 0.2rem 0 0.6rem;
+}
+
+.button-quiet {
+  background: #fff;
+}
+
+@media (max-width: 40rem) {
+  .drill-banner {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .stamp-board {
+    padding: 0.85rem;
+  }
+
+  .stamp-seal {
+    font-size: 1.05rem;
+  }
+}

@@ -310,6 +310,7 @@ add(dict(
 """,
 ))
 
+# a1-12-restore is hand-built in _layouts/drill.html. Do not regenerate it.
 add(dict(
     slug="a1-12-restore",
     title="The Restore Drill",
@@ -338,6 +339,7 @@ add(dict(
 """,
 ))
 
+# a1-13-envelope is hand-built in _layouts/envelope.html. Do not regenerate it.
 add(dict(
     slug="a1-13-envelope",
     title="The Break-Glass Envelope",
@@ -364,6 +366,7 @@ add(dict(
 """,
 ))
 
+# a1-14-locks is hand-built in _layouts/locks.html. Do not regenerate it.
 add(dict(
     slug="a1-14-locks",
     title="Locks You Can Touch",

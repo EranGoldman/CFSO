@@ -1,0 +1,226 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-locks"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🔒 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Some locks are metal. Some are a swipe on a screen. Both count." %}
+    {% capture goal_html %}
+    <p>By the end, a screen locks by itself or on purpose, you can unlock it cleanly, and you know how to keep your gear safe at school, at home, at a sleepover, and out in public.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A screen lock is the bedroom door for a phone. Walking away with the door open invites anyone in the room.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> A parent sits with you. Pick one family phone, tablet, or computer. You will not change the house locks, and you will not buy anything. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="zones">
+    <h2 class="tilt"><span aria-hidden="true">🌍 </span>Physical security wherever you go</h2>
+    <p>A lock is not one trick in one room. It is a habit that travels with you. Tap each place and see what changes.</p>
+
+    <div class="zone-app" id="zone-app">
+      <div class="zone-tabs" role="tablist" aria-label="Places you go">
+        <button type="button" class="zone-tab" id="zone-tab-school" role="tab" aria-selected="true" aria-controls="zone-panel-school" data-zone="school">
+          <span aria-hidden="true">🏫 </span>At School
+        </button>
+        <button type="button" class="zone-tab" id="zone-tab-home" role="tab" aria-selected="false" aria-controls="zone-panel-home" data-zone="home" tabindex="-1">
+          <span aria-hidden="true">🏠 </span>At Home
+        </button>
+        <button type="button" class="zone-tab" id="zone-tab-friends" role="tab" aria-selected="false" aria-controls="zone-panel-friends" data-zone="friends" tabindex="-1">
+          <span aria-hidden="true">🎮 </span>Friends &amp; Sleepovers
+        </button>
+        <button type="button" class="zone-tab" id="zone-tab-public" role="tab" aria-selected="false" aria-controls="zone-panel-public" data-zone="public" tabindex="-1">
+          <span aria-hidden="true">🚆 </span>Family &amp; Out in Public
+        </button>
+      </div>
+
+      <div class="zone-panel" id="zone-panel-school" role="tabpanel" aria-labelledby="zone-tab-school" data-panel="school">
+        <h3><span aria-hidden="true">🏫 </span>At School</h3>
+        <ul class="zone-list">
+          <li><strong>Lock before you stand up.</strong> Stepping away for the restroom or recess? Close the lid or lock the screen first.</li>
+          <li><strong>Watch for shoulder surfers.</strong> Shield your PIN with your hand when friends are standing behind your desk.</li>
+          <li><strong>Shared lab or library computers.</strong> Always click <strong>Sign Out</strong>, not just the little X on the browser tab.</li>
+          <li><strong>No mystery USBs.</strong> Found a stray USB stick in the hallway or on the playground? Never plug it in. Hand it to a teacher.</li>
+        </ul>
+      </div>
+
+      <div class="zone-panel" id="zone-panel-home" role="tabpanel" aria-labelledby="zone-tab-home" data-panel="home" hidden>
+        <h3><span aria-hidden="true">🏠 </span>At Home</h3>
+        <ul class="zone-list">
+          <li><strong>Sibling and guest shield.</strong> Locking your screen stops little brothers, sisters, and visiting cousins from deleting game saves, buying items, or sending funny texts from your account.</li>
+          <li><strong>The CFSO parent rule.</strong> Your screen PIN locks out strangers and snoops. It never locks out your parents. A parent always knows the unlock PIN or has it safely written down.</li>
+        </ul>
+        <p class="zone-note"><span aria-hidden="true">💛 </span>A lock that keeps your whole family out is not a lock. It is a trap.</p>
+      </div>
+
+      <div class="zone-panel" id="zone-panel-friends" role="tabpanel" aria-labelledby="zone-tab-friends" data-panel="friends" hidden>
+        <h3><span aria-hidden="true">🎮 </span>Visiting friends and sleepovers</h3>
+        <ul class="zone-list">
+          <li><strong>Your PIN stays yours.</strong> Never share your phone passcode or game login, even with your best friend. Real friends respect a locked door.</li>
+          <li><strong>The backpack rule.</strong> Running around playing? Zip your phone, Switch, or tablet safely inside your backpack instead of leaving it on the couch.</li>
+          <li><strong>Clean exit.</strong> Played your account on a friend's console or tablet? Always <strong>Log Out</strong> before you head home.</li>
+        </ul>
+      </div>
+
+      <div class="zone-panel" id="zone-panel-public" role="tabpanel" aria-labelledby="zone-tab-public" data-panel="public" hidden>
+        <h3><span aria-hidden="true">🚆 </span>Visiting family and out in public</h3>
+        <ul class="zone-list">
+          <li><strong>Out of sight in cars and cafés.</strong> Never leave a tablet or phone sitting on a restaurant table, or visible on a car seat.</li>
+          <li><strong>Bus and train peek check.</strong> Tilt the screen slightly away from your neighbors when you type a PIN in public.</li>
+          <li><strong>Own charger rule.</strong> Skip random public USB charging cables at airports and malls. Use your own wall plug or battery pack instead.</li>
+        </ul>
+      </div>
+    </div>
+    <noscript>
+      <p>Lock before you walk away at school, keep your PIN private at sleepovers, and never charge from a stranger's cable or plug in a found USB stick.</p>
+    </noscript>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your five-step setup</h2>
+    <p>One device, one parent, ten minutes. Tick each step when it is really done.</p>
+    <p id="step-count" class="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="autolock">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">⏱️ </span>Set auto-lock, the self-closing door</h3>
+        <p>With a parent, open Settings and set auto-lock to <strong>1 or 2 minutes</strong> on a phone or tablet, and about <strong>5 minutes</strong> on a laptop. The exact menu name differs, so read it together.</p>
+        <p class="drill-note"><span aria-hidden="true">🔎 </span>A short auto-lock is the door that closes itself. You do not have to remember anything.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="combo">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">⚡ </span>Learn your instant-lock combo</h3>
+        <p>Practice locking on purpose, before you walk away:</p>
+        <ul class="combo-list">
+          <li><strong>Phone or tablet:</strong> press the side power button once.</li>
+          <li><strong>Windows:</strong> <kbd>Win</kbd> + <kbd>L</kbd>.</li>
+          <li><strong>Chromebook:</strong> <kbd>Search</kbd> + <kbd>L</kbd>. The Search key is the one with a magnifier on it, where Caps Lock sits on a normal keyboard.</li>
+          <li><strong>Mac:</strong> <kbd>Control</kbd> + <kbd>Command</kbd> + <kbd>Q</kbd>.</li>
+        </ul>
+        <p class="fine-print">Menu names and keys change between versions. Try each one with a parent and keep the one that works on your device.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="vaultdoor">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🛡️ </span>Check the vault door inside</h3>
+        <p>With a parent, check that {% include term.html t="disk encryption" %} is on, so even a stolen drive stays scrambled. Look for <strong>FileVault</strong> on a Mac, <strong>BitLocker</strong> or <strong>Device encryption</strong> on Windows, and the automatic encryption that modern phones turn on with a PIN.</p>
+        <p class="fine-print">This is a look-and-confirm step. The next lesson does the full disk lock, so do not start a big encryption job here.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="share">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🤝 </span>Share the unlock with your parent</h3>
+        <p>Make sure a parent knows the PIN, or writes it on the family {% include term.html t="break-glass envelope" %} sheet. Then a forgotten PIN is a small hiccup, not a locked-out week.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="walk">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">🏃 </span>Run the lock and walk test</h3>
+        <p>Tap lock, step away for five seconds, come back, and unlock it cleanly. Do it three times. After three rounds it stops being a rule and becomes muscle memory.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Set a short auto-lock, learn your instant lock shortcut, confirm disk encryption with a parent, share the PIN with a parent, and practice locking before you walk away.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three quick scenarios. Pass them and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Lock it, take it, and keep the PIN in the family. That is the whole habit.</p>
+    </div>
+    <noscript>
+      <p>Lock every time you walk away, keep your PIN private even from friends, and hand a found USB stick to a teacher.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Screen locks are the cheapest security win in the whole course, because they cost nothing and stop the most common accident: someone picking up an unlocked device. Set the shortest auto-lock your family can live with, and check it again after every phone update, since updates sometimes reset the timeout.</p>
+        <p><strong>Always keep a parent path in.</strong> A child's PIN should never be a secret their own parents cannot open. Either a parent knows the PIN, or it is written on the {% include term.html t="break-glass envelope" %} sheet. A device only the child can unlock is one forgotten digit away from a factory reset and a lost photo album.</p>
+        <p><strong>Disk encryption is the deeper lock.</strong> A screen lock protects a device that is on. Disk encryption protects the files on a device that is off, so a stolen laptop drive does not hand over the family photos. Check it once, then leave it alone. On Windows, BitLocker usually needs a Pro edition, while many Home PCs offer Device encryption; on a Mac, FileVault is a switch in System Settings.</p>
+        <p><strong>Model the habit.</strong> Children copy what they see. If you lock your own phone when you put it down, the lesson sticks far better than a lecture about it.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>A screen lock nobody else in the family can pass, on a device a parent must use.</strong> Fix: a parent knows the PIN or keeps it in the envelope. Undo: use the maker's official reset only if a parent starts it.</li>
+          <li><strong>Auto-lock set to "never" because the waiting was annoying.</strong> Fix: pick a slightly longer timeout instead of no timeout. A minute of patience beats an open door.</li>
+          <li><strong>Assuming a screen lock protects a stolen laptop.</strong> It does not once the drive is out. Fix: confirm disk encryption is on, which is the next lesson.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson is the disk lock.</p>
+        <ul>
+          <li><a href="{{ '/appendix/screen-lock/' | relative_url }}">Screen lock</a></li>
+          <li><a href="{{ '/appendix/physical-security/' | relative_url }}">Physical security</a></li>
+          <li><a href="{{ '/appendix/disk-encryption/' | relative_url }}">Disk encryption</a></li>
+          <li><a href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Next: Lock the Disk</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. The next lesson locks the disk inside the machine.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Next lesson: Lock the Disk</a></p>
+</article>
+<script src="{{ '/assets/js/locks.js' | relative_url }}"></script>

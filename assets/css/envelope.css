@@ -1,0 +1,400 @@
+/* Lesson 13 break-glass envelope: split card, rules, steps, and the blank print sheet.
+   Shared type, pills, quiz, drawers, and progress live in passport.css and keys.css. */
+
+/* Inside vs. outside */
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.split-col {
+  padding: 1rem;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+}
+
+.split-in {
+  background: #eaf3ff;
+}
+
+.split-out {
+  background: #fff6dc;
+}
+
+.split-col h3 {
+  margin: 0 0 0.2rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+}
+
+.split-sub {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.split-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.split-list li {
+  margin: 0.4rem 0;
+}
+
+.split-label-line {
+  letter-spacing: 0.02em;
+}
+
+.blank-line {
+  display: inline-block;
+  min-width: 7rem;
+  border-bottom: 2px dashed #1b263b;
+  vertical-align: bottom;
+}
+
+.split-warn {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  font-style: normal;
+}
+
+/* Two rules */
+
+.stop-card {
+  margin: 0.9rem 0;
+  padding: 1rem 1.1rem;
+  background: #fff1d6;
+  border: 3px solid #1b263b;
+  border-left: 10px solid #e8590c;
+  border-radius: 20px;
+}
+
+.stop-card h3,
+.spy-card h3 {
+  margin: 0 0 0.4rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+}
+
+.stop-card p {
+  margin: 0 0 0.5rem;
+}
+
+.stop-card p:last-child {
+  margin-bottom: 0;
+}
+
+.stop-line {
+  padding-top: 0.5rem;
+  border-top: 2px dashed #1b263b;
+  font-weight: 800;
+}
+
+.spy-card {
+  margin: 0.9rem 0;
+  padding: 1rem 1.1rem;
+  background: #f1ecff;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+}
+
+.spy-card p {
+  margin: 0 0 0.5rem;
+}
+
+.spy-steps {
+  margin: 0 0 0.5rem;
+  padding-left: 1.3rem;
+}
+
+.spy-steps li {
+  margin: 0.35rem 0;
+}
+
+.spy-line {
+  padding-top: 0.5rem;
+  border-top: 2px dashed #1b263b;
+  font-weight: 700;
+}
+
+/* Steps */
+
+.step-list {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.step-count {
+  font-weight: 800;
+}
+
+.drill-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #fff1d6;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-card.is-done {
+  background: #f3fff4;
+}
+
+.step-card.is-done .step-done {
+  background: #d8f5dc;
+}
+
+.fine-print {
+  font-size: 1rem;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* Print call to action */
+
+.print-cta {
+  margin: 0.8rem 0 0.4rem;
+}
+
+.print-warning {
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.8rem;
+  background: #fff6dc;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #ffe066;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* The blank sheet lives on screen only as a hidden template. */
+
+.print-only {
+  display: none;
+}
+
+.sheet-page {
+  color: #111;
+  font-family: "Segoe UI", Verdana, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.sheet-head {
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 3px solid #111;
+}
+
+.sheet-kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.passport .sheet-page h2 {
+  margin: 0.05rem 0 0.15rem;
+  font-family: "Segoe UI", Verdana, sans-serif;
+  font-size: 1.35rem;
+  font-style: normal;
+  line-height: 1.15;
+  transform: none;
+}
+
+.passport .sheet-page .sheet-note {
+  margin: 0;
+  font-size: 0.78rem;
+  font-style: normal;
+  line-height: 1.25;
+}
+
+.sheet-block {
+  margin: 0 0 0.55rem;
+  padding: 0.4rem 0.55rem;
+  border: 2px solid #111;
+  border-radius: 8px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.passport .sheet-page .sheet-block h3 {
+  margin: 0 0 0.25rem;
+  font-family: "Segoe UI", Verdana, sans-serif;
+  font-size: 0.95rem;
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.passport .sheet-page .sheet-field {
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.passport .sheet-page .sheet-field:last-child {
+  margin-bottom: 0;
+}
+
+.passport .sheet-page .sheet-label {
+  display: block;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.sheet-rule {
+  display: block;
+  height: 1.45rem;
+  border-bottom: 1.5px solid #111;
+}
+
+.sheet-foot {
+  margin-top: 0.3rem;
+  padding-top: 0.3rem;
+  border-top: 2px solid #111;
+}
+
+.passport .sheet-page .sheet-foot-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  font-style: normal;
+  line-height: 1.25;
+}
+
+/* Envelope front label */
+
+.label-cut {
+  padding: 0.9rem 1rem;
+  border: 3px dashed #111;
+  border-radius: 10px;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.label-title {
+  margin: 0 0 0.8rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.label-sealed {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.label-rule {
+  display: inline-block;
+  min-width: 9rem;
+  height: 1.5rem;
+  border-bottom: 2px solid #111;
+  vertical-align: bottom;
+}
+
+.label-warn {
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.label-small {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.label-scissors {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .stop-card,
+  .spy-card,
+  .split-col {
+    padding: 0.85rem 0.9rem;
+  }
+}
+
+/* Printing: only the two blank pages. */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .site-header,
+  .site-footer,
+  .wave,
+  .skip-link,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .passport {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  .passport > *:not(.print-sheet) {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sheet-page {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sheet-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

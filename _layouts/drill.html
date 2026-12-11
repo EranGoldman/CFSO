@@ -1,0 +1,215 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-drill"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🧪 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A backup you never test is a promise, not a plan." %}
+    {% capture goal_html %}
+    <p>By the end, you will have put one practice file back from the spare copy, opened it, and read it out loud while a parent watched.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A backup is a spare key. A restore is using that key and opening the door, so you know the spare was cut right.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Lesson 11 is done, and a file has already opened from the spare. Today you hide a practice copy, never the family's only original. One spare drive or backup spot, one silly test file, and a grown-up beside you. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="drill-rule">
+    <h2 class="tilt"><span aria-hidden="true">🚨 </span>CFSO drill rule</h2>
+    <div class="drill-banner">
+      <p class="drill-banner-lead"><span aria-hidden="true">🧯 </span>Firefighters practice on a training tower. They never light a real house on fire.</p>
+      <p>So today you practice on a <strong>silly dummy file</strong>, like <code>secret-pancake-recipe.txt</code> or a quick doodle.</p>
+      <p class="drill-banner-never"><strong>Never</strong> delete a real family photo during a drill. <strong>Never</strong> empty the Trash. A drill that eats the real thing is not a drill. It is a disaster with a clipboard.</p>
+    </div>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your five-step drill</h2>
+    <p>Five small moves. Tick each one when it is really done.</p>
+    <p id="step-count" class="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="make">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🎨 </span>Make or pick one practice file</h3>
+        <p>Create a silly test note called <code>cfso-drill.txt</code>. Inside, write: <em>"If you can read this, the backup works!"</em></p>
+        <p>Then copy it onto the backup drive or backup folder you made in Lesson 11. The copy has to exist <strong>before</strong> the drill starts.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="hide">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">📦 </span>Hide the original safely</h3>
+        <p>Move the original file out of its folder into a temporary folder called <code>HOLD-SAFE</code>. Keep it. Do not drag it to the Trash.</p>
+        <p class="drill-note"><span aria-hidden="true">🛟 </span>Now the file looks missing, but nothing is really lost. That is the trick. A drill needs a safety net, not courage.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="fetch">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🔐 </span>Unlock and fetch the spare copy</h3>
+        <p>Plug in the spare USB drive, or open the backup spot. If the drive is locked, unlock it with your parent and type the passphrase together. This is exactly the moment you want to practice.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="open">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">✨ </span>Restore it and open it</h3>
+        <p>Copy <code>cfso-drill.txt</code> back to its home folder. Then <strong>double-click it and read the message out loud</strong>. That is a {% include term.html t="restore" %}.</p>
+        <p class="golden-rule"><span aria-hidden="true">🌟 </span><strong>Seeing the name is not enough.</strong> Opening the file proves it is not blank, broken, or a shortcut that points at nothing.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="log">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">📅 </span>Stamp your drill log</h3>
+        <p>On your paper backup log, write today's date next to one line: <em>"Tested and opened on ___."</em> Then clean up the <code>HOLD-SAFE</code> folder and put the original back where it belongs.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Make a practice file, move the original to a HOLD-SAFE folder, fetch the copy from the spare, open it, and write the date on your paper log.</p>
+    </noscript>
+  </section>
+
+  <section id="drill-stamp">
+    <h2 class="tilt"><span aria-hidden="true">🧪 </span>Practice drill simulator</h2>
+    <p>Run the drill for real first. Then stamp your card here. This is pretend paperwork, and it stays in this browser.</p>
+
+    <div class="stamp-board">
+      <fieldset class="stamp-group">
+        <legend>1. Which backup did you test?</legend>
+        <div class="chip-row" id="stamp-backups" role="group" aria-label="Which backup did you test">
+          <button type="button" class="chip" data-backup="usb" aria-pressed="false"><span aria-hidden="true">🔌 </span>USB Stick</button>
+          <button type="button" class="chip" data-backup="external" aria-pressed="false"><span aria-hidden="true">💽 </span>External Drive</button>
+          <button type="button" class="chip" data-backup="cloud" aria-pressed="false"><span aria-hidden="true">☁️ </span>Family Cloud</button>
+          <button type="button" class="chip" data-backup="relative" aria-pressed="false"><span aria-hidden="true">🏡 </span>Relative's Copy</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="stamp-group">
+        <legend>2. Tick what you actually did</legend>
+        <label class="stamp-tick">
+          <input type="checkbox" data-tick="found">
+          <span class="stamp-mark" aria-hidden="true"></span>
+          <span><span aria-hidden="true">✅ </span>Found the backup</span>
+        </label>
+        <label class="stamp-tick">
+          <input type="checkbox" data-tick="copied">
+          <span class="stamp-mark" aria-hidden="true"></span>
+          <span><span aria-hidden="true">✅ </span>Copied the file back</span>
+        </label>
+        <label class="stamp-tick">
+          <input type="checkbox" data-tick="opened">
+          <span class="stamp-mark" aria-hidden="true"></span>
+          <span><span aria-hidden="true">✅ </span>Opened and read it</span>
+        </label>
+      </fieldset>
+
+      <p><button type="button" class="button" id="stamp-button" disabled>Stamp my drill</button></p>
+      <p id="stamp-hint" class="stamp-hint">Pick a backup and tick all three boxes to unlock the stamp.</p>
+
+      <div id="stamp-result" class="stamp-result" tabindex="-1" hidden aria-live="polite">
+        <p class="stamp-seal">BACKUP PROVEN! <span aria-hidden="true">✅</span></p>
+        <p class="stamp-date" id="stamp-date"></p>
+        <p class="stamp-detail" id="stamp-detail"></p>
+        <p><button type="button" class="button button-quiet" id="stamp-reset">Run another drill</button></p>
+      </div>
+      <p class="fine-print">Nothing is sent anywhere. This stamp is saved in this browser only, and no file leaves your computer.</p>
+    </div>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Two taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A backup counts only when a file comes back and opens.</p>
+    </div>
+    <noscript>
+      <p>Copying a file back and opening it proves the backup works. A HOLD-SAFE folder keeps a drill from eating the real thing.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Security teams treat an untested backup as <em>no backup at all</em>. The grown-up name for this habit is {% include term.html t="disaster recovery testing" %}: you schedule the test while everyone is calm, instead of discovering the problem on the worst day of the year.</p>
+        <p><strong>Run one five-minute family Restore Drill every three to six months.</strong> Put it on the same calendar as the smoke-alarm check. The drill does three jobs at once: it proves the {% include term.html t="backup" %} still opens, it proves the passphrase for an encrypted drive still works, and it catches a drive that has quietly started to fail.</p>
+        <p>Keep the drill dull on purpose. One small file, one <code>HOLD-SAFE</code> folder, one line in the paper log with the date. If a drive cannot be unlocked or a folder comes back empty, you have just found a real problem at the cheapest possible moment.</p>
+        <p><strong>Watch the restore, not the copy.</strong> Your job is to see the original stay safe and to see the returned file open. If the returned file is 0 bytes, a shortcut, or a different document, stop and fix the backup before trusting it.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Deleting a real file or emptying the Trash before checking the backup.</strong> Fix: always drill with a dummy file and a <code>HOLD-SAFE</code> folder. Undo: if a real file was deleted and the Trash is empty, stop and restore it from the spare before touching anything else.</li>
+          <li><strong>Copying back a 0-byte file, an empty folder, or a broken shortcut.</strong> A file that shows a name is not a file that opens. Fix: open it and read it, every single time.</li>
+          <li><strong>Forgetting the unlock passphrase for an encrypted drive.</strong> Fix: keep the passphrase sealed in the break-glass envelope. Finding this out during a drill is annoying. Finding it out after a laptop dies is a small tragedy.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson makes the paper envelope.</p>
+        <ul>
+          <li><a href="{{ '/appendix/restore/' | relative_url }}">Restore</a></li>
+          <li><a href="{{ '/appendix/backup/' | relative_url }}">Backup</a></li>
+          <li><a href="{{ '/appendix/3-2-1-rule/' | relative_url }}">3-2-1 rule</a></li>
+          <li><a href="{{ '/appendix/disaster-recovery-testing/' | relative_url }}">Disaster recovery testing</a></li>
+          <li><a href="{{ '/lessons/a1-13-envelope/' | relative_url }}">Next: The Break-Glass Envelope</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. The restore drill carries a bonus 10 points, so this one is worth more than a normal lesson tick.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-13-envelope/' | relative_url }}">Next lesson: The Break-Glass Envelope</a></p>
+</article>
+<script src="{{ '/assets/js/drill.js' | relative_url }}"></script>

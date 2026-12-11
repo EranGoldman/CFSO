@@ -1,0 +1,282 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-envelope"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">✉️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Paper in a drawer beats a photo in a phone." %}
+    {% capture goal_html %}
+    <p>By the end, a sealed envelope holds the family's recovery codes and the note about the spare disk, and a parent knows exactly where it lives.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>The envelope is a glass box in the hall. You break the glass only when the normal key is gone. You do not photograph the glass.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> The Second Lock left printed recovery codes with a parent, and the Restore Drill is done, so you already know a photo is a bad copy of a secret. You need one thick envelope, a pen, clear tape, and a parent beside you. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="split">
+    <h2 class="tilt"><span aria-hidden="true">✉️ </span>Inside vs. outside the envelope</h2>
+    <p>An envelope has two faces. The paper inside keeps the secrets. The front outside tells a grown-up what this is. Get this split right and the whole plan works.</p>
+
+    <div class="split-grid">
+      <div class="split-col split-in">
+        <h3><span aria-hidden="true">🔒 </span>Inside</h3>
+        <p class="split-sub">Written in pen by a parent. Never typed into a website.</p>
+        <ul class="split-list">
+          <li>Family {% include term.html t="vault" %} master passphrase, plus the Secret Key or Emergency Kit if the family uses 1Password</li>
+          <li>The paper MFA {% include term.html t="recovery code" %} list from Lesson 1.5</li>
+          <li>Which vault or device holds each family {% include term.html t="passkey" %}, from Lesson 1.6</li>
+          <li>The unlock key for the encrypted backup drive, or where the split key lives, from Lesson 1.11</li>
+          <li>Where the spare backup lives, and which email can reset an account</li>
+          <li>A line that says who may open this envelope</li>
+        </ul>
+      </div>
+
+      <div class="split-col split-out">
+        <h3><span aria-hidden="true">🏷️ </span>Outside</h3>
+        <p class="split-sub">A safe label only. Zero passwords, zero account names.</p>
+        <ul class="split-list">
+          <li class="split-label-line"><span aria-hidden="true">🚨 </span><strong>FAMILY BREAK-GLASS ENVELOPE</strong></li>
+          <li>Sealed: <span class="blank-line" aria-label="date sealed"></span></li>
+          <li><span aria-hidden="true">📵 </span><strong>NO PHOTOS!</strong> Open only with a parent in an emergency.</li>
+        </ul>
+        <p class="split-warn">If a stranger picks up the envelope, the front should tell them nothing they can use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="tilt"><span aria-hidden="true">🛡️ </span>Two rules that keep it sealed</h2>
+
+    <div class="stop-card">
+      <h3><span aria-hidden="true">📵 </span>Zero-photo safety stop</h3>
+      <p>A phone photo of this paper is the worst copy you can make, because phones quietly upload photos to the cloud, and one hacked photo album then hands a thief every master key at once.</p>
+      <p class="stop-line">Do not photograph it. Do not screenshot it. Do not paste it into a chat.</p>
+    </div>
+
+    <div class="spy-card">
+      <h3><span aria-hidden="true">🕵️ </span>Spycraft trick: sign the seam</h3>
+      <p>Real security teams want to know if anyone opened the box. You can do the same thing with tape and a pen.</p>
+      <ol class="spy-steps">
+        <li>Seal the flap like a normal letter.</li>
+        <li>Lay a strip of clear tape across the flap so the seam is covered.</li>
+        <li>A parent writes their initials so the letters sit <strong>half on the paper and half on the tape</strong>, then adds the date.</li>
+      </ol>
+      <p class="spy-line">If the tape is ever peeled away, the signature splits and never lines up again. The broken seam gives the snoop away.</p>
+    </div>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your five-step build</h2>
+    <p>One envelope, one parent, ten calm minutes. Tick each step when it is really done.</p>
+    <p id="step-count" class="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="gear">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🧺 </span>Gather the gear</h3>
+        <p>One <strong>thick, opaque</strong> envelope that you cannot read through, one pen, clear tape, and a parent co-pilot. That is the whole kit.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="fill">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🖊️ </span>Fill out the paper, pen only</h3>
+        <p>A parent writes the family's core recovery lines neatly by hand, using the Inside list above as the cheat sheet.</p>
+        <p class="drill-note"><span aria-hidden="true">🚫 </span>Never type real secrets into this webpage. There are no secret boxes here, and that is on purpose.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="seal">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🕵️ </span>Seal it and sign the seam</h3>
+        <p>Tuck the paper inside, seal the flap, add the strip of clear tape, and have a parent sign across the seam. Then write today's date on the front.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="spot">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🗄️ </span>Pick the safe spot together</h3>
+        <p>A parent stores it somewhere dry and findable, like a locked drawer, a fireproof box, or the folder with the passports and birth certificates. Both parents should know the spot.</p>
+        <p>Optional upgrade: seal a second copy for a trusted relative's house. That is the grandma's-house rule from Lesson 1.11, applied to paper.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="check">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">📵 </span>Do the camera check</h3>
+        <p>Walk through every phone, tablet, and computer in the house. Confirm there is no photo or screenshot of these codes anywhere, including the recently deleted folder.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Use a thick envelope, write the recovery lines in pen with a parent, seal it, sign the seam, store it with the passports, and delete any photo of the paper.</p>
+    </noscript>
+  </section>
+
+  <section id="print">
+    <h2 class="tilt"><span aria-hidden="true">🖨️ </span>Print a blank sheet</h2>
+    <p>Two blank pages: one Family Emergency Sheet, one cut-out Envelope Front Label. Both are empty on purpose. A parent fills them in with a pen after printing.</p>
+    <p class="print-cta">
+      <button type="button" class="button" id="print-sheet">🖨️ Print blank break-glass sheet</button>
+    </p>
+    <p class="print-warning"><span aria-hidden="true">⚠️ </span><strong>Fill out with a PEN after printing.</strong> Never save a filled-in version back to a computer, a cloud drive, or a phone.</p>
+    <p class="fine-print">This page has no secret boxes and stores nothing. The printout carries the only copy you make.</p>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Two taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Paper in a drawer, sealed and signed, is the whole trick.</p>
+    </div>
+    <noscript>
+      <p>Never photograph the paper. Open the envelope only with a parent during a real lockout, or during a planned update.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>Security teams call this {% include term.html t="break-glass access" %}: one deliberately slow, deliberately offline way back in, kept for the day every normal key is gone. The paper envelope is the small family version, and it also covers disaster continuity, which is the plan for keeping family life running when the usual systems fail.</p>
+        <p><strong>Put two adults on it.</strong> Make sure a second trusted adult, a spouse or a designated family guardian, knows the envelope exists and where it lives. An envelope that only one person can find works right up until that person is in hospital.</p>
+        <p><strong>Review it once a year, and immediately after a master passphrase change.</strong> A stale envelope is worse than no envelope, because it looks like help and then fails. Re-seal it with a fresh signature and a fresh date, and write the next review date on the front.</p>
+        <p><strong>Print the blank sheet, fill it in by hand, then close the file.</strong> Do not scan it back in, and do not photograph it "just in case". Cloud photo sync is exactly how a paper secret quietly becomes a digital one.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The envelope stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Snapping a quick photo "just in case".</strong> That single photo syncs to the cloud and quietly leaks offline secrets. Fix: delete it from the album and the recently deleted folder, then a parent regenerates the codes on the account's official security page.</li>
+          <li><strong>Using an envelope you can read through against a light.</strong> Fix: fold the paper in half or thirds and use a thick opaque envelope. If you can see writing through it, it is not sealed.</li>
+          <li><strong>Hiding it so well that nobody remembers the spot during a real lockout.</strong> Fix: keep it with the passports and birth certificates, not taped under a random couch. Say the location out loud to the second trusted adult.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson meets locks you can actually touch.</p>
+        <ul>
+          <li><a href="{{ '/appendix/break-glass-envelope/' | relative_url }}">Break-glass envelope</a></li>
+          <li><a href="{{ '/appendix/break-glass-access/' | relative_url }}">Break-glass access</a></li>
+          <li><a href="{{ '/appendix/recovery-code/' | relative_url }}">Recovery code</a></li>
+          <li><a href="{{ '/lessons/a1-14-locks/' | relative_url }}">Next: Locks You Can Touch</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. The envelope comes back in later arcs, so keep it where a parent can find it.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p class="no-print"><a class="button" href="{{ '/lessons/a1-14-locks/' | relative_url }}">Next lesson: Locks You Can Touch</a></p>
+
+  <!-- Print only. Blank on purpose: no inputs, no secret values, nothing saved. -->
+  <section class="print-sheet print-only" id="print-sheet-pages">
+    <div class="sheet-page">
+      <header class="sheet-head">
+        <p class="sheet-kicker">CFSO · Family Emergency Sheet</p>
+        <h2>Family Break-Glass Sheet</h2>
+        <p class="sheet-note">Fill out with a PEN after printing. Never save a filled-in version digitally.</p>
+      </header>
+
+      <div class="sheet-block">
+        <h3>1. Family password vault</h3>
+        <p class="sheet-field"><span class="sheet-label">Master passphrase</span><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-label">Secret Key / Emergency Kit (if used)</span><span class="sheet-rule"></span></p>
+      </div>
+
+      <div class="sheet-block">
+        <h3>2. Paper MFA recovery codes</h3>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-rule"></span></p>
+      </div>
+
+      <div class="sheet-block">
+        <h3>3. Passkeys and the backup drive</h3>
+        <p class="sheet-field"><span class="sheet-label">Which vault or device holds the family passkeys</span><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-label">Where the spare backup lives</span><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-label">Backup drive unlock key, or where the split key lives</span><span class="sheet-rule"></span></p>
+      </div>
+
+      <div class="sheet-block">
+        <h3>4. Way back in</h3>
+        <p class="sheet-field"><span class="sheet-label">Which email can reset an account</span><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-label">Who may open this envelope</span><span class="sheet-rule"></span></p>
+      </div>
+
+      <footer class="sheet-foot">
+        <p class="sheet-field"><span class="sheet-label">Sealed on</span><span class="sheet-rule"></span></p>
+        <p class="sheet-field"><span class="sheet-label">Review again by</span><span class="sheet-rule"></span></p>
+        <p class="sheet-foot-note">A parent signs across the taped seam. A broken signature means someone opened it.</p>
+      </footer>
+    </div>
+
+    <div class="sheet-page">
+      <header class="sheet-head">
+        <p class="sheet-kicker">CFSO · Cut-out label</p>
+        <h2>Envelope Front Label</h2>
+        <p class="sheet-note">Cut along the dashed line. Tape it to the front of a thick, opaque envelope.</p>
+      </header>
+
+      <div class="label-cut">
+        <p class="label-title"><span aria-hidden="true">🚨 </span>FAMILY BREAK-GLASS ENVELOPE</p>
+        <p class="label-sealed">Sealed: <span class="label-rule"></span></p>
+        <p class="label-warn"><span aria-hidden="true">📵 </span>NO PHOTOS! Open only with a parent in an emergency.</p>
+        <p class="label-small">Cut here <span class="label-scissors" aria-hidden="true">✂</span></p>
+      </div>
+
+      <p class="sheet-foot-note">Zero passwords and zero account names on the outside. The label says what the packet is, and nothing else.</p>
+    </div>
+  </section>
+</article>
+<script src="{{ '/assets/js/envelope.js' | relative_url }}"></script>
