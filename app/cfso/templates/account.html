@@ -17,7 +17,6 @@
 <p>No nickname is selected. <a href="/students">Add one</a>.</p>
 {% endif %}
 <p>Full course plus the real Aumint Academy certificate: EUR 35, paid once. The certificate is issued when the final exam is finished.</p>
-<p>This server's switch is <code>{{ access_scope }}</code>. <code>per_student</code> means one payment opens every paid chapter for one nickname. <code>per_family</code> means one payment covers every nickname on the account.</p>
 {% if payments_configured and legal_ready %}
 <form method="post" action="/checkout/start">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

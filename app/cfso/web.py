@@ -396,7 +396,6 @@ def account():
         kind_labels=KIND_LABELS,
         payments_configured=settings.payments_configured,
         legal_ready=settings.legal_ready,
-        access_scope=settings.access_scope,
         need_paid=request.args.get("need") == "paid",
     )
 
