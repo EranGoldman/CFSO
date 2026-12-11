@@ -39,7 +39,7 @@ from cfso.security import (
 bp = Blueprint("site", __name__)
 
 CERT_STATEMENT = "Real certificate from Aumint Academy. The course covers about 90% of the CISSP certificate material."
-PRICE_STATEMENT = "Access to the full course and the certificate is EUR 35, paid once. The certificate is issued when the final exam is finished."
+PRICE_STATEMENT = "EUR 35 opens the full course to your whole family and includes one certificate. Each extra certificate for another nickname is another EUR 35, issued when that nickname passes the final exam."
 KIND_LABELS = {
     "cadet": "Cadet",
     "officer": "Officer",
@@ -47,11 +47,9 @@ KIND_LABELS = {
     "exam": "Exam",
 }
 ADMIN_NOTES = {
-    "paid": "Marked as paid. Paid chapters are open.",
-    "already": "Already marked as paid. Nothing changed.",
-    "need_nickname": "Pick a nickname first. A per-student payment opens one nickname.",
-    "revoked": "The manual grant is removed. Paid chapters are closed again for it.",
-    "not-manual": "That payment came from Stripe, so it stays. Only a manual grant can be removed here.",
+    "paid": "One certificate credit added. The course is open to every nickname.",
+    "revoked": "The manual credit is removed. Nothing else changed.",
+    "not-manual": "That payment came from Stripe, or its credit is already used, so it stays.",
 }
 
 
@@ -214,7 +212,7 @@ def admin_parent(parent_id: str):
     parent = _parent_or_404(parent_id)
     return render_template(
         "admin_parent.html",
-        record=admin_mod.parent_record(_db(), parent, _settings()),
+        record=admin_mod.parent_record(_db(), parent),
         note=ADMIN_NOTES.get(request.args.get("note") or "", ""),
     )
 
@@ -226,14 +224,8 @@ def admin_mark_paid(parent_id: str):
         return bounce
     check_csrf()
     parent = _parent_or_404(parent_id)
-    settings = _settings()
-    student = None
-    if settings.access_scope == "per_student":
-        student = _db().get(Student, request.form.get("student_id") or "")
-        if student is None or student.parent_id != parent.id:
-            abort(404)
-    note = admin_mod.mark_paid(_db(), settings, parent, student)
-    return redirect("/admin/parents/" + parent.id + "?note=" + note)
+    admin_mod.grant_credit(_db(), parent)
+    return redirect("/admin/parents/" + parent.id + "?note=paid")
 
 
 @bp.post("/admin/parents/<parent_id>/paid/<purchase_id>/undo")
@@ -384,14 +376,18 @@ def account():
     if bounce:
         return bounce
     student = _student(parent)
-    unlocked = billing_mod.has_unlock(_db(), parent.id, student.id if student else None)
+    db = _db()
+    _settle_certificates(db, parent)
+    unlocked = billing_mod.has_unlock(db, parent.id)
+    credits = billing_mod.credit_summary(db, parent.id)
     certs = []
     if student is not None:
-        certs = _db().scalars(select(Certificate).where(Certificate.student_id == student.id)).all()
+        certs = db.scalars(select(Certificate).where(Certificate.student_id == student.id)).all()
     settings = _settings()
     return render_template(
         "account.html",
         unlocked=unlocked,
+        credits=credits,
         certs=certs,
         kind_labels=KIND_LABELS,
         payments_configured=settings.payments_configured,
@@ -472,9 +468,8 @@ def checkout_start():
     parent, bounce = _page_parent()
     if bounce:
         return bounce
-    student = _student(parent)
     try:
-        url = billing_mod.create_checkout(_db(), _settings(), parent, student)
+        url = billing_mod.create_checkout(_db(), _settings(), parent)
     except billing_mod.BillingError as exc:
         return render_template("message.html", title="Checkout", body=str(exc)), 400
     return redirect(url)
@@ -488,9 +483,10 @@ def checkout_success():
     session_id = request.args.get("session_id") or ""
     status = billing_mod.fulfill_session(_db(), _settings(), session_id)
     if status == "paid":
-        body = "The payment is confirmed. Paid chapters are open for the nickname this payment covers."
+        _settle_certificates(_db(), parent)
+        body = "The payment is confirmed. The whole family course is open, and one certificate credit was added."
     elif status == "refunded":
-        body = "This payment was refunded. Paid chapters stay closed for it."
+        body = "This payment was refunded. The paid chapters close when the account has no other paid purchase."
     else:
         body = "We have not confirmed the payment yet. If you finished paying, wait a moment and open your account again."
     return render_template("message.html", title="Payment", body=body)
@@ -546,10 +542,9 @@ def auth_check():
     if entry is None or entry.get("access") != "paid":
         return "", 401
     parent = _parent()
-    student = _student(parent) if parent else None
-    if parent is None or student is None:
+    if parent is None:
         return "", 401
-    if billing_mod.has_unlock(_db(), parent.id, student.id):
+    if billing_mod.has_unlock(_db(), parent.id):
         return "", 200
     return "", 403
 
@@ -615,20 +610,64 @@ def progress_post():
     return jsonify({"ok": True, "points": earned, **summary})
 
 
+def _has_exam_cert(db, student_id: str) -> bool:
+    found = db.scalar(
+        select(Certificate.id).where(Certificate.student_id == student_id, Certificate.kind == "exam")
+    )
+    return found is not None
+
+
+def _settle_certificates(db, parent) -> None:
+    """Give a certificate to a nickname that passed when a credit is free.
+
+    A nickname that passed before the family bought another certificate gets
+    the certificate as soon as the next credit is paid for.
+    """
+    credits = billing_mod.credit_summary(db, parent.id)
+    if credits["available"] <= 0:
+        db.commit()
+        return
+    students = db.scalars(
+        select(Student).where(Student.parent_id == parent.id).order_by(Student.created_at)
+    ).all()
+    for student in students:
+        if credits["available"] <= 0:
+            break
+        if _has_exam_cert(db, student.id):
+            continue
+        passed = db.scalar(
+            select(ExamAttempt.id)
+            .where(ExamAttempt.student_id == student.id, ExamAttempt.passed.is_(True))
+            .limit(1)
+        )
+        if passed is None:
+            continue
+        if billing_mod.claim_certificate_credit(db, parent.id, student.id):
+            progress_mod.issue_exam_cert(db, student.id)
+            credits["available"] -= 1
+    db.commit()
+
+
 @bp.get("/exam")
 def exam_form():
     parent, bounce = _page_parent()
     if bounce:
         return bounce
     student = _student(parent)
+    db = _db()
     bank = current_app.extensions["exam_bank"]
     open_now = exam_mod.bank_is_open(bank)
-    unlocked = bool(student) and billing_mod.has_unlock(_db(), parent.id, student.id)
-    missions = exam_mod.missions_ever(_db(), student.id) if student else {"restore": False, "dns": False, "incident": False}
+    unlocked = billing_mod.has_unlock(db, parent.id)
+    credits = billing_mod.credit_summary(db, parent.id)
+    cert_held = bool(student) and _has_exam_cert(db, student.id)
+    missions = exam_mod.missions_ever(db, student.id) if student else {"restore": False, "dns": False, "incident": False}
     return render_template(
         "exam.html",
         open_now=open_now,
         unlocked=unlocked,
+        has_student=student is not None,
+        credits=credits,
+        cert_held=cert_held,
         missions=missions,
         paper=None,
         review=None,
@@ -642,8 +681,11 @@ def exam_post():
     if bounce:
         return bounce
     student = _student(parent)
-    if student is None or not billing_mod.has_unlock(_db(), parent.id, student.id):
-        return render_template("message.html", title="Exam", body="The exam opens after a parent pays for this nickname."), 403
+    db = _db()
+    if student is None:
+        return render_template("message.html", title="Exam", body="Pick a nickname before you take the exam."), 400
+    if not billing_mod.has_unlock(db, parent.id):
+        return render_template("message.html", title="Exam", body="The exam opens after a parent pays once for the family."), 403
     bank = current_app.extensions["exam_bank"]
     if not exam_mod.bank_is_open(bank):
         return render_template("message.html", title="Exam", body="The exam is not open yet. The question bank is still being written."), 404
@@ -656,8 +698,18 @@ def exam_post():
             for item in paper
         ]
         session["exam_ids"] = [item["id"] for item in paper]
-        missions = exam_mod.missions_ever(_db(), student.id)
-        return render_template("exam.html", open_now=True, unlocked=True, missions=missions, paper=public, review=None)
+        missions = exam_mod.missions_ever(db, student.id)
+        return render_template(
+            "exam.html",
+            open_now=True,
+            unlocked=True,
+            has_student=True,
+            credits=billing_mod.credit_summary(db, parent.id),
+            cert_held=_has_exam_cert(db, student.id),
+            missions=missions,
+            paper=public,
+            review=None,
+        )
     ids = session.get("exam_ids") or []
     paper = [by_id[item_id] for item_id in ids if item_id in by_id]
     if not paper:
@@ -671,9 +723,9 @@ def exam_post():
             answers[item["id"]] = -1
     score, review = exam_mod.score_answers(paper, answers)
     missions = {
-        "restore": request.form.get("mission_restore") == "yes" or exam_mod.missions_ever(_db(), student.id)["restore"],
-        "dns": request.form.get("mission_dns") == "yes" or exam_mod.missions_ever(_db(), student.id)["dns"],
-        "incident": request.form.get("mission_incident") == "yes" or exam_mod.missions_ever(_db(), student.id)["incident"],
+        "restore": request.form.get("mission_restore") == "yes" or exam_mod.missions_ever(db, student.id)["restore"],
+        "dns": request.form.get("mission_dns") == "yes" or exam_mod.missions_ever(db, student.id)["dns"],
+        "incident": request.form.get("mission_incident") == "yes" or exam_mod.missions_ever(db, student.id)["incident"],
     }
     did_pass = exam_mod.passed(score, len(paper), missions, bank)
     attempt = ExamAttempt(
@@ -686,18 +738,28 @@ def exam_post():
         mission_incident=request.form.get("mission_incident") == "yes",
         question_ids=",".join(item["id"] for item in paper),
     )
-    _db().add(attempt)
-    if did_pass:
-        progress_mod.issue_exam_cert(_db(), student.id)
-    _db().commit()
+    db.add(attempt)
+    db.flush()
+    _settle_certificates(db, parent)
+    certificate_issued = did_pass and _has_exam_cert(db, student.id)
     session.pop("exam_ids", None)
     return render_template(
         "exam.html",
         open_now=True,
         unlocked=True,
-        missions=exam_mod.missions_ever(_db(), student.id),
+        has_student=True,
+        credits=billing_mod.credit_summary(db, parent.id),
+        cert_held=_has_exam_cert(db, student.id),
+        missions=exam_mod.missions_ever(db, student.id),
         paper=None,
-        review={"score": score, "total": len(paper), "passed": did_pass, "items": review},
+        review={
+            "score": score,
+            "total": len(paper),
+            "passed": did_pass,
+            "certificate_issued": certificate_issued,
+            "needs_credit": did_pass and not certificate_issued,
+            "items": review,
+        },
     )
 
 

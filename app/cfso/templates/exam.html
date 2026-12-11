@@ -6,15 +6,25 @@
 {% if not open_now %}
 <p class="box box-cost">The exam is not open yet. The question bank needs at least 80 questions before a paper can be drawn.</p>
 {% elif not unlocked %}
-<p class="box box-warning">The exam is a paid chapter. Pick a nickname that has a payment, or read Arc 1 for free.</p>
+<p class="box box-warning">The exam is a paid chapter. The first payment opens it to the whole family, or read Arc 1 for free.</p>
+{% elif not has_student %}
+<p class="box box-warning">Pick a nickname before you take the exam. <a href="/students">Add one</a>.</p>
 {% elif review %}
 <p>Score: {{ review.score }} of {{ review.total }}. {% if review.passed %}That is a pass.{% else %}That is not a pass yet. A retake draws a new paper. Mission ticks from an earlier try still count.{% endif %}</p>
+{% if review.certificate_issued %}
+<p class="box box-checkpoint">The real certificate for this nickname is issued. Open the account page to see it.</p>
+{% elif review.needs_credit %}
+<p class="box box-cost">This nickname has no certificate credit left. A pass is saved, but the certificate for this nickname needs another EUR 35 payment. A parent can pay from the account page. The lessons stay open for the whole family.</p>
+{% endif %}
 <ul>
   {% for item in review["items"] %}
   <li>{% if item.right %}Right.{% else %}Look again.{% endif %} {{ item.prompt }} {% if item.lesson %}<a href="{{ item.lesson }}">Lesson</a>{% endif %}</li>
   {% endfor %}
 </ul>
 {% elif paper %}
+{% if not cert_held and credits.available == 0 %}
+<p class="box box-warning">This nickname has no free certificate credit. A pass is saved, but the certificate needs another EUR 35 payment. Nothing else is blocked.</p>
+{% endif %}
 <form method="post" action="/exam">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <input type="hidden" name="action" value="score">
@@ -36,6 +46,11 @@
 </form>
 {% else %}
 <p>The paper is 40 questions. The pass mark is 80 percent, plus the three missions.</p>
+{% if cert_held %}
+<p class="box box-checkpoint">The certificate for this nickname is already issued. A retake does not use another certificate credit.</p>
+{% elif credits.available == 0 %}
+<p class="box box-warning">This nickname has no free certificate credit. A pass is saved, but the certificate needs another EUR 35 payment. Nothing else is blocked.</p>
+{% endif %}
 <form method="post" action="/exam">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
   <input type="hidden" name="action" value="draw">

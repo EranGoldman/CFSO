@@ -249,7 +249,7 @@ add(dict(
     goal="By the end, a parent has agreed to mark the exam and you know the pass mark.",
     analogy="The exam is the last drill before a real certificate from Aumint Academy. It is a serious check, not a guessing game.",
     before="Incident Day's three parts are done. The question bank is a pile of questions on this site when it is published. This lesson explains the rules. It does not ask you to pass today unless a parent wants to start.",
-    parent="You are the examiner for the three missions. Access to the full course and the certificate is EUR 35, paid once. The real Aumint Academy certificate is issued when the final exam is passed. The course covers about 90% of the CISSP certificate material. To issue the certificate, Aumint Academy needs the learner's real name and a real postal address; you provide those details, and the child does not type them. " + PILOT,
+    parent="You are the examiner for the three missions. The first payment of EUR 35 opens the full course to the whole family and includes one certificate. Each extra certificate is another EUR 35. The real Aumint Academy certificate is issued when the final exam is passed. The course covers about 90% of the CISSP certificate material. To issue the certificate, Aumint Academy needs the learner's real name and a real postal address; you provide those details, and the child does not type them. " + PILOT,
     wrong="1. Typing the learner's real name or address into a lesson page. Fix: a parent provides those details to Aumint Academy, never through a public lesson. Undo: if they were typed into a public page, close it and tell a parent. 2. Starting the exam before a parent is in the room. Fix: close it. Undo: a retake can draw a new set of questions, and mission signatures from a finished attempt can stay valid. 3. Skipping the final exam and expecting the certificate. Fix: the certificate is issued only when the final exam is finished. Undo: sit the exam when a parent is ready.",
     quiz_q="What is a pass?",
     quiz_a="32 correct answers out of 40, plus all three parent-signed missions. When the final exam is passed, Aumint Academy issues the real certificate. The course covers about 90% of the CISSP certificate material.",
@@ -260,7 +260,7 @@ add(dict(
 1. An {% include term.html t="exam" %} here is 40 multiple-choice questions plus three real missions. A {% include term.html t="question bank" %} is the larger pile the 40 are drawn from.
 2. The {% include term.html t="pass mark" %} is 32 out of 40, and all three missions: restore a practice file, show that DNS is not open to the internet, and follow one incident card without sending a family log to a third-party model.
 3. Points stay in this browser. There is no leaderboard and no account.
-4. A parent says they will watch the missions. Access to the full course and the certificate is EUR 35, paid once. The real Aumint Academy certificate is issued when you pass the final exam. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
+4. A parent says they will watch the missions. The first payment of EUR 35 opens the full course to the whole family and includes one certificate. Each extra certificate is another EUR 35. The real Aumint Academy certificate is issued when you pass the final exam. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
 5. Checkpoint: a parent has agreed to be the examiner, and nobody created a blog account.
 """,
 ))

@@ -3,8 +3,9 @@ import json
 import stripe
 from sqlalchemy import select
 
+from cfso import billing
 from cfso.db import Session
-from cfso.models import Parent, Purchase, Student
+from cfso.models import Certificate, Parent, Purchase, Student
 from cfso.web import CERT_STATEMENT
 
 from tests.conftest import csrf, register_and_login
@@ -195,32 +196,158 @@ def test_checkout_webhook_and_refund(client, app, monkeypatch):
     assert client.get("/auth/check", headers=header).status_code == 403
 
 
-def test_per_family_switch(client, app):
-    app.config["SETTINGS"].access_scope = "per_family"
+def _paid_purchase(db, parent_id: str) -> Purchase:
+    purchase = Purchase(
+        parent_id=parent_id,
+        student_id=None,
+        scope="per_family",
+        stripe_price_id="price_test_example",
+        status="paid",
+    )
+    db.add(purchase)
+    db.commit()
+    return purchase
+
+
+def test_one_payment_unlocks_the_whole_family(client, app):
     register_and_login(client)
-    token = csrf(client)
-    client.post("/students", data={"csrf_token": token, "nickname": "Fox"})
-    token = csrf(client)
-    client.post("/students", data={"csrf_token": token, "nickname": "Owl"})
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    header = {"X-CFSO-Auth": app.config["SETTINGS"].auth_internal_token, "X-Original-URI": "/lessons/family-shield/"}
+    assert client.get("/auth/check", headers=header).status_code == 403
     db = Session()
     parent = db.query(Parent).one()
-    students = db.query(Student).filter_by(parent_id=parent.id).all()
-    db.add(
-        Purchase(
-            parent_id=parent.id,
-            student_id=None,
-            scope="per_family",
-            stripe_price_id="price_test_example",
-            status="paid",
-        )
-    )
-    db.commit()
-    second = students[1].id
+    _paid_purchase(db, parent.id)
+    owl = db.query(Student).filter_by(nickname="Owl").one()
     Session.remove()
     with client.session_transaction() as sess:
-        sess["student_id"] = second
-    header = {"X-CFSO-Auth": app.config["SETTINGS"].auth_internal_token, "X-Original-URI": "/lessons/family-shield/"}
+        sess["student_id"] = owl.id
     assert client.get("/auth/check", headers=header).status_code == 200
+
+
+def test_certificate_credit_is_one_per_payment(client):
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    db = Session()
+    parent = db.query(Parent).one()
+    fox = db.query(Student).filter_by(nickname="Fox").one()
+    owl = db.query(Student).filter_by(nickname="Owl").one()
+    _paid_purchase(db, parent.id)
+    assert billing.credit_summary(db, parent.id) == {"paid": 1, "used": 0, "available": 1}
+    assert billing.claim_certificate_credit(db, parent.id, fox.id) is True
+    db.add(Certificate(student_id=fox.id, kind="exam"))
+    db.commit()
+    assert billing.claim_certificate_credit(db, parent.id, owl.id) is False
+    assert billing.credit_summary(db, parent.id) == {"paid": 1, "used": 1, "available": 0}
+    _paid_purchase(db, parent.id)
+    assert billing.credit_summary(db, parent.id) == {"paid": 2, "used": 1, "available": 1}
+    assert billing.claim_certificate_credit(db, parent.id, owl.id) is True
+    db.add(Certificate(student_id=owl.id, kind="exam"))
+    db.commit()
+    assert billing.credit_summary(db, parent.id) == {"paid": 2, "used": 2, "available": 0}
+    assert billing.claim_certificate_credit(db, parent.id, owl.id) is False
+    Session.remove()
+
+
+def test_each_nickname_keeps_its_own_path(client):
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    db = Session()
+    fox = db.query(Student).filter_by(nickname="Fox").one()
+    owl = db.query(Student).filter_by(nickname="Owl").one()
+    Session.remove()
+    with client.session_transaction() as sess:
+        sess["student_id"] = fox.id
+    saved = client.post(
+        "/progress",
+        json={"lesson": "welcome-chief", "done": True, "quiz": True, "mission": True, "parent_check": True},
+        headers={"X-CFSO-Request": "progress"},
+    )
+    assert saved.get_json()["points"] == 25
+    with client.session_transaction() as sess:
+        sess["student_id"] = owl.id
+    owl_page = client.get("/progress", headers={"X-CFSO-Request": "progress"}).get_json()
+    assert owl_page["lessons"].get("welcome-chief", {}).get("done") is not True
+    assert owl_page["main_points"] == 0
+    with client.session_transaction() as sess:
+        sess["student_id"] = fox.id
+    fox_page = client.get("/progress", headers={"X-CFSO-Request": "progress"}).get_json()
+    assert fox_page["lessons"]["welcome-chief"]["done"] is True
+    assert fox_page["main_points"] == 25
+
+
+def _open_bank() -> dict:
+    questions = [
+        {"id": f"q{i}", "prompt": f"Question {i}", "choices": ["a", "b", "c", "d"], "answer": 0, "lesson": ""}
+        for i in range(40)
+    ]
+    return {"questions": questions, "minimum_bank": 40, "paper_size": 40, "pass_ratio": 0.8}
+
+
+def _pass_exam(client, bank: dict):
+    with client.session_transaction() as sess:
+        sess["exam_ids"] = [item["id"] for item in bank["questions"]]
+    data = {
+        "csrf_token": csrf(client),
+        "action": "score",
+        "mission_restore": "yes",
+        "mission_dns": "yes",
+        "mission_incident": "yes",
+    }
+    for item in bank["questions"]:
+        data["q_" + item["id"]] = str(item["answer"])
+    return client.post("/exam", data=data)
+
+
+def test_exam_needs_one_credit_per_nickname(client, app):
+    bank = _open_bank()
+    app.extensions["exam_bank"] = bank
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    db = Session()
+    parent = db.query(Parent).one()
+    fox = db.query(Student).filter_by(nickname="Fox").one()
+    owl = db.query(Student).filter_by(nickname="Owl").one()
+    _paid_purchase(db, parent.id)
+    fox_id, owl_id = fox.id, owl.id
+    Session.remove()
+
+    with client.session_transaction() as sess:
+        sess["student_id"] = fox_id
+    first = _pass_exam(client, bank)
+    assert first.status_code == 200
+    assert b"certificate for this nickname is issued" in first.data.lower()
+    db = Session()
+    assert billing.credit_summary(db, parent.id) == {"paid": 1, "used": 1, "available": 0}
+    fox_certs = db.query(Certificate).filter_by(student_id=fox_id, kind="exam").all()
+    assert len(fox_certs) == 1
+    Session.remove()
+
+    with client.session_transaction() as sess:
+        sess["student_id"] = owl_id
+    second = _pass_exam(client, bank)
+    assert second.status_code == 200
+    assert b"needs another EUR 35 payment" in second.data
+    db = Session()
+    assert db.query(Certificate).filter_by(student_id=owl_id, kind="exam").count() == 0
+    Session.remove()
+
+    db = Session()
+    parent = db.query(Parent).one()
+    _paid_purchase(db, parent.id)
+    Session.remove()
+    client.get("/account")
+    db = Session()
+    assert db.query(Certificate).filter_by(student_id=owl_id, kind="exam").count() == 1
+    assert billing.credit_summary(db, parent.id) == {"paid": 2, "used": 2, "available": 0}
+    Session.remove()
 
 
 def test_export_and_delete(client):
@@ -256,7 +383,9 @@ def test_legal_pages_state_the_rules(client):
     assert refunds.status_code == 200
     assert b"has not been supplied" not in privacy.data
     assert b"cfso_session" in privacy.data
-    assert b"one-time fee" in terms.data
+    assert b"first payment of EUR 35" in terms.data
+    assert b"whole family" in terms.data
+    assert b"Each extra certificate" in terms.data
     assert b"EUR 35" in terms.data
     assert b"Aumint.io S.\xc3\xa0 r.l.-S" in terms.data
     assert b"14 days" in refunds.data

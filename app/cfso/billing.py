@@ -1,4 +1,11 @@
-"""Stripe Checkout. Fulfillment follows Stripe's rule: retrieve the session, unlock only when payment_status is paid."""
+"""Stripe Checkout. Fulfillment follows Stripe's rule: retrieve the session, unlock only when payment_status is paid.
+
+Every account is a family account. A paid purchase does two things:
+it opens every paid chapter to the whole family, and it adds one
+certificate credit. A certificate credit is used when a nickname passes
+the final exam. Each extra certificate for another nickname needs one
+more paid purchase.
+"""
 
 from __future__ import annotations
 
@@ -9,28 +16,25 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from cfso.config import Settings
-from cfso.models import Purchase, StripeEvent, Student
+from cfso.models import Certificate, Purchase, StripeEvent, Student
 
 
 class BillingError(Exception):
     pass
 
 
-def create_checkout(db: Session, settings: Settings, parent, student: Student | None) -> str:
+def create_checkout(db: Session, settings: Settings, parent) -> str:
     if not settings.legal_ready:
         raise BillingError("The privacy, terms, and refund pages are not ready yet, so checkout stays closed.")
     if not settings.payments_configured:
         raise BillingError("Payments are not switched on yet. The Stripe keys are missing.")
     if parent.email_verified_at is None:
         raise BillingError("Verify your email before you pay.")
-    if settings.access_scope == "per_student":
-        if student is None or student.parent_id != parent.id:
-            raise BillingError("Pick a student nickname before you pay. One payment opens the paid chapters for that nickname.")
     stripe.api_key = settings.stripe_secret_key
     purchase = Purchase(
         parent_id=parent.id,
-        student_id=student.id if settings.access_scope == "per_student" and student is not None else None,
-        scope=settings.access_scope,
+        student_id=None,
+        scope="per_family",
         stripe_price_id=settings.stripe_price_id,
         status="pending",
     )
@@ -42,10 +46,8 @@ def create_checkout(db: Session, settings: Settings, parent, student: Student | 
     metadata = {
         "purchase_id": purchase.id,
         "parent_id": parent.id,
-        "scope": settings.access_scope,
+        "scope": "per_family",
     }
-    if purchase.student_id:
-        metadata["student_id"] = purchase.student_id
     session = stripe.checkout.Session.create(
         mode="payment",
         line_items=[{"price": settings.stripe_price_id, "quantity": 1}],
@@ -137,11 +139,67 @@ def remember_event(db: Session, event_id: str) -> bool:
     return True
 
 
-def has_unlock(db: Session, parent_id: str, student_id: str | None) -> bool:
-    rows = db.scalars(select(Purchase).where(Purchase.parent_id == parent_id, Purchase.status == "paid")).all()
-    for row in rows:
-        if row.scope == "per_family":
-            return student_id is not None
-        if row.scope == "per_student" and student_id and row.student_id == student_id:
+def _paid_purchases(db: Session, parent_id: str) -> list[Purchase]:
+    return list(
+        db.scalars(
+            select(Purchase)
+            .where(Purchase.parent_id == parent_id, Purchase.status == "paid")
+            .order_by(Purchase.created_at)
+        ).all()
+    )
+
+
+def has_unlock(db: Session, parent_id: str) -> bool:
+    """One paid purchase opens every paid chapter to the whole family."""
+    return bool(_paid_purchases(db, parent_id))
+
+
+def _certificate_holders(db: Session, parent_id: str) -> set[str]:
+    """Students on this account who already hold the final-exam certificate."""
+    return set(
+        db.scalars(
+            select(Certificate.student_id)
+            .join(Student, Student.id == Certificate.student_id)
+            .where(Student.parent_id == parent_id, Certificate.kind == "exam")
+        ).all()
+    )
+
+
+def credit_summary(db: Session, parent_id: str) -> dict:
+    """Count certificate credits. Each paid purchase adds one.
+
+    A credit is used once a nickname passes the final exam and takes it.
+    The count follows real certificates, so old per-student rows and refunds
+    cannot hide a certificate that is still owed.
+    """
+    paid = len(_paid_purchases(db, parent_id))
+    used = len(_certificate_holders(db, parent_id))
+    return {
+        "paid": paid,
+        "used": used,
+        "available": max(0, paid - used),
+    }
+
+
+def claim_certificate_credit(db: Session, parent_id: str, student_id: str) -> bool:
+    """Use one free certificate credit for this nickname. False when none is left."""
+    holders = _certificate_holders(db, parent_id)
+    if student_id in holders:
+        return False
+    if len(_paid_purchases(db, parent_id)) <= len(holders):
+        return False
+    purchases = _paid_purchases(db, parent_id)
+    for purchase in purchases:
+        if purchase.student_id is None:
+            purchase.student_id = student_id
+            db.flush()
             return True
-    return False
+    # An old per-student row may name a student who never got a certificate.
+    # Move the oldest such row so the payment record matches the certificate.
+    for purchase in purchases:
+        if purchase.student_id != student_id and purchase.student_id not in holders:
+            purchase.student_id = student_id
+            db.flush()
+            return True
+    db.flush()
+    return True

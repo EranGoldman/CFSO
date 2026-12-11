@@ -11,14 +11,14 @@
 {% if include.show_lessons == "yes" %}
 <p>The main path is six arcs, {{ main_total }} lessons, in this order. Each lesson is about 30 minutes. The written path costs 0 EUR when you use gear the family already has. A parent walks with you when a lesson touches the router, a disk, or money.</p>
 {% if site.accounts_enabled %}
-<p>Arc 1 is free to read with no account. Arcs 2 to 6 open after a parent pays once for one nickname.</p>
+<p>Arc 1 is free to read with no account. Arcs 2 to 6 open to the whole family after a parent pays once.</p>
 {% else %}
 <p>Read them in order. Arc 1 needs no new hardware.</p>
 {% endif %}
 {% else %}
 <p>Six arcs. {{ main_total }} lessons. Start at Arc 1. Open an arc to see every lesson on the roadmap.</p>
 {% if site.accounts_enabled %}
-<p>Arc 1 is free to read with no account. Arcs 2 to 6 open after a parent pays once for one nickname.</p>
+<p>Arc 1 is free to read with no account. Arcs 2 to 6 open to the whole family after a parent pays once.</p>
 {% endif %}
 {% endif %}
 {% if include.show_lessons != "yes" %}

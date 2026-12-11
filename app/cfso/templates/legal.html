@@ -14,7 +14,7 @@
     <li>A child does not get an account, does not type an email, and does not type a card. The course uses a nickname.</li>
     <li>Until a parent logs in, lesson ticks stay in this browser. After a parent logs in, the ticks for the selected nickname are saved on our server.</li>
     <li>We do not sell data, and we do not use ad trackers or behaviour profiles. Stripe and the verification email only receive what the payment and that email need.</li>
-    <li>A parent pays once. For 14 days they can ask for the whole fee back. The certificate page stays up until the account is deleted.</li>
+    <li>A parent pays once to open the course for the whole family. For 14 days they can ask for the whole fee back. The certificate page stays up until the account is deleted.</li>
   </ul>
 </div>
 
@@ -64,7 +64,7 @@
       <td>Until you delete the account.</td>
     </tr>
     <tr>
-      <td>Stripe checkout id, payment id, price id, whether the payment is pending, paid, or refunded, and which nickname it covers. The card number stays at Stripe. This server does not store it. This server does not store a billing address or a parent's legal name.</td>
+      <td>Stripe checkout id, payment id, price id, whether the payment is pending, paid, or refunded, and, when a certificate credit is used, which nickname it covers. The card number stays at Stripe. This server does not store it. This server does not store a billing address or a parent's legal name.</td>
       <td>Article 6(1)(b), to open the paid chapters and to refund.</td>
       <td>Until you delete the account, on this website. Stripe keeps the payment record under Stripe's own rules. See "Accounting copies" below.</td>
     </tr>
@@ -145,12 +145,12 @@
 <p>The site does not check an identity document. You are responsible for that tick being true.</p>
 
 <h2>What you are buying</h2>
-<p>Arc 1 is free to read with no account. Other chapters open after a parent pays a one-time fee of EUR 35. That fee covers the full course and the real Aumint Academy certificate. The fee is not a subscription. Nothing renews.</p>
+<p>Arc 1 is free to read with no account. The first payment of EUR 35 opens every paid chapter to the whole family on one parent email, and includes one real Aumint Academy certificate. Each extra certificate for another nickname on the same account is another EUR 35, charged when your family needs that certificate. The fee is not a subscription. Nothing renews.</p>
 <p>"Lifetime" means for as long as cfso.online offers the paid chapters that payment opened. If Aumint.io S.à r.l.-S stops offering them, it will post a notice on the site with as much warning as it reasonably can.</p>
-<p>You must verify the parent email before you pay. The account page shows this server's switch. With <code>per_student</code>, one payment opens the paid chapters for one nickname. With <code>per_family</code>, one payment covers every nickname on the account. An account holds up to 8 nicknames.</p>
-<p>The payment is for your family, for the nickname or the account that switch covers. You may read the lessons and use the labs at home. You may not resell access, copy the lessons to sell them, scrape the site, or run the lessons as a commercial course.</p>
-<p>Paid chapters open when Stripe confirms the payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
-<p>The price is EUR 35, paid once. The amount you confirm on Stripe is the amount you pay. This website does not add a tax line of its own.</p>
+<p>You must verify the parent email before you pay. The first payment covers every nickname on the account. Each nickname keeps its own path: lesson ticks, marks, and exam scores in one nickname do not change another nickname. An account holds up to 8 nicknames.</p>
+<p>The payment is for your family. You may read the lessons and use the labs at home with every nickname on the account. You may not resell access, copy the lessons to sell them, scrape the site, or run the lessons as a commercial course.</p>
+<p>Paid chapters open when Stripe confirms the first payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
+<p>The first price is EUR 35, paid once for the family course and one certificate. Each extra certificate is another EUR 35. The amount you confirm on Stripe is the amount you pay. This website does not add a tax line of its own.</p>
 <p>Aumint.io S.à r.l.-S is registered for Luxembourg VAT under LU33372867. The invoice for a payment should show the VAT that applies to that sale. The amount you confirm on Stripe is the amount you pay.</p>
 <p>The pay button appears only when the Stripe keys are set and these pages are marked ready on the server. The operator can close checkout again by turning that switch off.</p>
 
@@ -161,7 +161,7 @@
 <p>The exam is a paid page. It stays closed until the question bank has at least 80 questions. The exam page says when it is still closed.</p>
 
 <h2>Certificates</h2>
-<p>The certificate is a real certificate issued by Aumint Academy. The course covers about 90% of the CISSP certificate material. The certificate is issued when the learner passes the final exam. Access to the full course and the certificate is EUR 35, paid once.</p>
+<p>The certificate is a real certificate issued by Aumint Academy. The course covers about 90% of the CISSP certificate material. The certificate is issued when the learner passes the final exam. The first payment of EUR 35 opens the whole family course and includes one certificate. Each extra certificate for another nickname on the account is another EUR 35.</p>
 <p>The public certificate page looks like <code>/certs/</code> followed by an id. Anyone with the link can open it. It shows the rank (Cadet, Officer, Chief, or Exam) and the issue date. It shows the nickname only if you ticked that box. Aumint Academy needs the learner's real name and a real postal address to issue the certificate; a parent provides those details, not the child.</p>
 <p>We may remove a certificate that was issued by mistake or obtained by fraud. The control you can use yourself is <a href="/delete-account">Delete this account</a>, which removes every certificate on the account. A refund does not, by itself, take the certificate page down. The <a href="/refunds">refunds</a> page says what a refund does close.</p>
 
@@ -181,9 +181,9 @@
   <h2>The short version</h2>
   <ul>
     <li><strong>Within 14 days of the day you pay:</strong> you can withdraw, no reason needed, and we refund the whole fee. We send it to the same Stripe payment method within 14 days of receiving your notice. We charge no fee for the refund.</li>
-    <li><strong>What happens to access:</strong> when Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free.</li>
+    <li><strong>What happens to access:</strong> when Stripe tells this site the payment was refunded, that payment is marked refunded. If the account has no other paid purchase, the paid chapters it opened close. Arc 1 stays free.</li>
     <li><strong>What happens to the certificate:</strong> the certificate page stays up. Nicknames, lesson ticks, and certificates stay until you delete the account. Deleting the account is a separate step, and it does not itself send the money back.</li>
-    <li><strong>After 14 days:</strong> the sale is final. The operator may still choose to refund the whole fee. There is no partial refund. If they do refund, the same close of paid chapters happens.</li>
+    <li><strong>After 14 days:</strong> the sale is final. The operator may still choose to refund the whole fee. There is no partial refund. If they do refund, and no other paid purchase remains, the same close of paid chapters happens.</li>
   </ul>
 </div>
 
@@ -208,7 +208,7 @@ I notify you that I withdraw from the contract for the CFSO digital course below
 
 Ordered on: [DATE YOU PAID]
 Stripe receipt or payment id: [STRIPE RECEIPT ID]
-Nickname the payment covered: [NICKNAME]
+Nickname the certificate credit was used for (if any): [NICKNAME]
 Name: [PARENT NAME]
 Address: [PARENT ADDRESS]
 Email on the parent account: [PARENT EMAIL]
@@ -216,8 +216,8 @@ Date: [TODAY'S DATE]
 </pre>
 
 <h2>After a refund</h2>
-<p>When Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free. Nicknames, lesson ticks, and certificates stay until you delete the account.</p>
-<p>After 14 days there is no right to a refund. The operator may still refund the whole fee. If they do, the same close happens. There is no automatic refund, and there is no partial refund in these rules.</p>
+<p>When Stripe tells this site the payment was refunded, that payment is marked refunded. If the account has no other paid purchase, the paid chapters close. Arc 1 stays free. Nicknames, lesson ticks, and certificates stay until you delete the account.</p>
+<p>After 14 days there is no right to a refund. The operator may still refund the whole fee. If they do, and no other paid purchase remains, the same close happens. There is no automatic refund, and there is no partial refund in these rules.</p>
 
 <h2>Records after a refund</h2>
 <p>A refund does not delete the account. The payment row on this website stays, marked refunded, until you delete the account. Stripe keeps the payment record under Stripe's own rules. An earlier encrypted backup can still contain the row until that backup file is deleted.</p>

@@ -9,6 +9,6 @@ used_in:
     path: "/lessons/a1-01-passport/"
 ---
 
-Aumint Academy needs the learner's real name and a real postal address to issue the certificate. A parent provides them. The full course and the certificate cost EUR 35, paid once.
+Aumint Academy needs the learner's real name and a real postal address to issue the certificate. A parent provides them. The first payment of EUR 35 opens the family course and includes one certificate. Each extra certificate for another nickname is another EUR 35.
 
 Last checked: 2026-12-09. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.

@@ -11,9 +11,9 @@ A public kids' blog for ages 12 and up. A parent is the co-pilot. The main path 
 
 Six side quests are optional and do not move Officer or Chief. The older sample lessons stay unpublished.
 
-On GitHub Pages every published lesson is public, and ticks stay in the browser. The Docker build keeps Arc 1 public and serves arcs 2–6 after a parent pays. A logged-in parent stores ticks for one nickname.
+On GitHub Pages every published lesson is public, and ticks stay in the browser. The Docker build keeps Arc 1 public and serves arcs 2–6 to the whole family after a parent pays once. A logged-in parent picks a nickname, and ticks are stored for that nickname only.
 
-The course price is EUR 35, paid once. That covers the full course and the real Aumint Academy certificate, which is issued after the final exam and covers about 90% of the CISSP certificate material. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
+The course price is EUR 35 for the first payment. That opens the full course to the whole family and includes the first real Aumint Academy certificate, which is issued after the final exam and covers about 90% of the CISSP certificate material. Each extra certificate for another nickname is another EUR 35. Aumint Academy needs the learner's real name and a real postal address; a parent provides them.
 
 The GitHub repository is https://github.com/erangoldman/CSFO.
 The live site is https://cfso.online/.

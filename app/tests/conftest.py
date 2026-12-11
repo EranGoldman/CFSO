@@ -22,7 +22,6 @@ def app(database_url):
             "auth_internal_token": "t" * 40,
             "database_url": database_url,
             "public_base_url": "http://127.0.0.1:5000",
-            "access_scope": "per_student",
             "stripe_secret_key": "sk_test_example",
             "stripe_webhook_secret": "whsec_test_example",
             "stripe_price_id": "price_test_example",

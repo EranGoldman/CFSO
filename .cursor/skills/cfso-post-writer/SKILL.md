@@ -151,8 +151,8 @@ Run this before finishing any post. Report any failures to the user.
 - Arc 1 can be read with no account. Ticks for a logged-out reader stay in localStorage on that browser.
 - A parent may register, verify an email, and add student nicknames. The parent pays. The child does not get a login and does not type a card.
 - When a parent is logged in and a nickname is selected, ticks are stored for that nickname.
-- One payment unlocks the paid chapters for one nickname, unless the server switch `ACCESS_SCOPE` is `per_family`.
-- The certificate is real: it is issued by Aumint Academy, and the course covers about 90% of the CISSP certificate material. Access to the full course and the certificate is EUR 35, paid once. The certificate is issued when the final exam is finished.
+- Every account is a family account. The first payment of EUR 35 opens the paid chapters to every nickname under one parent email, and includes one certificate. Each extra certificate for another nickname is another EUR 35. Each nickname keeps its own path, so ticks and scores do not cross over.
+- The certificate is real: it is issued by Aumint Academy, and the course covers about 90% of the CISSP certificate material. The certificate is issued when that nickname passes the final exam.
 - Never claim the certificate is an ISC2 CISSP certificate. It is an Aumint Academy certificate.
 - No analytics, no leaderboard, no third-party scripts.
 - Aumint Academy needs the learner's real name and a real postal address to issue the certificate. A parent provides them. A child does not type them.

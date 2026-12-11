@@ -133,7 +133,7 @@ def test_non_operator_cannot_mark_a_parent_paid(client):
     Session.remove()
 
 
-def test_operator_marks_a_nickname_paid_then_undoes_it(client, app):
+def test_operator_adds_a_credit_then_undoes_it(client, app):
     app.config["SETTINGS"].admin_emails = frozenset({"boss@example.com"})
     register_and_login(client, "other@example.com")
     token = csrf(client)
@@ -148,33 +148,34 @@ def test_operator_marks_a_nickname_paid_then_undoes_it(client, app):
     token = csrf(client)
     granted = client.post(
         "/admin/parents/" + parent_id + "/paid",
-        data={"csrf_token": token, "student_id": student_id},
+        data={"csrf_token": token},
         follow_redirects=True,
     )
     assert granted.status_code == 200
-    assert b"Marked as paid" in granted.data
+    assert b"One certificate credit added" in granted.data
     db = Session()
     purchases = db.scalars(select(Purchase).where(Purchase.parent_id == parent_id)).all()
     assert len(purchases) == 1
     purchase = purchases[0]
     assert purchase.status == "paid"
-    assert purchase.scope == "per_student"
-    assert purchase.student_id == student_id
+    assert purchase.scope == "per_family"
+    assert purchase.student_id is None
     assert purchase.stripe_price_id == "operator-manual"
     assert purchase.paid_at is not None
-    assert billing.has_unlock(db, parent_id, student_id)
+    assert billing.has_unlock(db, parent_id)
+    assert billing.credit_summary(db, parent_id) == {"paid": 1, "used": 0, "available": 1}
     purchase_id = purchase.id
     Session.remove()
 
     token = csrf(client)
     again = client.post(
         "/admin/parents/" + parent_id + "/paid",
-        data={"csrf_token": token, "student_id": student_id},
+        data={"csrf_token": token},
         follow_redirects=True,
     )
-    assert b"Already marked as paid" in again.data
+    assert again.status_code == 200
     db = Session()
-    assert len(db.scalars(select(Purchase).where(Purchase.parent_id == parent_id)).all()) == 1
+    assert len(db.scalars(select(Purchase).where(Purchase.parent_id == parent_id)).all()) == 2
     Session.remove()
 
     token = csrf(client)
@@ -184,9 +185,9 @@ def test_operator_marks_a_nickname_paid_then_undoes_it(client, app):
         follow_redirects=True,
     )
     assert undone.status_code == 200
-    assert b"The manual grant is removed" in undone.data
+    assert b"The manual credit is removed" in undone.data
     db = Session()
-    assert not billing.has_unlock(db, parent_id, student_id)
+    assert billing.has_unlock(db, parent_id)
     assert db.get(Purchase, purchase_id).status == "revoked"
     Session.remove()
 
@@ -213,8 +214,7 @@ def test_admin_paid_grant_needs_csrf(client, app):
     Session.remove()
 
 
-def test_operator_marks_a_family_paid(client, app):
-    app.config["SETTINGS"].access_scope = "per_family"
+def test_operator_credit_opens_every_nickname(client, app):
     app.config["SETTINGS"].admin_emails = frozenset({"boss@example.com"})
     register_and_login(client, "other@example.com")
     for nickname in ("Fox", "Owl"):
@@ -236,12 +236,13 @@ def test_operator_marks_a_family_paid(client, app):
         follow_redirects=True,
     )
     assert granted.status_code == 200
-    assert b"Marked as paid" in granted.data
+    assert b"One certificate credit added" in granted.data
     db = Session()
     purchase = db.scalar(select(Purchase).where(Purchase.parent_id == parent_id))
     assert purchase.scope == "per_family"
     assert purchase.student_id is None
     assert purchase.stripe_price_id == "operator-manual"
-    for student_id in student_ids:
-        assert billing.has_unlock(db, parent_id, student_id)
+    assert billing.has_unlock(db, parent_id)
+    assert len(student_ids) == 2
+    assert billing.credit_summary(db, parent_id) == {"paid": 1, "used": 0, "available": 1}
     Session.remove()

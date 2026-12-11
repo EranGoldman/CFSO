@@ -7,7 +7,7 @@
   <li class="stat"><strong>{{ counts.parents }}</strong><br>parents</li>
   <li class="stat"><strong>{{ counts.verified }}</strong><br>verified</li>
   <li class="stat"><strong>{{ counts.students }}</strong><br>nicknames</li>
-  <li class="stat"><strong>{{ counts.paid }}</strong><br>paid</li>
+  <li class="stat"><strong>{{ counts.paid }}</strong><br>paid credits</li>
   <li class="stat"><strong>{{ counts.pending }}</strong><br>pending</li>
   <li class="stat"><strong>{{ counts.refunded }}</strong><br>refunded</li>
   <li class="stat"><strong>{{ counts.certificates }}</strong><br>certificates</li>
@@ -15,7 +15,6 @@
 </ul>
 <h2>Switches</h2>
 <ul>
-  <li>Access scope: <code>{{ status.access_scope }}</code></li>
   <li>Legal text ready: {{ "yes" if status.legal_ready else "no" }}</li>
   <li>Stripe keys set: {{ "yes" if status.payments_configured else "no" }}</li>
   <li>Operator addresses: {{ status.operators }}</li>
@@ -23,7 +22,7 @@
   <li>Exam bank: {{ status.exam_questions }} questions, {{ "open" if status.exam_open else "closed" }}</li>
 </ul>
 <h2>Parents</h2>
-<p>Open a parent to mark a nickname or the account as paid by hand.</p>
+<p>Open a parent to add a certificate credit by hand.</p>
 <form method="get" action="/admin">
   <p><label>Find a parent email<br><input type="text" name="q" value="{{ query }}" maxlength="80"></label></p>
   <button class="button" type="submit">Find</button>
@@ -40,7 +39,7 @@
       <th>Verified</th>
       <th>Joined</th>
       <th>Nicknames</th>
-      <th>Paid</th>
+      <th>Paid credits</th>
     </tr>
   </thead>
   <tbody>

@@ -72,7 +72,7 @@ The privacy, terms, and refund pages are `/privacy`, `/terms`, and `/refunds`. R
 
 `ADMIN_EMAILS` is a comma-separated list of parent emails. Those parents, after they verify and log in, can open `/admin`. Leave it empty and the desk stays closed for everyone.
 
-On `/admin`, open a parent to mark one nickname (in `per_student` mode) or the whole account (in `per_family` mode) as paid by hand. Use it for a bank transfer or a gift, never for a card payment. The grant is stored as a purchase with price id `operator-manual`, and the same page has an Undo button while the grant is still paid.
+On `/admin`, open a parent to add a manual certificate credit. Every account is a family account: one paid purchase opens the paid chapters to every nickname and adds one certificate credit, used when a nickname passes the final exam. Use the manual grant for a bank transfer or a gift, never for a card payment. The grant is stored as a purchase with price id `operator-manual`, and the same page has an Undo button while the credit is still unused.
 
 ## On the VPS
 

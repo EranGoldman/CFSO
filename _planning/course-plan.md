@@ -319,7 +319,7 @@ Unlocked by finishing A6-10. Taken in the browser. Scored on the server once the
 **Certificate, after a pass.**
 
 1. The real certificate is issued by Aumint Academy when the final exam is finished.
-2. The full course and the certificate cost EUR 35, paid once.
+2. The first payment of EUR 35 opens the full course to the whole family and includes one certificate. Each extra certificate is another EUR 35.
 3. Aumint Academy needs the learner's real name and a real postal address. A parent provides them. A child does not type them.
 
 ---

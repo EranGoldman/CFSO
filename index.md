@@ -37,7 +37,7 @@ description: "CFSO is a family security blog for kids 12 and up, with a parent a
 
 <h2 class="tilt">The real certificate</h2>
 <ul class="card-grid">
-  <li class="card sticker"><strong>EUR 35, paid once.</strong> This opens the full course and the real Aumint Academy certificate. It is not a subscription.</li>
+  <li class="card sticker"><strong>EUR 35 opens the family course.</strong> The first payment opens every paid chapter and includes one real Aumint Academy certificate. Each extra certificate for another nickname is another EUR 35. It is not a subscription.</li>
   <li class="card sticker">The certificate is issued when the learner passes the final exam.</li>
   <li class="card sticker">The course covers about 90% of the CISSP certificate material.</li>
   <li class="card sticker">Aumint Academy needs the learner's real name and a real postal address to issue the certificate. A parent provides those details. A child does not type them.</li>

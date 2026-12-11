@@ -31,7 +31,6 @@ class Settings:
     auth_internal_token: str
     database_url: str
     public_base_url: str
-    access_scope: str
     stripe_secret_key: str
     stripe_webhook_secret: str
     stripe_price_id: str
@@ -62,7 +61,6 @@ class Settings:
             auth_internal_token=os.environ.get("AUTH_INTERNAL_TOKEN", ""),
             database_url=os.environ.get("DATABASE_URL", "sqlite:////data/cfso.db"),
             public_base_url=os.environ.get("PUBLIC_BASE_URL", "https://cfso.online").rstrip("/"),
-            access_scope=os.environ.get("ACCESS_SCOPE", "per_student").strip(),
             stripe_secret_key=_sealed("STRIPE_SECRET_KEY"),
             stripe_webhook_secret=_sealed("STRIPE_WEBHOOK_SECRET"),
             stripe_price_id=os.environ.get("STRIPE_PRICE_ID", ""),
@@ -85,8 +83,6 @@ class Settings:
             raise RuntimeError("SECRET_KEY must be set and at least 32 characters.")
         if len(self.auth_internal_token) < 32:
             raise RuntimeError("AUTH_INTERNAL_TOKEN must be set and at least 32 characters.")
-        if self.access_scope not in {"per_student", "per_family"}:
-            raise RuntimeError("ACCESS_SCOPE must be per_student or per_family.")
         if not self.public_base_url.startswith(("https://", "http://")):
             raise RuntimeError("PUBLIC_BASE_URL must start with https:// or http://.")
         if self.smtp_port < 1 or self.smtp_port > 65535:

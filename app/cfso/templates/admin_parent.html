@@ -12,19 +12,16 @@
   <li>Guardian tick version: <code>{{ record.consent_version }}</code></li>
 </ul>
 <h2>Paid access</h2>
-<p>This server's switch is <code>{{ record.access_scope }}</code>. A manual grant opens paid chapters without Stripe. Use it for a bank transfer or a gift, not for a card payment. If a Stripe checkout is still open, ask the parent to close it so they are not charged twice.</p>
-{% if record.access_scope == "per_family" %}
-{% if record.family_paid %}
-<p class="box box-checkpoint">This account is marked as paid. Every nickname is open.</p>
-{% else %}
+<p>Every account is a family account. One paid purchase opens the paid chapters to every nickname. Each paid purchase also adds one certificate credit, used when a nickname passes the final exam. Every extra certificate therefore needs one more EUR 35 payment.</p>
+<ul>
+  <li>Course for every nickname: {{ "open" if record.course_open else "closed" }}</li>
+  <li>Certificate credits paid: {{ record.credits.paid }} · used: {{ record.credits.used }} · available: {{ record.credits.available }}</li>
+</ul>
+<p>A manual grant adds one certificate credit without Stripe. Use it for a bank transfer or a gift, not for a card payment. If a Stripe checkout is still open, ask the parent to close it so they are not charged twice.</p>
 <form method="post" action="/admin/parents/{{ record.id }}/paid">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <button class="button" type="submit">Mark account as paid</button>
+  <button class="button" type="submit">Add a certificate credit</button>
 </form>
-{% endif %}
-{% elif not record.students %}
-<p>Add a nickname first. A per-student payment opens one nickname.</p>
-{% endif %}
 <h2>Nicknames</h2>
 {% if record.students %}
 <div class="table-wrap">
@@ -36,7 +33,8 @@
       <th>Lessons done</th>
       <th>Certificates</th>
       <th>Latest exam</th>
-      <th>Paid</th>
+      <th>Course</th>
+      <th>Certificate</th>
     </tr>
   </thead>
   <tbody>
@@ -51,19 +49,8 @@
         {{ student.exam }}{% if student.exam_passed %} passed{% endif %}
         {% endif %}
       </td>
-      <td>
-        {% if student.paid %}
-        paid
-        {% elif record.access_scope == "per_student" %}
-        <form method="post" action="/admin/parents/{{ record.id }}/paid">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-          <input type="hidden" name="student_id" value="{{ student.id }}">
-          <button class="button" type="submit">Mark paid</button>
-        </form>
-        {% else %}
-        not paid
-        {% endif %}
-      </td>
+      <td>{{ "open" if student.course_open else "closed" }}</td>
+      <td>{{ "issued" if student.certificate_issued else "not yet" }}</td>
     </tr>
     {% endfor %}
   </tbody>
@@ -80,7 +67,7 @@
     <tr>
       <th>Status</th>
       <th>Scope</th>
-      <th>Nickname</th>
+      <th>Certificate for</th>
       <th>Price</th>
       <th>Paid</th>
       <th>Checkout</th>

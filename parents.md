@@ -23,7 +23,7 @@ permalink: /parents/
 <p>Tell your child the envelope exists and who may open it. Do not ask them to memorise what is inside.</p>
 
 <h2 id="payment-cards">Payment cards</h2>
-<p>The course has one fee: EUR 35, paid once. It covers every paid chapter and the real Aumint Academy certificate. Arc 1 stays free to read with no account.</p>
+<p>EUR 35 opens every paid chapter to the whole family and includes one real Aumint Academy certificate. Each extra certificate for another nickname is another EUR 35. Arc 1 stays free to read with no account.</p>
 <p>The certificate is issued when the learner passes the final exam. The course covers about 90% of the CISSP certificate material. Aumint Academy needs the learner's real name and a real postal address to issue the certificate. You provide those details as the parent. Your child does not type them.</p>
 {% if site.accounts_enabled %}
 <p>You pay the fee. Your child does not type the card. The payment page belongs to Stripe, and you leave this blog to reach it.</p>

@@ -4,30 +4,33 @@
 <h1 class="tilt">Parent desk</h1>
 <p>Signed in as {{ current_parent.email }}.</p>
 {% if need_paid %}
-<p class="box box-warning">That chapter is paid. Pick a nickname, then pay once (EUR 35) for that nickname. Arc 1 stays free.</p>
+<p class="box box-warning">That chapter is paid. The first payment (EUR 35) opens every paid chapter to the whole family. Arc 1 stays free.</p>
 {% endif %}
 {% if current_student %}
 <p>Selected nickname: <strong>{{ current_student.nickname }}</strong>.</p>
-{% if unlocked %}
-<p class="box box-checkpoint">Paid chapters are open for this nickname.</p>
-{% else %}
-<p class="box box-cost">Paid chapters are still closed for this nickname.</p>
-{% endif %}
 {% else %}
 <p>No nickname is selected. <a href="/students">Add one</a>.</p>
 {% endif %}
-<p>Full course plus the real Aumint Academy certificate: EUR 35, paid once. The certificate is issued when the final exam is finished.</p>
+{% if unlocked %}
+<p class="box box-checkpoint">The course is open to every nickname on this account. Each nickname keeps its own path, so marks and scores stay separate.</p>
+{% else %}
+<p class="box box-cost">The course is still closed. The first payment opens it to your whole family.</p>
+{% endif %}
+<p>EUR 35 opens the full course to your whole family and includes one certificate. Each extra certificate for another nickname is another EUR 35, issued when that nickname passes the final exam.</p>
+{% if credits.paid %}
+<p>Certificate credits: {{ credits.used }} used, {{ credits.available }} still available on this account.</p>
+{% endif %}
 {% if payments_configured and legal_ready %}
 <form method="post" action="/checkout/start">
   <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-  <button class="button" type="submit">Pay on Stripe</button>
+  <button class="button" type="submit">{% if credits.paid %}Buy another certificate (EUR 35){% else %}Pay EUR 35 and open the course{% endif %}</button>
 </form>
 <p>The card page is Stripe's page. You leave this site to pay. Your child does not type the card.</p>
 {% else %}
 <p class="box box-parent">Checkout is closed until the Stripe keys are set and the privacy, terms, and refund text is marked ready.</p>
 {% endif %}
 {% if certs %}
-<h2>Certificates</h2>
+<h2>Certificates for {{ current_student.nickname }}</h2>
 <ul>
   {% for cert in certs %}
   <li><a href="/certs/{{ cert.id }}">{{ kind_labels.get(cert.kind, cert.kind) }}</a></li>
