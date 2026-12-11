@@ -1,0 +1,188 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-social"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🛡️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="The fence decides who gets into the party." %}
+    {% capture goal_html %}
+    <p>By the end, one {% include term.html t="privacy setting" %} is tighter, or you have a written day-one check for a future account.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A {% include term.html t="social network" %} is a street party. A privacy setting is the fence. {% include term.html t="location sharing" %} is telling the whole street which house is yours.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Phish Food and Update O'Clock are done. A parent sits with the phone. App menus change often. VERIFY the labels on the app you open. No new account is made in this lesson. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="fence">
+    <h2 class="tilt"><span aria-hidden="true">🛡️ </span>Your day-one fence</h2>
+    <p>A {% include term.html t="profile" %} is the public face of an account. It can show a photo, a bio, a school, or a street. Pick the path that fits today.</p>
+    <div class="mode-switch" role="tablist" aria-label="Do you have a social account yet?">
+      <button type="button" class="mode-tab" id="tab-account" role="tab" aria-selected="true" aria-controls="panel-account">🙋 I have an account</button>
+      <button type="button" class="mode-tab" id="tab-none" role="tab" aria-selected="false" aria-controls="panel-none">📝 No account yet</button>
+    </div>
+
+    <div class="mode-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account">
+      <article class="step-card" data-step="open">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3>Open the app's own privacy page</h3>
+        <p>A parent opens Settings, then the privacy or account page inside the app. The words differ. Read the label on that app today. Do not follow a random tutorial.</p>
+        <button type="button" class="button step-done" aria-pressed="false">We found the page</button>
+      </article>
+
+      <article class="step-card" data-step="pick">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3>Pick ONE fence</h3>
+        <p>One change is enough for today. Tap the one you and your parent chose.</p>
+        <div class="fence-list">
+          <button type="button" class="fence-option" data-fence="private" aria-pressed="false">
+            <strong>Private profile</strong>
+            <span>Only approved people can see your posts.</span>
+          </button>
+          <button type="button" class="fence-option" data-fence="location" aria-pressed="false">
+            <strong>Location off</strong>
+            <span>The app stops asking where the phone is.</span>
+          </button>
+          <button type="button" class="fence-option" data-fence="dm" aria-pressed="false">
+            <strong>Stranger messages off</strong>
+            <span>People you do not follow cannot slide into your messages.</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="step-card" data-step="test">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3>Test it, then write it down</h3>
+        <p>A parent looks from their own account, or tries to send a message. Then write on paper which switch you changed. Paper is the backup if the app forgets.</p>
+        <button type="button" class="button step-done" aria-pressed="false">We tested it and wrote it down</button>
+      </article>
+    </div>
+
+    <div class="mode-panel" id="panel-none" role="tabpanel" aria-labelledby="tab-none" hidden>
+      <p><strong>No account is already a strong fence.</strong> Build a Day-One Check on paper. Tick each rule when it is written down.</p>
+      <div class="rule-list">
+        <button type="button" class="rule-row" data-rule="see" aria-pressed="false">
+          <strong>1. Who can see my posts?</strong>
+          <span>Friends only. Not "everyone".</span>
+        </button>
+        <button type="button" class="rule-row" data-rule="location" aria-pressed="false">
+          <strong>2. Location off.</strong>
+          <span>No app gets my street unless a parent says yes for one app.</span>
+        </button>
+        <button type="button" class="rule-row" data-rule="dm" aria-pressed="false">
+          <strong>3. Stranger messages off.</strong>
+          <span>If a stranger writes, I show a parent. I do not reply.</span>
+        </button>
+      </div>
+      <p class="paper-line">On the paper, add one line: no school name, address, or daily route in the bio.</p>
+      <button type="button" class="button step-done" data-step="paper" aria-pressed="false">The card is on paper</button>
+      <p class="fine-print">No account today means no new account today. This lesson does not ask you to make one.</p>
+    </div>
+
+    <aside class="photo-callout">
+      <h3>📷 Before you post a photo</h3>
+      <p>The background talks too. Look at the edges of the picture before you tap share.</p>
+      <p class="clue-chips">
+        <span class="clue-chip">School uniform</span>
+        <span class="clue-chip">Street sign</span>
+        <span class="clue-chip">House number</span>
+        <span class="clue-chip">A calendar or timetable</span>
+        <span class="clue-chip">A parcel with a name</span>
+      </p>
+      <p>Crop it, turn the phone around, or take the photo somewhere else. A fence around your profile still has a gate if the photo shows your school.</p>
+    </aside>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The real mission is one tightened switch, or one written Day-One Check.</p>
+    </div>
+    <noscript>
+      <p>A fence chooses who can see your profile, photos, and location. A photo's background can show a school uniform, a street sign, or a house number.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You approve any new account. You do not let a child publish a school name, a home address, or a daily route. Pick the fence together, then check it from your own account. App menus differ, so read the label on that app today.</p>
+        <p>{% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Location sharing was turned on to join a game, then forgotten.</strong> Fix: open the same setting and switch it off. Undo: check the phone's main location switch too.</li>
+          <li><strong>A photo showed a school jumper, a street sign, or a house number.</strong> Fix: delete the photo, or crop it and post again. Undo: a parent checks the profile for old copies.</li>
+          <li><strong>The app's privacy words did not match this page.</strong> Fix: stop and read the label on the app. Do not follow a random tutorial. Undo: nothing changed, so nothing needs undoing.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Three Copies comes next. The privacy policy quest is an optional sticker.</p>
+        <ul>
+          <li><a href="{{ '/appendix/social-network/' | relative_url }}">Social network</a></li>
+          <li><a href="{{ '/appendix/privacy-setting/' | relative_url }}">Privacy setting</a></li>
+          <li><a href="{{ '/lessons/a1-11-three-copies/' | relative_url }}">Next: Three Copies</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <aside class="quest-callout" id="side-quest">
+    <p class="quest-kicker">Optional sticker · Does not block Cadet rank</p>
+    <h2 class="tilt">🔍 Optional Side Quest: Fine-Print Detective!</h2>
+    <p>Test THIS website's Privacy Policy. Read it yourself, or copy-paste it into an AI to ask if there are any risks to your privacy!</p>
+    <p><a class="button" href="{{ '/side-quests/privacy-policy-detective/' | relative_url }}">Start Fine-Print Detective</a></p>
+  </aside>
+
+  <p><a class="button" href="{{ '/lessons/a1-11-three-copies/' | relative_url }}">Next lesson: Three Copies</a></p>
+</article>
+<script src="{{ '/assets/js/social.js' | relative_url }}"></script>

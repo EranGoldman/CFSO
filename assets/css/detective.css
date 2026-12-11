@@ -1,0 +1,210 @@
+/* Fine-Print Detective. Shared tab, drawer, and quiz styles come from keys.css. */
+
+.mode-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.9rem;
+}
+
+.mode-tab {
+  padding: 0.55rem 0.8rem;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b263b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mode-tab[aria-selected="true"] {
+  background: #ffe066;
+}
+
+.mode-panel {
+  margin-top: 0.4rem;
+}
+
+.button-wide {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.detective-subhead {
+  margin-top: 1.1rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+}
+
+.clue-count {
+  font-weight: 700;
+}
+
+.clue-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.clue-row {
+  padding: 0.7rem 0.8rem;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.clue-check {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clue-check input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.1rem;
+  flex: 0 0 auto;
+  accent-color: #2e7d32;
+}
+
+.clue-row details {
+  margin-top: 0.45rem;
+  padding-left: 1.9rem;
+}
+
+.clue-row summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1b263b;
+}
+
+.clue-row details p {
+  margin: 0.4rem 0 0;
+}
+
+.ai-steps {
+  counter-reset: ai-step;
+  list-style: none;
+  padding: 0;
+}
+
+.ai-steps > li {
+  position: relative;
+  margin: 0 0 0.8rem;
+  padding: 0.8rem 0.9rem 0.8rem 2.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+}
+
+.ai-steps > li::before {
+  counter-increment: ai-step;
+  content: counter(ai-step);
+  position: absolute;
+  left: 0.8rem;
+  top: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe066;
+  border: 2px solid #1b263b;
+  font-weight: 700;
+}
+
+.ai-steps h3 {
+  margin: 0 0 0.25rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.05rem;
+}
+
+.prompt-text {
+  margin: 0.6rem 0;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f4f7fb;
+  border: 3px dashed #1b263b;
+  border-radius: 14px;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.copy-status {
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+kbd {
+  padding: 0.05rem 0.35rem;
+  border: 2px solid #1b263b;
+  border-radius: 6px;
+  background: #fff;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 0.9em;
+}
+
+.ai-stops {
+  margin: 1rem 0 0;
+  padding: 0.85rem 0.95rem;
+  background: #fff1f0;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #d7263d;
+  border-radius: 18px;
+}
+
+.ai-stops h3 {
+  margin: 0 0 0.4rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+}
+
+.ai-stop {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+  border: 2px solid #1b263b;
+  border-radius: 12px;
+}
+
+.ai-stop h4 {
+  margin: 0 0 0.2rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1rem;
+}
+
+.ai-stop p {
+  margin: 0;
+}
+
+.quest-sticker {
+  display: inline-block;
+  margin: 0.2rem 0 0.5rem;
+  padding: 0.5rem 0.9rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+}
+
+#return .button {
+  margin: 0.25rem 0.35rem 0.25rem 0;
+}
+
+.fine-print {
+  font-size: 1rem;
+}

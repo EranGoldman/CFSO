@@ -8,7 +8,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} lessons" href="{{ '/feed/lessons.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/mascot.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" %}
+  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" %}
   <link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "passport" %}
@@ -23,7 +23,7 @@
   {% if page.layout == "passbolt" %}
   <link rel="stylesheet" href="{{ '/assets/css/passbolt.css' | relative_url }}">
   {% endif %}
-  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" %}
+  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" %}
   <link rel="stylesheet" href="{{ '/assets/css/keys.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "updates" %}
@@ -43,6 +43,15 @@
   {% endif %}
   {% if page.layout == "second" or page.layout == "bolt" %}
   <link rel="stylesheet" href="{{ '/assets/css/bolt.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "social" %}
+  <link rel="stylesheet" href="{{ '/assets/css/social.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "detective" %}
+  <link rel="stylesheet" href="{{ '/assets/css/detective.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "backup" %}
+  <link rel="stylesheet" href="{{ '/assets/css/backup.css' | relative_url }}">
   {% endif %}
   {% if page.permalink == "/404.html" or page.permalink == "/cert/" or page.url == "/cert/" %}
   <meta name="robots" content="noindex">

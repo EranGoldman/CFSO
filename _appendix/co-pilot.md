@@ -29,6 +29,8 @@ used_in:
     path: "/side-quests/mobile-mfa-app/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
+  - label: "Fine-Print Detective"
+    path: "/side-quests/privacy-policy-detective/"
 ---
 
 This is a CFSO word. Do not open an aircraft co-pilot article. Parental controls are a nearby idea, not the same job.

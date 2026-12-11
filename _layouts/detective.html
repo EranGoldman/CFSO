@@ -1,0 +1,212 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-detective"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">📄 </span>This site's /privacy page</li>
+      <li><span aria-hidden="true">🤖 </span>Optional AI helper</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Read the label. Even on our own box." %}
+    {% capture goal_html %}
+    <p>Inspect this website's {% include term.html t="privacy policy" %} (<a href="{{ '/privacy' | relative_url }}" target="_blank" rel="noopener"><code>/privacy</code></a>)—by reading it yourself or asking an AI helper to scan it—and decide if there are any risks to your privacy!</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A privacy policy is the nutrition label on a snack box. A big site can hide the important bits in thousands of words at a college reading level. Smart CFSOs read the label, OR ask an AI to translate it in seconds.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Lesson 10 is done, or a parent is sitting with you. This page checks the policy this site publishes at <code>/privacy</code>. Do not paste your own name, email, age, or family details into an AI chat. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="modes">
+    <h2 class="tilt"><span aria-hidden="true">🕵️ </span>Choose your detective mode</h2>
+    <p>Both modes find the same four clues. Pick the one that fits your reading mood today.</p>
+    <div class="mode-switch" role="tablist" aria-label="How do you want to inspect the privacy policy?">
+      <button type="button" class="mode-tab" id="tab-read" role="tab" aria-selected="true" aria-controls="panel-read">📖 Read it yourself</button>
+      <button type="button" class="mode-tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="panel-ai">🤖 Ask an AI helper</button>
+    </div>
+
+    <div class="mode-panel" id="panel-read" role="tabpanel" aria-labelledby="tab-read">
+      <p><a class="button button-wide" href="{{ '/privacy' | relative_url }}" target="_blank" rel="noopener">Open our Privacy Policy (/privacy) ↗</a></p>
+      <p class="fine-print">That link opens the live policy in a new tab. Come back here to tick the clues.</p>
+
+      <h3 class="detective-subhead">🔎 Four clues</h3>
+      <p>Tick a clue when you find its answer. Open "What the policy says" to compare notes with us. The policy is the boss, not this page.</p>
+      <p id="clue-count" class="clue-count" aria-live="polite">0 of 4 clues checked.</p>
+      <div class="clue-list">
+        <article class="clue-row">
+          <label class="clue-check">
+            <input type="checkbox" data-clue="names">
+            <span><strong>Clue 1.</strong> Does this site save kids' real names or accounts by default?</span>
+          </label>
+          <details>
+            <summary>What the policy says</summary>
+            <p>No. A child gets no account, no email, and no card. The course uses a nickname of 1 to 40 characters. The form refuses an email and has no box for a legal name, a birthday, or a school. The policy also says the form does not test whether a nickname is real—so a real name typed there would be stored as the nickname.</p>
+          </details>
+        </article>
+
+        <article class="clue-row">
+          <label class="clue-check">
+            <input type="checkbox" data-clue="ads">
+            <span><strong>Clue 2.</strong> Does it use ad trackers or sell my data?</span>
+          </label>
+          <details>
+            <summary>What the policy says</summary>
+            <p>No. The policy says no sale, no ad trackers, no behaviour profiles, and no analytics or fonts loaded from another server. The only cookie is <code>cfso_session</code>, and it appears after a parent logs in. Stripe and the mail server receive only what the payment and the verification email need.</p>
+          </details>
+        </article>
+
+        <article class="clue-row">
+          <label class="clue-check">
+            <input type="checkbox" data-clue="progress">
+            <span><strong>Clue 3.</strong> Where is my lesson progress saved?</span>
+          </label>
+          <details>
+            <summary>What the policy says</summary>
+            <p>In this browser first, under <code>cfso.progress.v1</code>. After a parent logs in and picks a nickname, the four lesson ticks are saved on the server for that nickname. Practice notes stay on the device. If the server save fails, the ticks stay in the browser.</p>
+          </details>
+        </article>
+
+        <article class="clue-row">
+          <label class="clue-check">
+            <input type="checkbox" data-clue="pay">
+            <span><strong>Clue 4.</strong> What does a parent give when they pay, and why?</span>
+          </label>
+          <details>
+            <summary>What the policy says</summary>
+            <p>The parent gives an email and a password (stored as a hash, not the password), and ticks the guardian box. Stripe gets the parent email and the price; the card stays on Stripe's page. The payment opens the paid chapters and makes a refund possible. A certificate is not a separate purchase. It is a page on this site that shows a rank.</p>
+          </details>
+        </article>
+      </div>
+      <p id="clue-win" class="sticker" hidden>Four clues. You read the label. That is the detective habit.</p>
+    </div>
+
+    <div class="mode-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+      <h3 class="detective-subhead">Don't want to read the whole thing? Ask an AI helper.</h3>
+      <p>Three steps. A parent sits with you, and you paste only the public policy text.</p>
+      <ol class="ai-steps">
+        <li>
+          <h3>Copy the policy text</h3>
+          <p>Open <a href="{{ '/privacy' | relative_url }}" target="_blank" rel="noopener">/privacy</a>. Click on the page, select all (<kbd>Ctrl</kbd> + <kbd>A</kbd>, or <kbd>Cmd</kbd> + <kbd>A</kbd> on a Mac), then copy (<kbd>Ctrl</kbd> + <kbd>C</kbd>, or <kbd>Cmd</kbd> + <kbd>C</kbd>).</p>
+        </li>
+        <li>
+          <h3>Copy our detective prompt</h3>
+          <p>This asks the AI for four short answers. It does not ask for your details.</p>
+          <pre class="prompt-text" id="detective-prompt">I am a kid learning online safety with my parent. Read this privacy policy below and tell me: Do I have any risks to my privacy? Answer in short, simple bullet points: (1) What info does the site collect about kids? (2) Does it track me, show ads, or sell data? (3) Are there any sneaky rules or red flags? (4) How can a parent delete their data?</pre>
+          <p class="copy-row">
+            <button type="button" class="button" id="copy-prompt" aria-describedby="copy-status">📋 Copy prompt</button>
+            <span id="copy-status" class="copy-status" aria-live="polite"></span>
+          </p>
+        </li>
+        <li>
+          <h3>Paste both and read the risk report</h3>
+          <p>Open an AI chat with a parent. Paste the prompt first, then the policy text after it. Read the four answers together. A good answer points at words that are really on the page.</p>
+        </li>
+      </ol>
+
+      <aside class="ai-stops">
+        <h3>⚠️ Two CFSO AI safety stops</h3>
+        <div class="ai-stop">
+          <h4>Public text only</h4>
+          <p>Only paste the website's public policy text. <strong>Never</strong> type your real name, email, age, school, or family details into an AI chat.</p>
+        </div>
+        <div class="ai-stop">
+          <h4>The parrot rule</h4>
+          <p>An AI is a helpful translator, not a judge. It can make mistakes. If it flags a red flag, ask it to quote the exact sentence—then check that sentence in the real policy with a parent.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="bonus">
+    <h2 class="tilt"><span aria-hidden="true">🏆 </span>Bonus challenge</h2>
+    <p><strong>Test your favorite game or app next!</strong> With a parent, open one game, streaming app, or website you really use. Find its privacy policy, then run the same copy-paste prompt. Compare its risk report to CFSO's. Which policy was easier to understand? Which one collects more?</p>
+    <p class="fine-print">Do not create an account to read a policy. Do not paste anything from your own profile. A parent picks the app.</p>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>A typical privacy policy runs about 4,000 to 7,000 words. That is roughly 16 to 29 minutes of reading, often at a college reading level: a 2021 study averaged 4,191 words and 17 minutes; CHOICE found about 4,000 words and 16 minutes; NordVPN's top-20 US sites averaged 6,938 words and a little over 29 minutes. In a 2023 Pew survey, 56% of US adults said they always, almost always, or often click "agree" without reading.</p>
+        <p>That is why this quest teaches two skills: inspect the label, or ask for a plain-language translation. Then test the teacher. Our page is shorter on purpose, but never trust even a security site without checking. Read it together, then ask what your child would change.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you choose the AI tool and sit beside the child. No personal details go in the chat. If something looks wrong on our own policy, write to the contact address on that page. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+        <p class="fine-print">Sources: <a href="https://arxiv.org/abs/2201.08739">Privacy Policies Across the Ages (2021)</a>; <a href="https://www.choice.com.au/data-protection-and-privacy/protecting-your-data/data-laws-and-regulation/articles/privacy-policy-comparison">CHOICE policy comparison (2022)</a>; <a href="https://nordvpn.com/blog/privacy-policy-study-us/">NordVPN policy study (2023)</a>; <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-protect-their-online-data/">Pew Research Center (2023)</a>.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The AI makes up a rule that is not in the policy.</strong> Fix: ask it to quote the exact sentence from the policy. If it cannot, treat the claim as unproven and check the page yourself. Undo: nothing changed on the site.</li>
+          <li><strong>You paste personal info instead of public policy text.</strong> Fix: stop, close the chat, and tell a parent. Undo: you cannot always delete a chat from the AI company's servers, so do not paste more. If an email or a real name went in, a parent decides whether anything needs changing.</li>
+          <li><strong>The site has no privacy policy at all.</strong> Fix: treat that as a huge red flag and walk away. Undo: use a different app, or ask a parent to write to the company before anyone signs up.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups. Ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/privacy-policy/' | relative_url }}">Privacy policy</a></li>
+          <li><a href="{{ '/appendix/privacy-setting/' | relative_url }}">Privacy setting</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="sticker">
+    <h2 class="tilt"><span aria-hidden="true">🔍 </span>Detective sticker</h2>
+    <p>This {% include term.html t="quiz" %} is one question about the parrot rule. Pass it and the optional sticker unlocks. Your Cadet rank does not change.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Unlock the sticker</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Sticker unlocked</p>
+      <p>You checked the fine print. Keep the habit.</p>
+    </div>
+    <noscript>
+      <p>The safe next step is to ask the AI to quote the exact sentence, then check that sentence in the real policy with a parent.</p>
+    </noscript>
+
+    <div id="badge-lock" class="sticker sticker-locked">The sticker is locked. Pass the one-question check.</div>
+    <div id="badge-win" hidden>
+      <p class="quest-sticker">🔍 Fine-Print Detective</p>
+      <p class="sticker">Optional sticker unlocked. Cadet rank unchanged.</p>
+    </div>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="return">
+    <h2 class="tilt">Where next?</h2>
+    <p>
+      <a class="button" href="{{ '/lessons/a1-10-social/' | relative_url }}">← Back to Lesson 1.10</a>
+      <a class="button" href="{{ '/lessons/a1-11-three-copies/' | relative_url }}">Next lesson: Three Copies →</a>
+    </p>
+  </section>
+</article>
+<script src="{{ '/assets/js/detective.js' | relative_url }}"></script>

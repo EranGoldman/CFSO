@@ -27,6 +27,8 @@ used_in:
     path: "/side-quests/passbolt-docker/"
   - label: "The Break-Glass Envelope"
     path: "/lessons/a1-13-envelope/"
+  - label: "Fine-Print Detective"
+    path: "/side-quests/privacy-policy-detective/"
 ---
 
 This is a CFSO word. The Wikipedia page is about disaster recovery in general.

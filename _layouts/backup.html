@@ -1,0 +1,233 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-backup"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🗺️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="One copy is a wish. Three copies is a plan." %}
+    {% capture goal_html %}
+    <p>By the end, one important folder has a second copy on a different kind of storage, a file from that copy opens, and copy three has a planned home.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Three copies of a treasure map: one in your pocket, one in a different kind of bag, and one at a grandparent's house.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> A parent picks one folder, such as photos or schoolwork. A spare USB stick or external drive the family already owns is ideal. A new one costs money a parent approves. VERIFY any price. Do not copy passwords into the folder. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="rule">
+    <h2 class="tilt"><span aria-hidden="true">🗺️ </span>The 3-2-1 treasure map</h2>
+    <p>Three numbers. That is the whole plan. Say it out loud like a treasure rhyme.</p>
+    <div class="map-strip">
+      <article class="map-card map-card-three">
+        <p class="map-num" aria-hidden="true">3</p>
+        <h3>Three Copies</h3>
+        <p>One spilled smoothie or dropped laptop should not wipe out your best photos, art, or Minecraft worlds. Keep <strong>3 copies</strong> of what matters.</p>
+      </article>
+      <article class="map-card map-card-two">
+        <p class="map-num" aria-hidden="true">2</p>
+        <h3>Two Different Bags</h3>
+        <p>Do not put every copy in the same backpack. Keep one copy on the family computer and another on a <strong>different kind of gear</strong>: a USB stick, an external drive, or a locked family cloud.</p>
+      </article>
+      <article class="map-card map-card-one">
+        <p class="map-num" aria-hidden="true">1</p>
+        <h3>One Far Away</h3>
+        <p>The grandma's-house rule. Keep one copy at a grandparent's, aunt's, or uncle's house, or another safe family spot across town. If a storm or an accident hits your home, your memories stay safe.</p>
+      </article>
+    </div>
+    <p class="fine-print">A <a href="{{ '/appendix/backup/' | relative_url }}">backup</a> is another copy of files you care about. The <a href="{{ '/appendix/3-2-1-rule/' | relative_url }}">3-2-1 rule</a> is the map above.</p>
+  </section>
+
+  <section id="chest">
+    <h2 class="tilt"><span aria-hidden="true">🔐 </span>Lock the chest and split the key</h2>
+    <p>Copy three will sleep at someone else's house. That is exactly why it needs a lock.</p>
+
+    <article class="step-card">
+      <p class="step-emoji" aria-hidden="true">🔒</p>
+      <h3>Lock the treasure chest</h3>
+      <p>Before a USB drive sleeps at Grandma's house, lock it with a strong passphrase. Then a person who finds it sees a locked box, not your holiday photos. This lock has a grown-up name: {% include term.html t="encryption" %}.</p>
+      <p class="fine-print">A passphrase is a short sentence you can remember and type. A parent keeps the only written copy.</p>
+    </article>
+
+    <article class="step-card">
+      <p class="step-emoji" aria-hidden="true">🧩</p>
+      <h3>Split the key like a friendship necklace</h3>
+      <p>Want extra magic? Give one piece of the unlock key to one trusted adult, like Mom or Dad. Give the other piece to another trusted adult, like Grandpa or Auntie. Neither person can open the chest alone. Your family puts the pieces together when it really needs them.</p>
+      <p class="fine-print">Real family tools use a maths trick called {% include term.html t="secret sharing" %}, so each piece is useless on its own.</p>
+    </article>
+
+    <figure class="chest-diagram">
+      <div class="chest-grid">
+        <div class="chest-node">
+          <svg class="chest-art" viewBox="0 0 120 100" width="110" height="92" aria-hidden="true" focusable="false">
+            <path d="M10 40c0-13 10-24 23-24h54c13 0 23 11 23 24" fill="#ffe9a8" stroke="#1b263b" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="10" y="40" width="100" height="50" rx="8" fill="#f6c453" stroke="#1b263b" stroke-width="4"/>
+            <path d="M10 58h100" stroke="#1b263b" stroke-width="4"/>
+            <rect x="47" y="62" width="26" height="20" rx="5" fill="#1b263b"/>
+            <path d="M54 62v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#1b263b" stroke-width="4"/>
+            <circle cx="60" cy="71" r="3" fill="#ffe066"/>
+          </svg>
+          <p><strong>🔐 Locked USB</strong><span>at Grandma's house</span></p>
+        </div>
+
+        <p class="chest-plus" aria-hidden="true">+</p>
+
+        <div class="chest-node">
+          <div class="key-pair">
+            <span class="key-tile"><span aria-hidden="true">🔑</span>Half A<small>at home</small></span>
+            <span class="key-tile"><span aria-hidden="true">🔑</span>Half B<small>with Auntie</small></span>
+          </div>
+          <p><strong>Two key halves</strong><span>kept in two different homes</span></p>
+        </div>
+
+        <p class="chest-plus" aria-hidden="true">=</p>
+
+        <div class="chest-node chest-result">
+          <p class="chest-big" aria-hidden="true">📂</p>
+          <p><strong>Safe family memories</strong><span>opened only when the family needs them</span></p>
+        </div>
+      </div>
+      <figcaption>A locked drive plus two key halves, kept apart, equals memories your family can still open. Keep the halves in two places. Never in the same drawer.</figcaption>
+    </figure>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Your five-step mission</h2>
+    <p>One small folder today beats a giant plan you never start. Tick each step when it is really done.</p>
+    <p id="step-count" class="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="pick">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3>Pick one treasure folder</h3>
+        <p>Choose family vacation photos, your drawings, or school projects. Skip giant replaceable games. A small folder you can test today is perfect.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="pack">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3>Pack bag #2</h3>
+        <p>With a parent, copy that folder onto a different kind of storage: a USB stick, an external drive, or the family cloud. Different gear, not a second folder on the same laptop.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="taste">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3>Do the taste test</h3>
+        <p>Safely eject the drive, plug it back in, and open one real photo or file from the copy. If it opens, the copy is real. Do not skip this.</p>
+        <p class="golden-rule"><span aria-hidden="true">🌟 </span><strong>Golden rule:</strong> An untested backup is just a rumor!</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="far">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3>Plan your far-away spot</h3>
+        <p>With a parent, choose where copy #3 will live: a locked USB stick at a grandparent's or relative's house, or an encrypted family cloud backup. Decide who holds the unlock key, or each piece of it.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="map">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3>Write it on the family map</h3>
+        <p>On paper, note where the spare copy lives and what is inside it. Then mark a calendar reminder to test it again later. A hidden backup nobody can find is not a backup.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Copy one folder to a second kind of storage, open a file from the copy, and write the far-away plan on paper.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Two taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The real mission is one copy that opens, and one plan for a far-away copy.</p>
+    </div>
+    <noscript>
+      <p>One copy goes far away. A locked drive keeps snoops out, and opening a file proves the copy works.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>The friendship-necklace idea teaches a real technique, but the two-halves version has a trap: if one half is lost, the backup is locked forever. A person who finds one half also gets a head start on guessing the rest. Cheer the idea, then pick a safer shape.</p>
+        <p><strong>Option A: a full spare in the envelope.</strong> Keep the whole passphrase written once, sealed in the family {% include term.html t="break-glass envelope" %}. The split is then only for everyday convenience, and the sealed copy is the way back in.</p>
+        <p><strong>Option B: a 2-of-3 family split.</strong> Use a real <a href="{{ '/appendix/secret-sharing/' | relative_url }}">secret sharing</a> tool. Three trusted adults each hold one piece, and <em>any two</em> can rebuild the key. Losing one piece never locks the family out. Security pros call this Shamir's Secret Sharing.</p>
+        <p><strong>Easy locks:</strong> macOS Disk Utility can make an APFS encrypted volume; Windows BitLocker needs a Pro edition, while many Home PCs offer Device encryption; VeraCrypt is free and cross-platform; a 7-Zip archive can be password-protected with AES-256 and encrypted file names. For a family cloud, turn on the provider's encryption and use a passphrase only the adults hold.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you choose the folder and the far-away spot. A cloud account belongs to you. You type the passphrase, and you keep the sealed copy. Test the drive again on a calendar reminder, not only on the day you make it.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>You copied a shortcut instead of the real folder.</strong> Fix: open the copy and confirm it holds real files, not an alias. That is why the Taste Test opens a real photo.</li>
+          <li><strong>The drive went to another house without a lock.</strong> Fix: encrypt it before it leaves your home. Undo: if it was never lost, lock it now and replace the copy. A found drive is a found diary.</li>
+          <li><strong>One half of a split key was lost, with no backup plan.</strong> Fix: keep the full passphrase sealed in the break-glass envelope, or use a 2-of-3 split so any two pieces can rebuild the key.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. The next lesson puts a file back on purpose.</p>
+        <ul>
+          <li><a href="{{ '/appendix/backup/' | relative_url }}">Backup</a></li>
+          <li><a href="{{ '/appendix/3-2-1-rule/' | relative_url }}">3-2-1 rule</a></li>
+          <li><a href="{{ '/appendix/encryption/' | relative_url }}">Encryption</a></li>
+          <li><a href="{{ '/appendix/secret-sharing/' | relative_url }}">Secret sharing</a></li>
+          <li><a href="{{ '/lessons/a1-12-restore/' | relative_url }}">Next: The Restore Drill</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. The next lesson puts a file back on purpose.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <p><a class="button" href="{{ '/lessons/a1-12-restore/' | relative_url }}">Next lesson: The Restore Drill</a></p>
+</article>
+<script src="{{ '/assets/js/backup.js' | relative_url }}"></script>

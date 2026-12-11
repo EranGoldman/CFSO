@@ -253,6 +253,7 @@ add(dict(
 """,
 ))
 
+# a1-10-social is hand-built in _layouts/social.html. Do not regenerate it.
 add(dict(
     slug="a1-10-social",
     title="Social Street Smarts",
@@ -280,6 +281,7 @@ add(dict(
 """,
 ))
 
+# a1-11-three-copies is hand-built in _layouts/backup.html. Do not regenerate it.
 add(dict(
     slug="a1-11-three-copies",
     title="Three Copies, Two Kinds, One Far Away",

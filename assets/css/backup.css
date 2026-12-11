@@ -1,0 +1,209 @@
+/* Lesson 11 treasure map, chest diagram, and step list.
+   Shared type, pills, drawers, and progress live in passport.css and keys.css. */
+
+.map-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.map-card {
+  position: relative;
+  padding: 1rem 1rem 1.1rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+}
+
+.map-card-three {
+  background: #eaf3ff;
+}
+
+.map-card-two {
+  background: #fff6dc;
+}
+
+.map-card-one {
+  background: #eafbea;
+}
+
+.map-num {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 0 0.4rem;
+  border: 3px solid #1b263b;
+  border-radius: 50%;
+  background: #ffe066;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.map-card h3 {
+  margin: 0 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+}
+
+.map-card p {
+  margin: 0;
+}
+
+.chest-diagram {
+  margin: 1.1rem 0;
+  padding: 1rem;
+  background: #fffdf2;
+  border: 3px dashed #1b263b;
+  border-radius: 22px;
+}
+
+.chest-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.chest-node {
+  flex: 1 1 13rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.chest-node p {
+  margin: 0;
+}
+
+.chest-node p strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.chest-node p span {
+  display: block;
+  font-size: 1rem;
+}
+
+.chest-result {
+  background: #eafbea;
+}
+
+.chest-big {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.chest-plus {
+  flex: 0 0 auto;
+  align-self: center;
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.key-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.step-emoji {
+  display: inline-grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: 0 0 0.35rem;
+  border: 3px solid #1b263b;
+  border-radius: 50%;
+  background: #ffe066;
+  font-size: 1.3rem;
+  line-height: 1;
+}.key-tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  background: #ffe9a8;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.key-tile small {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.chest-diagram figcaption {
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  font-style: normal;
+  text-align: center;
+}
+
+.step-list {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.step-count {
+  font-weight: 800;
+}
+
+.golden-rule {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #fff6dc;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #ffe066;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.fine-print {
+  font-size: 1rem;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-card.is-done {
+  background: #f3fff4;
+}
+
+.step-card.is-done .step-done {
+  background: #d8f5dc;
+}
+
+@media (max-width: 40rem) {
+  .chest-plus {
+    width: 100%;
+    text-align: center;
+  }
+}
