@@ -1,0 +1,165 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-portgame"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">🎮 </span>Interactive game</li>
+      <li><span aria-hidden="true">🚪 </span>Layer 4: Transport</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+    </ul>
+    {% include mascot.html text="Welcome to the lobby of Internet City Apartments. Packets keep knocking. Your job is to send each one to the right door." %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Do Lesson 2.4 first, so the four core doors sound familiar. This whole game runs inside your browser. It never touches a real network, it scans nothing, and it sends nothing to a server. A parent can watch over your shoulder, which is more fun anyway.</p>
+  </header>
+
+  <section id="lobby">
+    <div class="hud" role="group" aria-label="Game status">
+      <p class="hud-item hud-round"><span class="hud-label">Round</span> <span id="hud-round">0 / 10</span></p>
+      <p class="hud-item"><span class="hud-label"><span aria-hidden="true">⭐</span> Score</span> <span id="hud-score">0</span></p>
+      <p class="hud-item"><span class="hud-label"><span aria-hidden="true">🔥</span> Streak</span> <span id="hud-streak">0</span></p>
+      <p class="hud-item"><span class="hud-label"><span aria-hidden="true">🏆</span> Best</span> <span id="hud-best">0</span></p>
+    </div>
+
+    <div class="mode-tabs" role="tablist" aria-label="Pick a mode">
+      <button type="button" class="mode-tab" role="tab" id="tab-study" aria-controls="panel-study" aria-selected="true" data-mode="study">
+        <span aria-hidden="true">📖 </span>Study Hall
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tab-rookie" aria-controls="panel-game" aria-selected="false" tabindex="-1" data-mode="rookie">
+        <span aria-hidden="true">🏃 </span>Rookie Doorman
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tab-pro" aria-controls="panel-game" aria-selected="false" tabindex="-1" data-mode="pro">
+        <span aria-hidden="true">🔥 </span>Pro Doorman
+      </button>
+    </div>
+
+    <div class="mode-panel" id="panel-study" role="tabpanel" aria-labelledby="tab-study">
+      <p class="panel-lead">Nine doors, nine jobs. Tap a door to flip it over and read what lives behind it. Peek as long as you like, then go play.</p>
+      <div class="flip-grid" id="flip-grid"></div>
+      <p class="panel-cta">
+        <button type="button" class="button" id="study-rookie">🏃 Play Rookie (4 core doors)</button>
+        <button type="button" class="button button-quiet" id="study-pro">🔥 Play Pro (all 9 doors)</button>
+      </p>
+    </div>
+
+    <div class="mode-panel" id="panel-game" role="tabpanel" aria-labelledby="tab-rookie" hidden>
+      <div class="game-board" id="game-board">
+        <p class="round-flash" id="round-flash" aria-live="polite"></p>
+
+        <div class="packet-card" id="packet-card">
+          <p class="packet-kicker"><span aria-hidden="true">📦 </span>Knocking packet</p>
+          <p class="packet-prompt" id="packet-prompt"></p>
+          <p class="packet-ask" id="packet-ask"></p>
+        </div>
+
+        <div class="option-grid" id="option-grid" role="group" aria-label="Choose a door"></div>
+
+        <div class="game-feedback" id="game-feedback" aria-live="polite"></div>
+
+        <p class="game-actions">
+          <button type="button" class="button" id="game-next" hidden>Next packet</button>
+          <button type="button" class="button button-quiet" id="game-quit" hidden>Leave the lobby</button>
+        </p>
+      </div>
+
+      <div class="summary" id="summary" hidden>
+        <p class="summary-kicker"><span aria-hidden="true">🔔 </span>Shift over</p>
+        <h2 class="summary-title" id="summary-title">Nice work, doorman.</h2>
+        <dl class="summary-stats">
+          <div><dt>Score</dt><dd id="summary-score">0</dd></div>
+          <div><dt>Accuracy</dt><dd id="summary-accuracy">0%</dd></div>
+          <div><dt>Best streak</dt><dd id="summary-streak">0</dd></div>
+          <div><dt>Best score</dt><dd id="summary-best">0</dd></div>
+        </dl>
+        <div id="summary-review" class="summary-review"></div>
+        <div id="summary-sticker" class="summary-sticker" hidden>
+          <p class="quest-sticker"><span aria-hidden="true">🚪 </span>Doorbell Boss</p>
+          <p class="sticker">Sticker unlocked. Cadet rank unchanged.</p>
+        </div>
+        <p class="game-actions">
+          <button type="button" class="button" id="summary-again">🔄 Play again</button>
+          <button type="button" class="button button-quiet" id="summary-study">📖 Back to Study Hall</button>
+        </p>
+      </div>
+    </div>
+
+    <noscript>
+      <p>This game needs JavaScript to run. The nine doors are 443 HTTPS, 80 HTTP, 53 DNS, 22 SSH, 21 FTP, 587 SMTP, 67 and 68 DHCP, 3389 RDP, and 25565 Minecraft.</p>
+    </noscript>
+  </section>
+
+  <section id="sticker-banner">
+    <h2 class="tilt"><span aria-hidden="true">🚪 </span>Your sticker</h2>
+    <p id="sticker-lock" class="sticker sticker-locked">Locked. Finish a 10-round game with 80% or better to earn Doorbell Boss.</p>
+    <div id="sticker-win" hidden>
+      <p class="quest-sticker"><span aria-hidden="true">🚪 </span>Doorbell Boss</p>
+      <p class="sticker">Sticker unlocked. Cadet rank unchanged.</p>
+      <p>You routed packets to the right door ten times over. That is genuinely how a firewall, a web server, and a game server all decide who gets in.</p>
+    </div>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>What this game really teaches.</strong> Common port numbers are the vocabulary of network security. CompTIA Network+ and Security+ both expect 22, 53, 80, 443, and 3389 to be recognised instantly, and CISSP Domain 4 covers network security the same way. A child who can say "443 is HTTPS and 3389 should never face the internet" has the foundation before the jargon arrives.</p>
+        <p><strong>The nine doors, all standard.</strong> 443 HTTPS, 80 HTTP, 53 DNS, 22 SSH, 21 FTP, 25 and 587 SMTP, 67 and 68 DHCP, 3389 RDP, and 25565 Minecraft. Port 22 is SSH and port 21 is FTP: some online quizzes swap them, and this one does not.</p>
+        <p><strong>Why some doors are scary.</strong> FTP sends credentials in clear text, HTTP is unencrypted, and RDP exposed to the internet is one of the most attacked services on home networks. That is why the game marks them and why the lesson never asks anyone to forward a port.</p>
+        <p><strong>Nothing here is real.</strong> The game is static JavaScript. No packets leave the browser, no port is probed, and localStorage only remembers a best score and the sticker. Clearing site data resets it, which is fine.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent holds the device, types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer">
+        <summary>The nine doors at a glance</summary>
+        <div class="cheat-wrap">
+          <table class="cheat">
+            <caption class="visually-hidden">The nine doors used in this game</caption>
+            <thead>
+              <tr><th scope="col">Door</th><th scope="col">Program</th><th scope="col">Job</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">443</th><td>HTTPS</td><td>Locked web traffic ✅</td></tr>
+              <tr><th scope="row">80</th><td>HTTP</td><td>Old unlocked web ⚠️</td></tr>
+              <tr><th scope="row">53</th><td>DNS</td><td>Name to number phonebook</td></tr>
+              <tr><th scope="row">22</th><td>SSH</td><td>Encrypted admin login</td></tr>
+              <tr><th scope="row">21</th><td>FTP</td><td>Old unlocked file chute ⚠️</td></tr>
+              <tr><th scope="row">587</th><td>SMTP</td><td>Outgoing mail, with 25</td></tr>
+              <tr><th scope="row">67 / 68</th><td>DHCP</td><td>Hands out local IPs</td></tr>
+              <tr><th scope="row">3389</th><td>RDP</td><td>Remote desktop 🚨 never public</td></tr>
+              <tr><th scope="row">25565</th><td>Minecraft</td><td>Game server, just for fun</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/port/' | relative_url }}">Port</a></li>
+          <li><a href="{{ '/appendix/tcp/' | relative_url }}">TCP</a></li>
+          <li><a href="{{ '/appendix/udp/' | relative_url }}">UDP</a></li>
+          <li><a href="{{ '/appendix/https/' | relative_url }}">HTTPS</a></li>
+          <li><a href="{{ '/appendix/dns/' | relative_url }}">DNS</a></li>
+          <li><a href="{{ '/appendix/ssh/' | relative_url }}">SSH</a></li>
+          <li><a href="{{ '/appendix/dhcp/' | relative_url }}">DHCP</a></li>
+          <li><a href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">Lesson 2.4: Apartment Doors</a></li>
+          <li><a href="{{ '/side-quests/' | relative_url }}">All side quests</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p class="button-row">
+    <a class="button button-quiet" href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">← Back to Lesson 2.4</a>
+    <a class="button" href="{{ '/lessons/a2-05-doorman/' | relative_url }}">Next lesson (2.5): The Doorman's List →</a>
+  </p>
+</article>
+<script src="{{ '/assets/js/portgame.js' | relative_url }}"></script>

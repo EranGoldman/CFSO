@@ -83,26 +83,26 @@ add(dict(
 add(dict(
     slug="a2-04-apartment-doors",
     title="Apartment Doors",
-    description="Learn ports as doors on a house number, including a web door and a DNS door.",
-    summary="Point at two doors on one house number and name TCP and UDP.",
+    description="Read an apartment door number on the end of a building address, name the four core ports, and open none of them.",
+    summary="Learn ports as doors on a house number: 443, 80, 53, and 22, with TCP and UDP explained.",
     arc=2, number=4, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=204,
-    mission="Point at a picture of one house number with two doors and say which story uses TCP or UDP for the doors this lesson names.",
-    goal="By the end, you can explain a port as a door and name two famous door numbers without opening them.",
-    analogy="A port is an apartment door on a house number. Different programs listen behind different doors.",
-    before="House Numbers is done. You will not scan any real computer. You will not knock on a stranger's door.",
-    parent="You keep this as a paper lesson. No scanner apps. " + PILOT,
-    wrong="Downloading a scanning toy to knock on every door in the house or on the internet. Fix: delete the installer. Undo: if you changed a firewall while playing, a parent sets it back to on.",
-    quiz_q="What is port 443 in the story?",
-    quiz_a="A door used for secure web pages. You do not need to open it by hand.",
+    mission="Write the four core doors (443 HTTPS, 80 HTTP, 53 DNS, 22 SSH) on paper, and confirm that no router rule was opened or changed.",
+    goal="By the end, you can read a building address with a door number after the colon, name the four core doors, and say why an open door is a risk.",
+    analogy="A port is an apartment door on a house number. The address gets the packet to the building, and the door number gets it to the right room.",
+    before="House Numbers and Your Street are done, and the street sketch is on the table. A parent walks with you. You look and write on paper, and you never open the router page or add a forwarding rule.",
+    parent="You keep this as a paper lesson. No scanner apps, no router logins, no port forwards. " + PILOT,
+    wrong="Downloading a port scanner to see what is listening. Fix: close the page and delete the installer. Turning a door number into a router rule: fix is to close the router page, because nothing is saved. Testing 22 because the number looks important: fix is to leave it on the paper, since Arc 4 shows a real SSH login on a machine you own.",
+    quiz_q="Which layer of the 7+1 model uses ports and TCP or UDP to reach the right program?",
+    quiz_a="Layer 4, the Transport Layer. Layer 3 finds the building and Layer 4 picks the door.",
     learn="The doorman hands out house numbers next.",
-    links=[("/appendix/port/", "Port"), ("/appendix/tcp/", "TCP"), ("/lessons/a2-05-doorman/", "Next: The Doorman's List")],
-    lead="One house number can have many doors. Programs pick a door and listen.",
+    links=[("/appendix/port/", "Port"), ("/appendix/tcp/", "TCP"), ("/appendix/udp/", "UDP"), ("/appendix/https/", "HTTPS"), ("/appendix/dns/", "DNS"), ("/appendix/ssh/", "SSH"), ("/lessons/a2-05-doorman/", "Next: The Doorman's List")],
+    lead="One house number can have many doors. The address finds the building and the door number finds the program.",
     steps="""
 1. A {% include term.html t="port" %} is an apartment door. A {% include term.html t="packet" %} is a small wrapped piece of traffic that knocks on a door.
-2. {% include term.html t="TCP" %} is like a tracked parcel: the sender checks that it arrived. {% include term.html t="UDP" %} is more like a shout: fast, and it does not keep asking if you heard.
-3. Remember four famous doors as facts, not as buttons: 80 is ordinary web, 443 is secure web, 53 is the phone book (DNS, next arc's tool, not today), 22 is a text login you will meet much later.
-4. Draw one house with two doors labeled 443 and 53. Say which one is the web door.
-5. Checkpoint: the drawing exists, and you did not install a tool.
+2. {% include term.html t="TCP" %} is the signed receipt: every segment is checked and re-sent. {% include term.html t="UDP" %} is the fast postcard: no receipt, which suits DNS and games.
+3. Learn four doors as facts, not buttons: 443 is {% include term.html t="HTTPS" %}, 80 is plain HTTP, 53 is {% include term.html t="DNS" %}, and 22 is {% include term.html t="SSH" %}. Port 21 is FTP and port 22 is SSH; keep those two apart.
+4. Find the padlock on a real site, notice the browser hides the ":443", and write the four numbers on a sticky note or the street sketch.
+5. Checkpoint: the paper lists 443, 80, 53, and 22, and no router rule was opened or changed.
 """,
 ))
 

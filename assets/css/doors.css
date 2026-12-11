@@ -1,0 +1,429 @@
+/* Arc 2 · Lesson 4: Apartment Doors (ports).
+   The layer bar lives in arc2-strip.css and the step/quiz shell in
+   passport.css. This file owns the address card, the delivery strip,
+   and the four door cards. */
+
+#cfso-doors section {
+  margin-top: 1.6rem;
+}
+
+/* One clean sans stack for the whole page. The playful display face stays on
+   the tilted title only, so the body copy matches Mission Goal and Checklist. */
+#cfso-doors p,
+#cfso-doors li,
+#cfso-doors dt,
+#cfso-doors dd,
+#cfso-doors td,
+#cfso-doors th,
+#cfso-doors .speech,
+#cfso-doors .sticker,
+#cfso-doors .lesson-subtitle {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-style: normal;
+}
+
+
+#cfso-doors code {
+  padding: 0.05rem 0.3rem;
+  background: #f1f5ff;
+  border: 1px solid #c3d2ee;
+  border-radius: 6px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+#cfso-doors .device-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+#cfso-doors .device-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+.step-count {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 800;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.steps-done-note[hidden] {
+  display: none;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-done[aria-pressed="true"] {
+  background: #0c6a3e;
+  border-color: #0c6a3e;
+  color: #fff;
+}
+
+.step-card.is-done .step-num {
+  background: #d9f5d9;
+}
+
+#quiz-count {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+#quiz-app[hidden],
+#quiz-passed[hidden],
+#badge-win[hidden],
+#badge-lock[hidden] {
+  display: none;
+}
+
+/* the address and the door */
+
+.addr-card {
+  margin: 0.8rem 0 0;
+  padding: 0.9rem 0.85rem 1rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #d8e6ff;
+  text-align: center;
+}
+
+.addr-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0 0 0.8rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: clamp(1.35rem, 5.6vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.addr-ip,
+.addr-port {
+  padding: 0.1rem 0.45rem;
+  border: 3px solid #1b263b;
+  border-radius: 12px;
+}
+
+.addr-ip {
+  background: #cfe3ff;
+  color: #0b2d63;
+}
+
+.addr-port {
+  background: #ffe066;
+  color: #4a3b00;
+}
+
+.addr-colon {
+  padding: 0 0.1rem;
+  color: #1b263b;
+}
+
+.addr-legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.addr-key {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.addr-key-ip {
+  background: #eef4ff;
+  border-left: 8px solid #1b5fd0;
+}
+
+.addr-key-port {
+  background: #fffaeb;
+  border-left: 8px solid #c9a300;
+}
+
+.addr-key-note {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #3b4a60;
+}
+
+/* TCP and UDP in two short lines */
+
+.delivery {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0.85rem 0.8rem;
+  background: #f4f0ff;
+  border: 3px dashed #5b3fa8;
+  border-radius: 18px;
+}
+
+.delivery-kicker {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #4a2f8f;
+  text-transform: uppercase;
+}
+
+.delivery-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.delivery-item {
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.delivery-tcp {
+  border-left: 8px solid #1b5fd0;
+}
+
+.delivery-udp {
+  border-left: 8px solid #c9a300;
+}
+
+/* the four doors */
+
+.doors-title {
+  margin: 1.1rem 0 0.2rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.doors-intro {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.doors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.door-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.7rem 0.7rem 0.75rem 1.15rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 16px 16px 10px 10px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* a little doorknob on the left edge of every door */
+.door-card::before {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  background: #ffe066;
+  border: 2px solid #1b263b;
+  border-radius: 50%;
+}
+
+.door-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 #d8e6ff;
+}
+
+.door-card:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.door-card[aria-expanded="true"] {
+  background: #fffdf2;
+  box-shadow: inset 0 0 0 2px #ffe066;
+}
+
+.door-num {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.door-name {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.door-tag {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.door-more {
+  grid-column: 1 / -1;
+  margin-top: 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 2px dashed #c3cede;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.door-more[hidden] {
+  display: none;
+}
+
+.door-safe {
+  border-left: 8px solid #0c6a3e;
+}
+
+.door-safe .door-num {
+  color: #0c6a3e;
+}
+
+.door-warn {
+  border-left: 8px solid #b3261e;
+}
+
+.door-warn .door-num {
+  color: #8d1b14;
+}
+
+.door-info {
+  border-left: 8px solid #1b5fd0;
+}
+
+.door-info .door-num {
+  color: #14428f;
+}
+
+.door-admin {
+  border-left: 8px solid #5b3fa8;
+}
+
+.door-admin .door-num {
+  color: #4a2f8f;
+}
+
+.safety-stop {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.8rem;
+  background: #fff4d6;
+  border: 4px solid #b3261e;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* side quest portal */
+
+.quest-portal {
+  margin-top: 1.8rem;
+  padding: 0.9rem 1rem 1rem;
+  background: linear-gradient(135deg, #fff8d6, #ffe9f2 60%, #e7f1ff);
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 #ffd0e4;
+}
+
+.quest-portal-kicker {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.2rem 0.7rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.quest-portal h2.tilt {
+  margin-top: 0.2rem;
+  font-size: 1.5rem;
+}
+
+.quest-portal-meta {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #4a3b6b;
+}
+
+@media (min-width: 44rem) {
+  .addr-legend {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .delivery-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .doors-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .door-num {
+    font-size: 1.3rem;
+  }
+
+  .door-name {
+    font-size: 0.95rem;
+  }
+
+  .door-tag {
+    font-size: 0.8rem;
+  }
+
+  .addr-ip,
+  .addr-port {
+    padding: 0.08rem 0.3rem;
+  }
+}

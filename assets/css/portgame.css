@@ -1,0 +1,601 @@
+/* Doorbell Dash: the optional port game.
+   Arcade look, but the same warm paper palette as the lessons. */
+
+#cfso-portgame section {
+  margin-top: 1.6rem;
+}
+
+/* One clean sans stack for the whole page. The playful display face stays on
+   the tilted title only, so the body copy matches Mission Goal and Checklist. */
+#cfso-portgame p,
+#cfso-portgame li,
+#cfso-portgame dt,
+#cfso-portgame dd,
+#cfso-portgame td,
+#cfso-portgame th,
+#cfso-portgame .speech,
+#cfso-portgame .sticker,
+#cfso-portgame .lesson-subtitle {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-style: normal;
+}
+
+
+#cfso-portgame code {
+  padding: 0.05rem 0.3rem;
+  background: #f1f5ff;
+  border: 1px solid #c3d2ee;
+  border-radius: 6px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+/* status bar ------------------------------------------------------------- */
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.2rem 0 0.9rem;
+  padding: 0.7rem;
+  background: #1b263b;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 #ffd0e4;
+}
+
+.hud-item {
+  margin: 0;
+  padding: 0.3rem 0.45rem;
+  background: #fffdf8;
+  border: 2px solid #ffe066;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.hud-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4a3b6b;
+}
+
+.hud-round {
+  background: #ffe066;
+  border-color: #1b263b;
+}
+
+/* mode tabs -------------------------------------------------------------- */
+
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.8rem;
+}
+
+.mode-tab {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.mode-tab:hover {
+  background: #fff6dc;
+}
+
+.mode-tab[aria-selected="true"] {
+  background: #ffe066;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.mode-tab:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.mode-panel[hidden] {
+  display: none;
+}
+
+.panel-lead {
+  margin: 0 0 0.7rem;
+}
+
+.panel-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+}
+
+/* study hall flip cards -------------------------------------------------- */
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* one height for every card, so flipping never jumps the page */
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+}
+
+.flip-card {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.flip-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 5px 0 #d8e6ff;
+}
+
+.flip-card:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  padding: 0.6rem 0.65rem 0.7rem;
+  transition: opacity 0.18s ease, transform 0.28s ease;
+}
+
+.flip-front {
+  background: #fffdf8;
+}
+
+.flip-back {
+  background: #eef4ff;
+  opacity: 0;
+  transform: rotateY(-90deg);
+  visibility: hidden;
+}
+
+.flip-card.is-flipped .flip-front {
+  opacity: 0;
+  transform: rotateY(90deg);
+  visibility: hidden;
+}
+
+.flip-card.is-flipped .flip-back {
+  opacity: 1;
+  transform: rotateY(0deg);
+  visibility: visible;
+}
+
+.flip-door {
+  display: block;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #14428f;
+}
+
+.flip-name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.flip-peek {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4a3b6b;
+}
+
+.flip-job {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.flip-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #33284a;
+}
+
+.flip-card.is-safe {
+  border-left-width: 8px;
+  border-left-color: #0c6a3e;
+}
+
+.flip-card.is-warn {
+  border-left-width: 8px;
+  border-left-color: #b3261e;
+}
+
+.flip-card.is-plain {
+  border-left-width: 8px;
+  border-left-color: #1b5fd0;
+}
+
+/* the game board --------------------------------------------------------- */
+
+.game-board[hidden],
+.summary[hidden] {
+  display: none;
+}
+
+.round-flash {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #4a3b6b;
+}
+
+.packet-card {
+  margin: 0 0 0.7rem;
+  padding: 0.8rem 0.85rem 0.85rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #ffe066;
+}
+
+.packet-kicker {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  padding: 0.15rem 0.6rem;
+  background: #ffe066;
+  border: 2px solid #1b263b;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.packet-prompt {
+  margin: 0 0 0.45rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.packet-ask {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.option-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.1rem;
+  min-height: 4.4rem;
+  margin: 0;
+  padding: 0.6rem 0.6rem 0.6rem 1.2rem;
+  background: #fffdf8;
+  border: 3px solid #1b263b;
+  border-radius: 14px 14px 8px 8px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+/* doorknob */
+.option-door::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.22rem;
+  background: #ffe066;
+  border: 2px solid #1b263b;
+  border-radius: 50%;
+}
+
+.option-door:hover:not(:disabled) {
+  background: #fff6dc;
+  transform: translateY(-2px);
+}
+
+.option-door:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.option-door:disabled {
+  cursor: default;
+}
+
+.option-value {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.option-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.option-door.is-right {
+  background: #d9f5d9;
+  border-color: #0c6a3e;
+  box-shadow: 0 0 0 4px #b9ecb9;
+  animation: door-pop 0.32s ease;
+}
+
+.option-door.is-wrong {
+  background: #ffd9d4;
+  border-color: #b3261e;
+  animation: door-shake 0.32s ease;
+}
+
+.option-door.is-faded {
+  opacity: 0.45;
+}
+
+@keyframes door-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes door-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.game-feedback .mascot-line {
+  margin-top: 0.7rem;
+}
+
+.game-feedback .speech {
+  font-weight: 700;
+}
+
+.fb-fact {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0;
+}
+
+.game-actions[hidden] {
+  display: none;
+}
+
+/* per-question score pop */
+.score-pop {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.1rem 0.45rem;
+  background: #0c6a3e;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.score-pop[hidden] {
+  display: none;
+}
+
+/* summary ---------------------------------------------------------------- */
+
+.summary {
+  padding: 0.9rem 0.95rem 1rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #ffe066;
+}
+
+.summary-kicker {
+  display: inline-block;
+  margin: 0 0 0.35rem;
+  padding: 0.2rem 0.7rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.summary-title {
+  margin: 0.2rem 0 0.7rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+}
+
+.summary-stats > div {
+  padding: 0.5rem 0.55rem;
+  background: #f4f8ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+}
+
+.summary-stats dt {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #4a3b6b;
+}
+
+.summary-stats dd {
+  margin: 0;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.summary-review {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.summary-review ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.summary-review li {
+  margin-bottom: 0.25rem;
+}
+
+.summary-sticker[hidden] {
+  display: none;
+}
+
+/* shared sticker bits ---------------------------------------------------- */
+
+.quest-sticker {
+  display: inline-block;
+  margin: 0.35rem 0;
+  padding: 0.45rem 0.9rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #ff8ab4;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+#sticker-lock[hidden],
+#sticker-win[hidden] {
+  display: none;
+}
+
+/* cheat sheet table ------------------------------------------------------ */
+
+.cheat-wrap {
+  overflow-x: auto;
+}
+
+.cheat {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.cheat th,
+.cheat td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 2px solid #d8dee9;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cheat thead th {
+  background: #eef4ff;
+  border-bottom: 3px solid #1b263b;
+}
+
+.cheat tbody th {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  white-space: nowrap;
+}
+
+@media (min-width: 44rem) {
+  .hud {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .option-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .summary-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .flip-door {
+    font-size: 1.2rem;
+  }
+
+  .option-value {
+    font-size: 1.1rem;
+  }
+
+  .packet-prompt {
+    font-size: 1.04rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-face,
+  .option-door,
+  .flip-card {
+    transition: none;
+    animation: none;
+  }
+}

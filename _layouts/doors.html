@@ -1,0 +1,232 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-doors"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🚪 </span>Layer 4: Transport</li>
+      <li><span aria-hidden="true">🏘️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="One building, many doors. Today we learn the door numbers and we knock on exactly none of them." %}
+    {% capture goal_html %}
+    <p>Read an apartment door number on the end of a building address, name the four doors every family meets, and keep them on paper without opening a single one.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A port is an apartment door on a house number. Different programs listen behind different doors. The address gets the packet to the building, and the door number gets it to the right room.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> House Numbers and Your Street are done, and the street sketch is on the table. A parent walks with you. You will look and write on paper. You will not install a port scanner, open the router page, or add a forwarding rule. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>Floor 4 puts the door numbers on the building. Floor 3 wrote the building address, and Floor 7 is where the programs wait behind each door.</p>
+    {% include arc2-strip.html active="1,2,3,4,7,8" primary="4" secondary="3,7" protocols="L3=IP (IPv4); L4=Ports; L7=HTTPS, DNS" pills="TCP|Tracked parcel with a receipt; UDP|Fast postcard, no receipt; Port 443|HTTPS, locked web; Port 80|HTTP, unlocked web; Port 53|DNS, phonebook; Port 22|SSH, admin door" banner="🏗️ Ride the elevator to Floor 4 (Transport Layer) — where Internet City puts apartment door numbers (ports) on every building so packets reach the right program!" caption="Layer 3 finds the building. Layer 4 picks the door. Layer 7 is the program that answers." %}
+  </section>
+
+  <section id="anatomy">
+    <h2 class="tilt"><span aria-hidden="true">🔢 </span>The building address and the door</h2>
+    <p>Two numbers, two jobs. The address gets the packet to the right building. The door number gets it to the right room inside.</p>
+
+    <div class="addr-card">
+      <p class="addr-line" aria-label="The address 192.168.1.25 with port 443">
+        <span class="addr-ip">192.168.1.25</span><span class="addr-colon" aria-hidden="true">:</span><span class="addr-port">443</span>
+      </p>
+      <div class="addr-legend">
+        <p class="addr-key addr-key-ip"><span aria-hidden="true">🏢 </span><strong>Building IP</strong><br><span class="addr-key-note">Layer 3 · your street address from Lesson 2.3</span></p>
+        <p class="addr-key addr-key-port"><span aria-hidden="true">🚪 </span><strong>Apartment Door</strong><br><span class="addr-key-note">Layer 4 · the port that reaches one program</span></p>
+      </div>
+    </div>
+
+    <div class="delivery">
+      <p class="delivery-kicker"><span aria-hidden="true">📦 </span>Two ways to deliver</p>
+      <div class="delivery-grid">
+        <p class="delivery-item delivery-tcp"><strong>📦 TCP</strong><br>The signed receipt. Every parcel is checked, re-sent if missing, and put back in order. Web pages and email use it.</p>
+        <p class="delivery-item delivery-udp"><strong>📮 UDP</strong><br>The fast postcard. No receipt, no re-send. The phonebook and games use it because speed matters more than a perfect copy.</p>
+      </div>
+    </div>
+
+    <h3 class="doors-title"><span aria-hidden="true">🚪 </span>The four core CFSO doors</h3>
+    <p class="doors-intro">Tap a door to peek at what lives behind it. Tapping here opens nothing on the real internet.</p>
+
+    <div class="doors-grid">
+      <button type="button" class="door-card door-safe" data-door="443" aria-expanded="false">
+        <span class="door-num">443</span>
+        <span class="door-name">HTTPS</span>
+        <span class="door-tag">Locked web door ✅</span>
+        <span class="door-more" hidden>The encrypted web door. A padlock in the address bar means this door is doing its job. Almost every safe website you visit uses it.</span>
+      </button>
+      <button type="button" class="door-card door-warn" data-door="80" aria-expanded="false">
+        <span class="door-num">80</span>
+        <span class="door-name">HTTP</span>
+        <span class="door-tag">Unlocked web door ⚠️</span>
+        <span class="door-more" hidden>The old web door. Traffic is not encrypted, so anyone on the path can read it. Modern sites push you over to 443 instead.</span>
+      </button>
+      <button type="button" class="door-card door-info" data-door="53" aria-expanded="false">
+        <span class="door-num">53</span>
+        <span class="door-name">DNS</span>
+        <span class="door-tag">City phonebook 📖</span>
+        <span class="door-more" hidden>The name lookup door. It turns a name like cfso.online into a house number your computer can use. No address book, no websites.</span>
+      </button>
+      <button type="button" class="door-card door-admin" data-door="22" aria-expanded="false">
+        <span class="door-num">22</span>
+        <span class="door-name">SSH</span>
+        <span class="door-tag">Secret admin back door 🛠️</span>
+        <span class="door-more" hidden>The encrypted admin door. It gives a typed login on a far computer. Port 21 is the old FTP door, not this one. You meet SSH properly in Arc 4, and it stays shut until then.</span>
+      </button>
+    </div>
+
+    <p class="safety-stop" role="note"><span aria-hidden="true">🚨 </span><strong>Safety stop:</strong> we learn door numbers today. We never open a door, and we never "port-forward" one on the home router.</p>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Four steps: spot, notice, write, stop</h2>
+    <p>This is a look-and-write lesson. A parent holds the device, and you read what is already on the screen.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 4 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="look">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🔒 </span>Look at a real address bar</h3>
+        <p>Open a site you already use, or ask a parent to load <code>https://cfso.online</code>. Find the little padlock beside the name. That padlock is Door <strong>443</strong> quietly working, with TCP making sure every piece arrives.</p>
+        <p class="device-note"><span aria-hidden="true">👀 </span>Look only. Do not type a password and do not install anything. This step is about spotting a shape on the screen.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="hidden">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🙈 </span>Notice what the browser hides</h3>
+        <p>The address bar says <code>https://cfso.online</code>, not <code>https://cfso.online:443</code>. The browser already knows the default door for a secure page, so it keeps the door number quiet.</p>
+        <p class="device-note"><span aria-hidden="true">🧠 </span>That is a handy shortcut, not a secret. The door is still 443. The browser is just being tidy.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="write">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">✏️ </span>Write the four core doors</h3>
+        <p>On a sticky note or the street sketch from Lesson 2.3, write <code>443</code>, <code>80</code>, <code>53</code>, and <code>22</code>, with one word beside each: HTTPS, HTTP, DNS, SSH.</p>
+        <p class="device-note"><span aria-hidden="true">🗂️ </span>Put the note in the Family Paper Folder. A door number on paper is a fact you own. A door number you test on the internet is a knock nobody asked for.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="stop">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🛑 </span>Confirm nothing was opened</h3>
+        <p>Say these out loud with your parent: I did not open the router page, I did not add a port-forward rule, I did not run a port scanner, and I did not knock on anybody's door.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🚨 </span>An open door facing Internet City is an invitation. Strangers scan for exactly that, so today's win is a closed door and a note on paper.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Four steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Find the padlock on a secure site, notice that the browser hides the 443, write 443 HTTPS, 80 HTTP, 53 DNS, and 22 SSH on paper, and confirm that no router rule was opened or changed.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The address finds the building, the door number finds the program, and a closed door is a safe door.</p>
+    </div>
+    <noscript>
+      <p>Port 443 is the locked HTTPS web door. Layer 4, the Transport Layer, uses TCP and UDP to reach the right program. Forwarding a door on the home router lets strangers knock on devices inside the house.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You can now read a door number and say which program is behind it.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Where ports sit.</strong> A TCP or UDP header carries a source port and a destination port, 16 bits each, so the range is 0 to 65535. Ports below 1024 are the well-known ones and need admin rights to bind on most systems, which is why a normal user program cannot quietly squat on 443.</p>
+        <p><strong>The four doors worth memorising.</strong> 443 is HTTPS and 80 is HTTP; 53 is DNS over both TCP and UDP; 22 is SSH. Two more that come up early: 21 is FTP, the old unencrypted file transfer, and 587 (or 25) is SMTP for outgoing mail. If a quiz anywhere tells you 22 is FTP or 21 is SSH, the quiz is wrong, not you.</p>
+        <p><strong>TCP versus UDP in one line each.</strong> TCP opens a connection, numbers every segment, acknowledges it, and re-sends what is lost, so a missing piece cannot hide. UDP sends a datagram and forgets it, which is perfect for a DNS lookup, a video call, or a game where a late packet is worthless.</p>
+        <p><strong>Why we do not touch the router here.</strong> A port forward punches a hole from the public internet to one device inside the house. That is how home cameras, game servers, and remote-desktop boxes end up on scan lists. This lesson writes numbers on paper only; Arc 4 revisits SSH, and even then it runs on the local network or a tunnel, not a forwarded port.</p>
+        <p><strong>This lesson is read-only on purpose.</strong> No scanner, no admin page, no rule. If a child asks "can we test it", the answer is the same as the lesson's: a number on paper is enough today.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent holds the device, types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Downloading a port scanner "just to see".</strong> Fix: close the page and delete the installer. Undo: a parent uninstalls it and confirms the firewall is still on, which is the next lesson's job. Scanning other people's addresses is also not a game, and it can break the rules of the network you are on.</li>
+          <li><strong>Turning a door number into a router rule.</strong> Fix: do not open the router. Undo: nothing is saved, because the lesson never asks for a login. A forwarded port is a hole, and a hole is not a lesson.</li>
+          <li><strong>Testing port 22 because the number looks important.</strong> Fix: leave it on the paper. Undo: there is no server to enter today, so the only risk is a stranger's machine noticing the knock. Arc 4 shows a real SSH login on a machine you own.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/port/' | relative_url }}">Port</a></li>
+          <li><a href="{{ '/appendix/tcp/' | relative_url }}">TCP</a></li>
+          <li><a href="{{ '/appendix/udp/' | relative_url }}">UDP</a></li>
+          <li><a href="{{ '/appendix/https/' | relative_url }}">HTTPS</a></li>
+          <li><a href="{{ '/appendix/dns/' | relative_url }}">DNS</a></li>
+          <li><a href="{{ '/appendix/ssh/' | relative_url }}">SSH</a></li>
+          <li><a href="{{ '/appendix/packet/' | relative_url }}">Packet</a></li>
+          <li><a href="{{ '/appendix/layer-8/' | relative_url }}">Layer 8</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/side-quests/port-game/' | relative_url }}">Side quest: Doorbell Dash</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="side-quest" class="quest-portal">
+    <p class="quest-portal-kicker">🎮 Optional side quest</p>
+    <h2 class="tilt">Doorbell Dash</h2>
+    <p>Step into the lobby of Internet City Apartments and route knocking packets to the right door numbers. Study the nine doors, then play Rookie or Pro. Earn the <strong>Doorbell Boss</strong> sticker.</p>
+    <p class="quest-portal-meta"><span aria-hidden="true">🧩 </span>Optional sticker · does not block Cadet rank · 100% offline in your browser</p>
+    <p><a class="button" href="{{ '/side-quests/port-game/' | relative_url }}">Play Doorbell Dash</a></p>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a2-05-doorman/' | relative_url }}">Next lesson: The Doorman's List</a></p>
+</article>
+<script src="{{ '/assets/js/arc2-core.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/doors.js' | relative_url }}"></script>

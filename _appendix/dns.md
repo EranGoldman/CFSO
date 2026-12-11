@@ -10,3 +10,7 @@ used_in:
   - label: "The Phone Book"
     path: "/lessons/a2-09-phone-book/"
 ---
+  - label: "Apartment Doors"
+    path: "/lessons/a2-04-apartment-doors/"
+  - label: "Doorbell Dash"
+    path: "/side-quests/port-game/"

@@ -8,3 +8,7 @@ used_in:
   - label: "Welcome to Internet City"
     path: "/lessons/a2-01-post-office/"
 ---
+  - label: "Apartment Doors"
+    path: "/lessons/a2-04-apartment-doors/"
+  - label: "Doorbell Dash"
+    path: "/side-quests/port-game/"

@@ -8,7 +8,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} lessons" href="{{ '/feed/lessons.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/mascot.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" %}
+  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" %}
   <link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "passport" %}
@@ -23,7 +23,7 @@
   {% if page.layout == "passbolt" %}
   <link rel="stylesheet" href="{{ '/assets/css/passbolt.css' | relative_url }}">
   {% endif %}
-  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" %}
+  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" %}
   <link rel="stylesheet" href="{{ '/assets/css/keys.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "updates" %}
@@ -95,7 +95,13 @@
   {% if page.layout == "street" %}
   <link rel="stylesheet" href="{{ '/assets/css/street.css' | relative_url }}">
   {% endif %}
-  {% if page.layout == "city" or page.layout == "house" or page.layout == "street" or page.arc == 2 %}
+  {% if page.layout == "doors" %}
+  <link rel="stylesheet" href="{{ '/assets/css/doors.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "portgame" %}
+  <link rel="stylesheet" href="{{ '/assets/css/portgame.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" or page.arc == 2 %}
   <link rel="stylesheet" href="{{ '/assets/css/arc2-strip.css' | relative_url }}">
   {% endif %}
   {% if page.permalink == "/404.html" or page.permalink == "/cert/" or page.url == "/cert/" %}

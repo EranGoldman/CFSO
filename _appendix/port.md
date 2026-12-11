@@ -12,3 +12,5 @@ used_in:
   - label: "Apartment Doors"
     path: "/lessons/a2-04-apartment-doors/"
 ---
+  - label: "Doorbell Dash"
+    path: "/side-quests/port-game/"

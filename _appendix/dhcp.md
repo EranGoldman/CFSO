@@ -8,3 +8,5 @@ used_in:
   - label: "The Doorman's List"
     path: "/lessons/a2-05-doorman/"
 ---
+  - label: "Doorbell Dash"
+    path: "/side-quests/port-game/"

@@ -8,3 +8,7 @@ used_in:
   - label: "A Key That Is Not a Password"
     path: "/lessons/a4-04-ssh-key/"
 ---
+  - label: "Apartment Doors"
+    path: "/lessons/a2-04-apartment-doors/"
+  - label: "Doorbell Dash"
+    path: "/side-quests/port-game/"
