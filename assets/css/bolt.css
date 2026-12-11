@@ -1,0 +1,112 @@
+/* Lesson 5 and Pocket Bolt extras. Step cards live in keys.css. */
+
+.compare-row {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.compare-card {
+  padding: 0.75rem 0.85rem;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.compare-card h3 {
+  margin: 0.15rem 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+}
+
+.compare-yes {
+  background: #e8ffe9;
+}
+
+.compare-no {
+  background: #fff4e8;
+}
+
+.compare-kicker {
+  margin: 0;
+  font-weight: 800;
+}
+
+.paper-stop {
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.75rem;
+  background: #fffbe6;
+  border-left: 6px solid #ffe066;
+  border-radius: 12px;
+}
+
+.supply-check {
+  padding: 0.7rem 0.8rem;
+  background: #f0f7ff;
+  border-radius: 14px;
+}
+
+.app-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.app-row {
+  padding: 0.85rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 18px;
+}
+
+.app-row.is-pick {
+  background: #fff8d6;
+  box-shadow: 4px 4px 0 #ffe066;
+}
+
+.app-row h3 {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+}
+
+.app-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: #eef5ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.fine-print {
+  font-size: 1rem;
+}
+
+.track-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0.8rem;
+}
+
+.track-tab {
+  padding: 0.55rem 0.75rem;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b263b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track-tab[aria-selected="true"] {
+  background: #ffe066;
+}
+
+@media (min-width: 800px) {
+  .compare-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

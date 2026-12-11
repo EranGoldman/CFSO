@@ -11,6 +11,8 @@ used_in:
     path: "/lessons/a1-03-family-vault/"
   - label: "Three Keys Move In"
     path: "/lessons/a1-04-three-keys/"
+  - label: "Pocket Bolt"
+    path: "/side-quests/mobile-mfa-app/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
   - label: "The Break-Glass Envelope"

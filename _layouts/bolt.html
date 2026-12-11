@@ -1,0 +1,183 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-bolt"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">📱 </span>Kid's phone</li>
+      <li><span aria-hidden="true">🤝 </span>Parent co-pilot required</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">📝 </span>Paper + pen for recovery codes</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="One pocket holds the keys. A different pocket holds the bolt." %}
+    {% capture goal_html %}
+    <p>Install an {% include term.html t="authenticator app" %} on your phone and protect 2–3 of your accounts with a 30-second second lock—with paper recovery codes safe with a parent!</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Your password {% include term.html t="vault" %} holds your keys. A separate authenticator app on your phone is the deadbolt. Keeping them in two different pockets means a thief who steals one still can't open the door!</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Lesson 5 is done, or a parent already knows what a second lock is. Use the phone the kid already has. The app download is EUR 0. Do not type a card. Do not photograph a setup code.</p>
+  </header>
+
+  <section id="apps">
+    <h2 class="tilt"><span aria-hidden="true">📲 </span>Pick one app</h2>
+    <p class="supply-check"><strong>Supply-chain check:</strong> download only from the official Apple App Store or Google Play Store, and read the developer name before you tap install.</p>
+    <div class="app-list">
+      <article class="app-row" data-app="2fas">
+        <h3>2FAS <span class="app-tag">Recommended for kids · iPhone and Android</span></h3>
+        <p>Free and open source. The App Store listing says it works offline and needs no account. A parent may turn on an optional backup. On iPhone, the store notes an iCloud backup, and a password on that backup is optional. Turn the password on.</p>
+        <p class="fine-print">App Store seller: Two Factor Authentication Service, Inc. Google Play developer: 2FAS. App name: 2FA Authenticator (2FAS). Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+        <button type="button" class="button app-pick" aria-pressed="false">We'll use 2FAS</button>
+      </article>
+      <article class="app-row" data-app="ente">
+        <h3>Ente Auth <span class="app-tag">iPhone, Android, and desktop</span></h3>
+        <p>Free and open source. Ente's help says the codes can stay on one device with no account, or sync with end-to-end encryption. Ente says the cryptography was audited. The App Store age rating is 16+, so a parent installs it.</p>
+        <p class="fine-print">Developer: Ente Technologies, Inc. on the App Store and on Google Play. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+        <button type="button" class="button app-pick" aria-pressed="false">We'll use Ente Auth</button>
+      </article>
+      <article class="app-row" data-app="aegis">
+        <h3>Aegis Authenticator <span class="app-tag">Android only</span></h3>
+        <p>Free and open source. The Play listing says tokens sit in a vault, and a password encrypts that vault. A parent sets that password, then exports an encrypted backup file. There is also a plain export. Do not pick the plain one.</p>
+        <p class="fine-print">Google Play developer: Beem Development. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+        <button type="button" class="button app-pick" aria-pressed="false">We'll use Aegis</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="tracks">
+    <h2 class="tilt"><span aria-hidden="true">🛤️ </span>Choose your mission track</h2>
+    <div class="track-switch" role="tablist" aria-label="Mission track">
+      <button type="button" class="track-tab" id="tab-a" role="tab" aria-selected="true" aria-controls="track-a">Track A · Lock accounts already in the vault</button>
+      <button type="button" class="track-tab" id="tab-b" role="tab" aria-selected="false" aria-controls="track-b">Track B · Move new accounts in, then lock them</button>
+    </div>
+
+    <div class="track-panel" id="track-a" role="tabpanel" aria-labelledby="tab-a">
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3>Pick 2 or 3 kid accounts</h3>
+        <p>Open the kid {% include term.html t="vault" %} from Lesson 4. Pick games, coding, a library app, or a hobby. Skip a site that has no authenticator-app choice.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3>Choose the app, not a text</h3>
+        <p>On that site's own security page, turn on {% include term.html t="two-factor authentication" %}. Choose the authenticator app. Do not choose {% include term.html t="SMS" %} if the app is offered. Button names differ. Follow the site's page.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3>Scan and confirm</h3>
+        <p>A parent scans the setup QR code in the new app. Type the first 6-digit code the app shows. Sites call this a {% include term.html t="TOTP" %} code. It changes about every 30 seconds.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3>Safety stop</h3>
+        <p class="paper-stop"><strong>Write the backup codes on paper with a parent. Never screenshot them.</strong> Tuck the paper into the {% include term.html t="break-glass envelope" %}.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3>Prove it</h3>
+        <p>Log out. Log back in once with the vault password plus the 6-digit code from the phone.</p>
+      </article>
+    </div>
+
+    <div class="track-panel" id="track-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3>Pick 2 new everyday accounts</h3>
+        <p>Kid or non-critical only. Not a parent's bank, main email, or phone account. They are not in the vault yet.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3>New passphrase, then test it</h3>
+        <p>A parent makes a new {% include term.html t="passphrase" %} in the vault for each one. Log out and log in to prove the new password works before you add the second lock.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3>Add the app lock and the paper</h3>
+        <p>Turn on authenticator-app {% include term.html t="two-factor authentication" %} right away. Scan the QR code. Write the {% include term.html t="recovery code" %} list on paper with a parent. No photo.</p>
+      </article>
+      <article class="step-card">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3>Prove both locks</h3>
+        <p>Log out and sign back in with the password and the 6-digit code. In the vault entry, a parent adds a short note: 🔒 MFA On. That note is a reminder, not a secret.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="step-card" id="app-lock">
+    <h2 class="tilt">Lock the app itself</h2>
+    <p>A parent does both of these in the app you picked. The exact menu is inside that app.</p>
+    <div class="door-row">
+      <button type="button" class="door" data-lock="pin" aria-pressed="false"><span aria-hidden="true">🔐 </span>PIN or face/finger lock is on</button>
+      <button type="button" class="door" data-lock="backup" aria-pressed="false"><span aria-hidden="true">💾 </span>Encrypted backup is saved with a parent</button>
+    </div>
+    <p class="paper-stop"><strong>Never screenshot a setup QR code or a recovery code.</strong> Photo galleries often back up to the cloud by themselves.</p>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>{% include term.html t="co-pilot" %} rule: you install the app, you scan the code, and you keep the paper. The authenticator app stays separate from the password manager. If one pocket is lost, the other lock still holds. That is defense in depth.</p>
+        <p>2FAS needs no account. Ente Auth can stay on one phone with no account, or sync if you choose an account and keep its recovery key. Aegis is Android only. Its vault password is also the export password.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The 6-digit code says invalid.</strong> Fix: a parent sets the phone date and time to automatic. These codes follow the clock. Undo: wait for the next code and try once more. Do not guess a pile of codes.</li>
+          <li><strong>The account only offers a text, or no second lock at all.</strong> Fix: skip it, or write "text only" on the paper list. Undo: do not force a lock the site does not have.</li>
+          <li><strong>The codes were photographed.</strong> Fix: delete the photo and the cloud copy. Undo: turn the second lock off and on so the site prints new codes, then write those on paper.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">⭐ </span>Sticker check</h2>
+    <p>One question. Pass it and the pocket sticker unlocks. It does not change Cadet rank.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Unlock the sticker</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Pocket Bolt sticker</p>
+      <p>Optional sticker. It does not block Cadet rank.</p>
+    </div>
+    <noscript>
+      <p>Recovery codes go on paper with a parent. They do not go in a screenshot.</p>
+    </noscript>
+  </section>
+
+  <section id="finish">
+    <p class="button-row">
+      <a class="button" href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Back to The Second Lock</a>
+      <a class="button" href="{{ '/lessons/a1-06-passkeys/' | relative_url }}">Next lesson: Tap Instead of Type</a>
+    </p>
+  </section>
+</article>
+<script src="{{ '/assets/js/bolt.js' | relative_url }}"></script>

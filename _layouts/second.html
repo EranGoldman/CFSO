@@ -1,0 +1,169 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-second"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🔒 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A stolen password should not be enough to open the front door." %}
+    {% capture goal_html %}
+    <p>By the end, one important account has a second lock, and the recovery codes are on paper with a parent.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>The password is the door key. The second lock is a bolt only your pocket can open. A text message is a bolt that someone else can sometimes steal.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Three Keys Move In is done. A parent has a phone. You will turn on one second lock, not every account in the house.</p>
+  </header>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣 </span>Six small moves</h2>
+
+    <article class="step-card" data-step="name">
+      <p class="step-num" aria-hidden="true">1</p>
+      <h3>Name the second lock</h3>
+      <p>{% include term.html t="two-factor authentication" %} is a second lock. After the password, the site asks for another proof.</p>
+      <button type="button" class="button step-done" aria-pressed="false">I can say it</button>
+    </article>
+
+    <article class="step-card" data-step="app">
+      <p class="step-num" aria-hidden="true">2</p>
+      <h3>Meet the authenticator app</h3>
+      <p>An {% include term.html t="authenticator app" %} shows a short code that changes. A parent installs it from the official store. This page does not name the taps inside that store.</p>
+      <button type="button" class="button step-done" aria-pressed="false">A parent will install it</button>
+    </article>
+
+    <article class="step-card" data-step="compare">
+      <p class="step-num" aria-hidden="true">3</p>
+      <h3>Pick the stronger bolt</h3>
+      <div class="compare-row">
+        <div class="compare-card compare-yes">
+          <p class="compare-kicker"><span aria-hidden="true">✅ </span>Best</p>
+          <h3>Authenticator app</h3>
+          <p>The code stays on a phone a parent holds.</p>
+        </div>
+        <div class="compare-card compare-no">
+          <p class="compare-kicker"><span aria-hidden="true">⚠️ </span>Can be stolen</p>
+          <h3>{% include term.html t="SMS" %} text code</h3>
+          <p>A text message can be redirected. Use it only if the site has no app choice.</p>
+        </div>
+      </div>
+      <button type="button" class="button step-done" aria-pressed="false">App first, text last</button>
+    </article>
+
+    <article class="step-card" data-step="one">
+      <p class="step-num" aria-hidden="true">4</p>
+      <h3>Turn on one lock</h3>
+      <p>A parent turns on the second lock for the vault, or for the parent's email. Follow that site's own security page. This lesson does not invent the clicks.</p>
+      <button type="button" class="button step-done" aria-pressed="false">One lock is on</button>
+    </article>
+
+    <article class="step-card" data-step="paper">
+      <p class="step-num" aria-hidden="true">5</p>
+      <h3>Paper before you close the page</h3>
+      <p class="paper-stop"><strong>Write recovery codes on paper with a parent BEFORE closing the page!</strong></p>
+      <p>A {% include term.html t="recovery code" %} is a backup code if the phone is lost. Write them by hand or print them. No photo. Leave the paper with a parent.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The paper is in a parent's hands</button>
+    </article>
+
+    <article class="step-card" data-step="check">
+      <p class="step-num" aria-hidden="true">6</p>
+      <h3>Checkpoint</h3>
+      <p>The account asks for the second lock, and a parent is holding the paper codes.</p>
+      <button type="button" class="button step-done" aria-pressed="false">We checked both</button>
+    </article>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Why is an authenticator app better than a text message? One tap. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Unlock the Cadet check</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A parent still turns on the real lock. Ticking a box is not that job.</p>
+    </div>
+    <noscript>
+      <p>A text message can be redirected. The app's code stays on a device a parent holds.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You approve the authenticator app from the official store. You keep the printed codes. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+        <p>Turn on one account today. The optional phone quest can add more kid accounts later.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The second lock is on, and the recovery codes were thrown away.</strong> Fix: if the account still shows the codes, write them now. Undo: a parent uses that account's own recovery page while still logged in.</li>
+          <li><strong>Someone photographed the codes.</strong> Fix: delete the photo, including the cloud copy a parent can reach. Undo: a parent turns the second lock off and on again so the site makes new codes, then writes those on paper.</li>
+          <li><strong>The only choice was a text message.</strong> Fix: use it for this one account and say so out loud. Undo: when the site adds an app choice, switch to the app and write new paper codes.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Recovery codes wait for the envelope lesson. Do not photograph them.</p>
+        <ul>
+          <li><a href="{{ '/appendix/two-factor-authentication/' | relative_url }}">Two-factor authentication</a></li>
+          <li><a href="{{ '/appendix/authenticator-app/' | relative_url }}">Authenticator app</a></li>
+          <li><a href="{{ '/appendix/recovery-code/' | relative_url }}">Recovery code</a></li>
+          <li><a href="{{ '/appendix/sms/' | relative_url }}">SMS</a></li>
+          <li><a href="{{ '/side-quests/mobile-mfa-app/' | relative_url }}">Pocket Bolt side quest</a></li>
+          <li><a href="{{ '/lessons/a1-06-passkeys/' | relative_url }}">Next: Tap Instead of Type</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <aside class="quest-callout" id="side-quest">
+    <p class="quest-kicker">Optional sticker · Does not block Cadet rank</p>
+    <h2 class="tilt">🔐 Optional Side Quest: Pocket Bolt!</h2>
+    <p>Install an authenticator app on your phone and add a second lock to your vault accounts—or move new accounts in and lock them too!</p>
+    <p><a class="button" href="{{ '/side-quests/mobile-mfa-app/' | relative_url }}">Open Pocket Bolt</a></p>
+  </aside>
+
+  <p><a class="button" href="{{ '/lessons/a1-06-passkeys/' | relative_url }}">Next lesson: Tap Instead of Type</a></p>
+</article>
+<script src="{{ '/assets/js/second.js' | relative_url }}"></script>

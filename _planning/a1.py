@@ -113,6 +113,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/second.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-05-second-lock",
     title="The Second Lock",

@@ -13,6 +13,10 @@ used_in:
     path: "/lessons/a1-04-three-keys/"
   - label: "Pocket Keyring"
     path: "/side-quests/mobile-vault-app/"
+  - label: "The Second Lock"
+    path: "/lessons/a1-05-second-lock/"
+  - label: "Pocket Bolt"
+    path: "/side-quests/mobile-mfa-app/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
 ---
