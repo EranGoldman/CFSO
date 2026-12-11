@@ -5,6 +5,8 @@ definition: "An apartment door on a house number. Different programs listen on d
 analogy: "An apartment door."
 wikipedia: "https://en.wikipedia.org/wiki/Port_(computer_networking)"
 used_in:
+  - label: "Build a Local Vault with Passbolt & Docker"
+    path: "/side-quests/passbolt-docker/"
   - label: "Apartment Doors"
     path: "/lessons/a2-04-apartment-doors/"
 ---

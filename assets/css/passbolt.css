@@ -1,0 +1,65 @@
+/* Side quest extras. Shared type lives in passport.css. */
+
+.goal-card,
+.safety-stop {
+  margin-top: 0.8rem;
+  padding: 1rem;
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #ffd0e4;
+}
+
+.safety-stop {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+  box-shadow: 6px 6px 0 #ffd0e4;
+}
+
+.passport pre {
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.cmd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin: 0.6rem 0 1rem;
+}
+
+.cmd pre {
+  flex: 1 1 16rem;
+  margin: 0;
+  padding: 0.8rem;
+  background: #1c1233;
+  color: #fffdf8;
+  border-radius: 16px;
+  overflow-x: auto;
+}
+
+.cmd code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.sticker {
+  display: inline-block;
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.8rem;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .cmd .copy {
+    width: 100%;
+  }
+}

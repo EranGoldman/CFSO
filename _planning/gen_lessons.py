@@ -110,7 +110,7 @@ def main():
             if '"' in path or '"' in label:
                 raise SystemExit(f'double quote in link {lesson["slug"]}')
         # Hand-built interactive lessons. Do not overwrite them from the draft.
-        if lesson["slug"] == "a1-01-passport" or lesson["slug"] == "a1-02-passwords":
+        if lesson["slug"] in ("a1-01-passport", "a1-02-passwords", "a1-03-family-vault"):
             continue
         render(lesson)
     print(f"wrote {len(LESSONS)} lessons")

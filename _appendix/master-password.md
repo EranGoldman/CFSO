@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Password_manager"
 used_in:
   - label: "The Family Vault"
     path: "/lessons/a1-03-family-vault/"
+  - label: "Build a Local Vault with Passbolt & Docker"
+    path: "/side-quests/passbolt-docker/"
 ---

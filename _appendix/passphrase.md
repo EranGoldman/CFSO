@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/Passphrase"
 used_in:
   - label: "Passwords That Don't Suck"
     path: "/lessons/a1-02-passwords/"
+  - label: "The Family Vault"
+    path: "/lessons/a1-03-family-vault/"
 ---

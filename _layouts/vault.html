@@ -1,0 +1,168 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-vault"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>{{ page.cost | escape }}</li>
+      <li><span aria-hidden="true">🔐 </span>Rank: {{ page.rank }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="3"
+      aria-valuenow="0"
+      aria-valuetext="0 of 3 steps done">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 3 done. Next: the family rule.</p>
+    {% include mascot.html text="Remember one great passphrase—let the vault guard and remember all the rest!" %}
+    <section class="goal-card" id="goal">
+      <h2 class="tilt">Goal</h2>
+      <p>By the end, a parent-owned {% include term.html t="vault" %} opens, and you are not the only person who can open it.</p>
+      <p>A {% include term.html t="password manager" %} is a key ring. One {% include term.html t="master password" %} opens the ring. A parent keeps that key, and a paper copy waits in the {% include term.html t="break-glass envelope" %}.</p>
+    </section>
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Finish Passwords That Don't Suck. A parent is in the room. Use a phone or computer the family already owns.</p>
+  </header>
+
+  <section id="rules">
+    <h2 class="tilt"><span aria-hidden="true">🔐 </span>The family rule</h2>
+    <article class="rule-card" data-rule="own">
+      <p class="rule-icon" aria-hidden="true">👨‍👩‍👧</p>
+      <h3>A parent owns the vault.</h3>
+      <p>It is never a kid-only account. The master password is one strong {% include term.html t="passphrase" %} from Lesson 2. A parent can say it. You do not type it on this page.</p>
+      <button type="button" class="button rule-accept" aria-pressed="false">Got it?</button>
+    </article>
+  </section>
+
+  <section id="choices">
+    <h2 class="tilt"><span aria-hidden="true">💶 </span>Three ways to keep the ring</h2>
+    <p>EUR 0 comes first. Paid plans are priced in US dollars on the vendor sites. Taxes can add more. Confirm the live price before a parent types a card. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <div class="option-row">
+      <article class="vault-option" id="opt-free" data-option="free">
+        <p class="option-tag">Best first choice</p>
+        <h3>Bitwarden</h3>
+        <p>Free and open source. A parent makes the account.</p>
+        <ul>
+          <li><strong>Free.</strong> $0. One person, unlimited devices. A free share with one other person exists.</li>
+          <li><strong>Premium.</strong> $1.65 a month, billed once a year at $19.80.</li>
+          <li><strong>Families.</strong> $3.99 a month, billed once a year at $47.88, for up to 6 people.</li>
+        </ul>
+      </article>
+      <article class="vault-option" id="opt-easy" data-option="easy">
+        <p class="option-tag">Easiest way back in</p>
+        <h3>1Password</h3>
+        <p>No free plan. A 14-day trial exists. Each account has a Secret Key and a printable Emergency Kit.</p>
+        <ul>
+          <li><strong>Individual.</strong> Regular price $3.99 a month. New customers on 1Password.com can pay $2.99 a month for the first year. Billed yearly. 12 × $3.99 is $47.88.</li>
+          <li><strong>Families.</strong> Regular price $5.99 a month. The first-year offer is $4.49 a month, for up to 5 people. 12 × $5.99 is $71.88.</li>
+          <li>Extra people cost more. The pricing page does not list that amount. A parent checks it there.</li>
+        </ul>
+      </article>
+      <article class="vault-option" id="opt-lab" data-option="lab">
+        <p class="option-tag">Practice lab</p>
+        <h3>Passbolt CE</h3>
+        <p>Software price $0. You run it on a computer you already own. The license is AGPL version 3.</p>
+        <ul>
+          <li>Good for a hands-on lab. Not the day-1 family vault on one laptop.</li>
+          <li>It stops when that computer sleeps.</li>
+          <li>A parent must back up the database and the recovery kit. Lose the kit and the lab secrets stay locked.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fine-print">Prices were read on 11 Dec 2026 from Bitwarden's pricing page and 1Password's personal pricing page. App stores can charge a different price. Confirm the current price on the vendor site.</p>
+    <button type="button" class="button rule-accept" data-rule="choices" aria-pressed="false">I can see the three choices</button>
+
+    <div class="helper" id="vault-helper">
+      <h3>Which vault fits your family?</h3>
+      <p>Optional. Two clicks. This does not open an account.</p>
+      <div class="pick-row" role="group" aria-label="Pick what matters most">
+        <button type="button" class="button pick" data-pick="free">$0 budget</button>
+        <button type="button" class="button pick" data-pick="easy">Easiest family recovery</button>
+        <button type="button" class="button pick" data-pick="lab">I want a local tech lab</button>
+      </div>
+      <p id="pick-note" aria-live="polite">Tap a priority. The matching card lights up.</p>
+    </div>
+  </section>
+
+  <aside class="quest-callout" id="side-quest">
+    <p class="quest-kicker">Optional sticker · Does not block Cadet rank</p>
+    <h2 class="tilt">Want a local lab?</h2>
+    <p>Passbolt on this computer is practice. It does not replace the family vault. Store fake passwords there.</p>
+    <p><a class="button" href="{{ '/side-quests/passbolt-docker/' | relative_url }}">Build a local vault with Passbolt</a></p>
+  </aside>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A parent still has to open the real vault. Ticking a box is not that job.</p>
+    </div>
+    <noscript>
+      <p>A parent must know the master password. A laptop with no backup must not be the only copy of the family vault.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">For a parent</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You create the account. You type the master password. You put a paper copy in the envelope. Your child does not leave as the only owner. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys.</p>
+        <p>Start on Bitwarden's free plan unless you have already chosen another vault. Do not type a card from this page. If you pick 1Password, print the Emergency Kit and name a second family organizer, because an organizer cannot recover their own account.</p>
+        <p>Do not make the Passbolt laptop lab the only family vault. The next lesson is where three real logins move in, and you type every secret.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The child walks away as the only person who knows the master password.</strong> Fix: a parent sets a new one they know. Undo: a parent follows that vault's own recovery steps on the official site.</li>
+          <li><strong>The only copy of a self-hosted vault sits on a laptop with no backup.</strong> Fix: use Bitwarden or 1Password for the real family logins, or back up the database and the recovery kit first. Undo: if the laptop is already dead and the kit is gone, those unshared secrets stay locked.</li>
+          <li><strong>A card gets typed to upgrade before anyone reads the price.</strong> Fix: stop. Undo: a parent cancels on the vendor's own billing page.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard. Prices live on the vendor sites.</p>
+        <ul>
+          <li><a href="{{ '/appendix/password-manager/' | relative_url }}">Password manager</a></li>
+          <li><a href="{{ '/appendix/vault/' | relative_url }}">Vault</a></li>
+          <li><a href="{{ '/appendix/master-password/' | relative_url }}">Master password</a></li>
+          <li><a href="https://bitwarden.com/pricing/">Bitwarden pricing</a></li>
+          <li><a href="https://1password.com/pricing/personal">1Password personal pricing</a></li>
+          <li><a href="{{ '/side-quests/passbolt-docker/' | relative_url }}">Passbolt lab</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="finish" class="finish-card">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+    {% include progress.html %}
+    <p><a class="button" href="{{ '/lessons/a1-04-three-keys/' | relative_url }}">Next lesson: Three Keys Move In</a></p>
+  </section>
+</article>
+<script src="{{ '/assets/js/vault.js' | relative_url }}"></script>

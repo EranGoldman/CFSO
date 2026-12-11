@@ -7,6 +7,10 @@ wikipedia: "https://en.wikipedia.org/wiki/Disaster_recovery"
 used_in:
   - label: "Your CFSO Passport"
     path: "/lessons/a1-01-passport/"
+  - label: "The Family Vault"
+    path: "/lessons/a1-03-family-vault/"
+  - label: "Build a Local Vault with Passbolt & Docker"
+    path: "/side-quests/passbolt-docker/"
   - label: "The Break-Glass Envelope"
     path: "/lessons/a1-13-envelope/"
 ---

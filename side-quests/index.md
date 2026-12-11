@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Side quests"
-description: "Optional lessons: check an old computer, install Linux with Ventoy, or publish a practice blog."
+description: "Optional lessons: check an old computer, install Linux with Ventoy, publish a practice blog, or try a local vault lab."
 permalink: /side-quests/
 ---
 
-<p>These six quests sit beside the six arcs. They are not a seventh arc. They use your hands. A parent is the co-pilot, because a wrong click can erase a disk. Do them when a lesson about an old computer sends you here. The points are stickers. They do not change the Officer and Chief lines on the main path.</p>
+<p>These quests sit beside the six arcs. They are not a seventh arc. They use your hands. A parent is the co-pilot, because a wrong click can erase a disk. Do them when a lesson sends you here. The points are stickers. They do not change the Officer and Chief lines on the main path.</p>
 
 {% assign quests = site.lessons | where: "side_quest", true | sort: "number" %}
 <div class="card-grid">

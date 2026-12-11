@@ -11,6 +11,6 @@ used_in:
     path: "/lessons/a1-03-family-vault/"
 ---
 
-The lessons use Bitwarden as the example because a free vault exists and the app is open source. VERIFY the free plan before a family relies on sharing. If sharing is not free, a parent picks another free manager. Do not invent a family plan.
+Bitwarden's own pricing page, checked 2026-12-11, still shows a free plan at $0 with unlimited devices, plus a way to share with one other person. Paid family plans cost money. Confirm the live price before a parent types a card.
 
-Last checked: 2026-12-09. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.
+Last checked: 2026-12-11. Wikipedia is the grown-up link. Tool steps still have to match the project's own page.

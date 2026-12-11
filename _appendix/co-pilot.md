@@ -7,6 +7,10 @@ wikipedia: "https://en.wikipedia.org/wiki/Parental_controls"
 used_in:
   - label: "Your CFSO Passport"
     path: "/lessons/a1-01-passport/"
+  - label: "The Family Vault"
+    path: "/lessons/a1-03-family-vault/"
+  - label: "Build a Local Vault with Passbolt & Docker"
+    path: "/side-quests/passbolt-docker/"
 ---
 
 This is a CFSO word. Do not open an aircraft co-pilot article. Parental controls are a nearby idea, not the same job.

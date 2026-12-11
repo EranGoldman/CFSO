@@ -1,0 +1,159 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-passbolt"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">🐳 </span>Docker Desktop or Engine</li>
+      <li><span aria-hidden="true">💻 </span>Terminal</li>
+      <li><span aria-hidden="true">🌐 </span>Passbolt browser add-on</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>{{ page.cost | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="3"
+      aria-valuenow="0"
+      aria-valuetext="0 of 3 steps done">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 3 done. Next: read the safety stop.</p>
+    {% include mascot.html text="This is a practice lab. Fake secrets only!" %}
+  </header>
+
+  <section class="safety-stop" id="safety">
+    <h2 class="tilt">Safety stop</h2>
+    <p><strong>Practice lab only.</strong> Store fake test passwords here. Never move real family logins into a laptop Docker lab without backups.</p>
+    <p>A parent is the {% include term.html t="co-pilot" %}. Passbolt's Docker page says this install is for people who already know {% include term.html t="Docker" %}. If that is not your parent yet, go back to the family {% include term.html t="vault" %} and use Bitwarden.</p>
+    <button type="button" class="button" id="safety-ok" aria-pressed="false">A parent is here</button>
+  </section>
+
+  <section class="goal-card" id="goal">
+    <h2 class="tilt">Goal</h2>
+    <p>By the end, a parent has started Passbolt, saved the recovery kit on paper, added one fake secret, and stopped the lab.</p>
+    <p>Where it runs, cheapest first: an old computer the family already owns (EUR 0). A Pi is not this quest. A free or paid online server is not this quest. Do not put this lab on the public internet.</p>
+    <p>Does this computer fit? Passbolt's Docker page does not list a memory number. It asks for Docker, and on Linux a user who can run Docker without sudo. It also asks for email sending (SMTP) and a correct clock (NTP). A sleeping laptop stops the lab.</p>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🪜 </span>Parent runs these</h2>
+    <p>Commands are copied from Passbolt's Docker install page and Docker's own <code>compose down</code> page. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>. A parent pastes them. You read them.</p>
+
+    <h3>Step 1. Download and check the fingerprint</h3>
+    <p>A {% include term.html t="checksum" %} is a fingerprint of the file. If the check does not say <code>OK</code>, stop. Do not start the lab.</p>
+    <div class="cmd">
+      <pre><code>curl -LO https://download.passbolt.com/ce/docker/docker-compose-ce.yaml
+curl -LO https://github.com/passbolt/passbolt_docker/releases/latest/download/docker-compose-ce-SHA512SUM.txt
+sha512sum -c docker-compose-ce-SHA512SUM.txt</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+    <p>You want this line: <code>docker-compose-ce.yaml: OK</code></p>
+    <button type="button" class="button" id="checksum-ok" aria-pressed="false">The check said OK</button>
+
+    <h3>Step 2. Look before you start</h3>
+    <p><code>APP_FULL_BASE_URL</code> is the lab's address. The example uses <code>https://passbolt.local</code> and a homemade lock (a self-signed certificate). Leave that address for this lab. Do not point it at a real family name or the public internet.</p>
+    <p>The file says <code>latest</code> for the app image. Passbolt says to change that to a version tag from their install page. The word latest in the checksum download is a different link. It is how they publish the fingerprint file. It is not the image tag.</p>
+    <p>The example file also has a sample database password. It is for this lab file only. Do not reuse it on a real account. Do not type a real mailbox password into the file. The register command below prints a setup link, so this lab can continue even when email is not set up.</p>
+    <p>If the browser says it cannot find <code>passbolt.local</code>, Passbolt's Docker repository says a parent adds this line to the computer's hosts file:</p>
+    <div class="cmd">
+      <pre><code>127.0.0.1 passbolt.local</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+
+    <h3>Step 3. Start the boxes</h3>
+    <div class="cmd">
+      <pre><code>docker compose -f docker-compose-ce.yaml up -d</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+
+    <h3>Step 4. Create the first admin</h3>
+    <p><code>parent@local.test</code> is a pretend address. It is not a real mailbox. <code>Parent</code> and <code>CFSO</code> are pretend names.</p>
+    <div class="cmd">
+      <pre><code>docker compose -f docker-compose-ce.yaml \
+exec passbolt su -m -c "/usr/share/php/passbolt/bin/cake \
+  passbolt register_user \
+    -u parent@local.test \
+    -f Parent \
+    -l CFSO \
+    -r admin" -s /bin/sh www-data</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+    <p>The command prints a setup link. A parent pastes that link into the browser. Install the Passbolt browser add-on when the setup page asks. Get clients only from <a href="https://www.passbolt.com/downloads">Passbolt's download page</a>.</p>
+
+    <h3>Step 5. Save the recovery kit, then one fake secret</h3>
+    <p>During setup, Passbolt asks you to download a recovery kit. That kit is your {% include term.html t="private key" %}. The passphrase that locks the kit is a {% include term.html t="master password" %} for this lab only. Use a practice one, not the real family one. Passbolt's own page says that if account recovery is off, losing the kit means you lose the passwords that were not shared. A parent saves it on paper, or stores the file, and puts a note in the {% include term.html t="break-glass envelope" %}. Do not photograph it into a chat.</p>
+    <p>Then add one fake secret, such as a pretend game login. Lock the lab. Do not type a real family password.</p>
+
+    <h3>Step 6. Stop the lab</h3>
+    <p>This stops the boxes and keeps the lab data:</p>
+    <div class="cmd">
+      <pre><code>docker compose -f docker-compose-ce.yaml down</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+    <p>This also deletes the named volumes. On Passbolt's example file those volumes hold the database and the server keys. Use it only when a parent means to erase the lab:</p>
+    <div class="cmd">
+      <pre><code>docker compose -f docker-compose-ce.yaml down -v</code></pre>
+      <button type="button" class="button copy">Copy</button>
+    </div>
+    <p>Docker's own page says <code>down</code> removes the containers and networks. <code>-v</code> also removes named volumes. A {% include term.html t="backup" %} is a spare copy. This lab's spare copy is the recovery kit plus the database, kept by a parent, not by this website.</p>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">😬 </span>What could go wrong</h2>
+    <ol>
+      <li><strong>The browser warns about the lock on passbolt.local.</strong> That warning is expected for this homemade certificate. A parent decides. On a bank or a school site, a warning means stop.</li>
+      <li><strong>The recovery kit is missing.</strong> Fix: if the file is still in Downloads, a parent moves it to the envelope plan. Undo: if it is gone, and account recovery is off, Passbolt says the unshared passwords stay locked. That is why this lab has no real family logins.</li>
+      <li><strong>Port 80 or 443 is already busy.</strong> A {% include term.html t="port" %} is a door a program listens on. Fix: a parent stops the other program, or changes the published doors using Passbolt's Docker page. Undo: <code>docker compose -f docker-compose-ce.yaml down</code> if the lab started. Do not erase the other program's files.</li>
+    </ol>
+  </section>
+
+  <section id="sticker">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Optional sticker</h2>
+    <p>This sticker does not change Cadet, Officer, or Chief.</p>
+    <div id="quiz-app">
+      <p id="quiz-prompt" class="quiz-prompt">Where does the recovery kit go?</p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Local Vault Lab sticker unlocked</p>
+      <p>Nice. The real family logins still live in the parent-owned vault from Lesson 3.</p>
+    </div>
+    <p><a class="button" href="{{ '/lessons/a1-03-family-vault/' | relative_url }}">Back to Lesson 3: The Family Vault</a></p>
+  </section>
+
+  <section id="parent-extra">
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent">
+        <summary>Parent tip</summary>
+        <p>You install Docker from Docker's own site. You paste every command. You keep the recovery kit. Your child does not become the admin of this lab. Co-pilot rule: your child reads and points, and you type secrets, approve any install, and keep the only full set of admin keys.</p>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <ul>
+          <li><a href="https://www.passbolt.com/docs/hosting/install/ce/docker/">Passbolt CE on Docker</a></li>
+          <li><a href="https://docs.docker.com/get-docker/">Get Docker</a></li>
+          <li><a href="https://docs.docker.com/reference/cli/docker/compose/down/">docker compose down</a></li>
+          <li><a href="{{ '/appendix/docker/' | relative_url }}">Docker</a></li>
+          <li><a href="{{ '/appendix/checksum/' | relative_url }}">Checksum</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="finish" class="finish-card">
+    <p>{{ page.mission | escape }}</p>
+    {% include progress.html %}
+  </section>
+</article>
+<script src="{{ '/assets/js/passbolt.js' | relative_url }}"></script>

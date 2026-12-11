@@ -57,6 +57,7 @@ add(dict(
 """,
 ))
 
+# Hand-built page: _layouts/vault.html. gen_lessons.py skips this slug.
 add(dict(
     slug="a1-03-family-vault",
     title="The Family Vault",
