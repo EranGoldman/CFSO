@@ -1,0 +1,317 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-master"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · Exam prep</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">📋 </span>Exam prep</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="18"
+      aria-valuenow="0"
+      aria-valuetext="0 of 18 habits ready.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 18 habits ready.</p>
+    {% include mascot.html text="Eighteen checks, three pillars. Green means ready. A gap is not a failure. It is your map for the next twenty minutes." %}
+    {% capture goal_html %}
+    <p>Check off every CFSO habit you built in Arc 1, and spot any missing skill before you take the Cadet Exam. A gap is just a lesson to revisit.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Before a rocket launches, astronauts run a pre-flight checklist. Every green check means your family fort is ready.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> This is a review, not a new lesson. Paper and a pencil are enough, and nothing is bought. You will not log in to anything today, because every check is a memory test you can answer out loud. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="audit">
+    <h2 class="tilt"><span aria-hidden="true">🚦 </span>Arc 1 pre-flight audit</h2>
+    <p>Read each line out loud, or explain it to a parent in one sentence. If you can explain it, tick it. If the sentence gets stuck, tap <strong>Review</strong> and spend two minutes there.</p>
+
+    <div class="ready-card">
+      <p class="ready-line" id="ready-line" aria-live="polite">0 / 18 Ready</p>
+      <div class="ready-bar" aria-hidden="true">
+        <span class="ready-fill" id="ready-fill" style="width: 0%"></span>
+      </div>
+      <p class="ready-note" id="ready-note">Every green check is one habit your family fort already has.</p>
+    </div>
+
+    <section class="pillar" data-pillar="keys">
+      <div class="pillar-head">
+        <h3><span aria-hidden="true">🔑 </span>Pillar 1: Keys &amp; identity</h3>
+        <p class="pillar-count" data-pillar-count="keys">0 / 6</p>
+      </div>
+      <p class="pillar-sub">Lessons 1 to 6. Who you are, how you prove it, and where the keys live.</p>
+      <ul class="audit-list">
+        <li class="audit-item" data-audit-item="l1">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l1">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L1</strong> Picked a CFSO codename, with no real name shared without parent approval.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-01-passport/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l2">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l2">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L2</strong> Can explain why long silly passphrases beat short tricky passwords, and why reuse is the real danger.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-02-passwords/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l3">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l3">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L3</strong> The family has a password vault, and a parent owns the account and its backup access.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-03-family-vault/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l4">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l4">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L4</strong> Moved three kid or non-critical keys into the vault, then logged out and back in to prove it works.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-04-three-keys/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l5">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l5">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L5</strong> Know how an authenticator app adds a second lock, and that paper recovery codes live in the envelope.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l6">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l6">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L6</strong> Checked passkeys, and know where passkeys live on our phones and computers.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-06-passkeys/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pillar" data-pillar="messages">
+      <div class="pillar-head">
+        <h3><span aria-hidden="true">🛡️ </span>Pillar 2: Messages, updates &amp; privacy</h3>
+        <p class="pillar-count" data-pillar-count="messages">0 / 4</p>
+      </div>
+      <p class="pillar-sub">Lessons 7 to 10. The inbox, the tricks, and the settings nobody reads.</p>
+      <ul class="audit-list">
+        <li class="audit-item" data-audit-item="l7">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l7">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L7</strong> Can name the parts of an email, leave strange links closed, and explain the pros and cons of email as a second lock.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-07-mailbox/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l8">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l8">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L8</strong> Spot phishing traps, never cooperate with a scammer, and report to an adult right away.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-08-phish/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l9">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l9">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L9</strong> Know that real updates live in Settings or the app store, never in a flashing pop-up.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-09-updates/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l10">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l10">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L10</strong> Tightened one privacy setting, or wrote a day-one fence check for a new app.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-10-social/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="pillar" data-pillar="cleanup">
+      <div class="pillar-head">
+        <h3><span aria-hidden="true">🎒 </span>Pillar 3: Backups, locks &amp; cleanup</h3>
+        <p class="pillar-count" data-pillar-count="cleanup">0 / 8</p>
+      </div>
+      <p class="pillar-sub">Lessons 11 to 18. Copies that restore, locks you can touch, and gear that leaves clean.</p>
+      <ul class="audit-list">
+        <li class="audit-item" data-audit-item="l11">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l11">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L11</strong> Understand 3-2-1 backups, including one locked copy far away from home.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-11-three-copies/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l12">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l12">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L12</strong> Ran a safe Restore Drill on a practice file, and the file opened.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-12-restore/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l13">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l13">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L13</strong> The family has a sealed Break-Glass Envelope, and there are ZERO photos of it.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-13-envelope/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l14">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l14">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L14</strong> Screen locks are on, and the physical safety habits hold at home, at school, and at friends' houses.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-14-locks/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l15">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l15">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L15</strong> Checked disk encryption with a parent, and the recovery key was saved first.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-15-disk-lock/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l16">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l16">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L16</strong> Wrote the Lost, Stolen, or Sold Device Plan, and remember the Garbage-Bin Kindle.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-16-lost-phone/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l17">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l17">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L17</strong> Sketched the Home Tech Map of the router and smart CPU devices, and updated the inventory.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-17-box-lives-here/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="audit-item" data-audit-item="l18">
+          <label class="audit-check">
+            <input type="checkbox" data-audit="l18">
+            <span class="audit-box" aria-hidden="true"></span>
+            <span class="audit-text"><strong>L18</strong> Know safe user deletion, verify-before-wipe, and the ESG e-waste route.</span>
+          </label>
+          <a class="review-link" href="{{ '/lessons/a1-18-goodbye-gadget/' | relative_url }}">Review <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <p class="print-row">
+      <button type="button" class="button" id="print-master"><span aria-hidden="true">🖨️ </span>Print Master Checklist</button>
+    </p>
+
+    <div class="exam-cta">
+      <p class="exam-cta-title">All eighteen, or almost there?</p>
+      <p>You can take the Cadet Exam any time. A gap is a review, not a wall.</p>
+      <p><a class="button exam-cta-button" href="{{ '/lessons/a1-20-cadet-exam/' | relative_url }}"><span aria-hidden="true">🚀 </span>Ready? Take the Lesson 20 Cadet Exam →</a></p>
+      <p class="fine-print" id="exam-cta-note">Missing checks? Write them on paper, review those lessons, and come back.</p>
+    </div>
+
+    <noscript>
+      <p>Open each lesson from the roadmap and explain its habit to a parent. Tick the paper list when the sentence comes out easily.</p>
+    </noscript>
+  </section>
+
+  <section id="master-print" class="print-only-sheet" aria-hidden="true">
+    <div class="print-head">
+      <p class="print-title">MY CADET MASTER CHECKLIST</p>
+      <p class="print-sub">Arc 1 · The CFSO habits, one page · Keep it with the family folder</p>
+    </div>
+
+    <div class="print-cols">
+      <div class="print-pillar">
+        <p class="print-pillar-title">🔑 Keys &amp; identity (1–6)</p>
+        <ul>
+          <li data-print="l1"><span class="print-box"></span>L1 Codename, no real name</li>
+          <li data-print="l2"><span class="print-box"></span>L2 Long passphrases, no reuse</li>
+          <li data-print="l3"><span class="print-box"></span>L3 Parent-owned vault</li>
+          <li data-print="l4"><span class="print-box"></span>L4 Three keys moved and tested</li>
+          <li data-print="l5"><span class="print-box"></span>L5 Authenticator app and paper codes</li>
+          <li data-print="l6"><span class="print-box"></span>L6 Passkeys checked</li>
+        </ul>
+      </div>
+      <div class="print-pillar">
+        <p class="print-pillar-title">🛡️ Messages &amp; privacy (7–10)</p>
+        <ul>
+          <li data-print="l7"><span class="print-box"></span>L7 Email parts, links closed</li>
+          <li data-print="l8"><span class="print-box"></span>L8 Phishing traps spotted</li>
+          <li data-print="l9"><span class="print-box"></span>L9 Updates live in Settings</li>
+          <li data-print="l10"><span class="print-box"></span>L10 One privacy setting tightened</li>
+        </ul>
+        <p class="print-pillar-title">🎒 Backups &amp; locks (11–15)</p>
+        <ul>
+          <li data-print="l11"><span class="print-box"></span>L11 3-2-1 copies, one far away</li>
+          <li data-print="l12"><span class="print-box"></span>L12 Restore Drill file opened</li>
+          <li data-print="l13"><span class="print-box"></span>L13 Sealed envelope, no photos</li>
+          <li data-print="l14"><span class="print-box"></span>L14 Screen locks and habits</li>
+          <li data-print="l15"><span class="print-box"></span>L15 Disk encryption checked</li>
+        </ul>
+      </div>
+      <div class="print-pillar">
+        <p class="print-pillar-title">🧹 Cleanup (16–18)</p>
+        <ul>
+          <li data-print="l16"><span class="print-box"></span>L16 Lost-device plan on paper</li>
+          <li data-print="l17"><span class="print-box"></span>L17 Home Tech Map and inventory</li>
+          <li data-print="l18"><span class="print-box"></span>L18 User deletion and ESG recycling</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="print-ready-line">Ready: <span id="print-ready-count">0 / 18</span></p>
+    <p class="print-sign">Cadet: ____________________   Parent: ____________________   Date: ____________</p>
+    <p class="print-foot">Keep this page at home. No passwords, no serial numbers, no home address.</p>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    {% include badge.html rank=page.rank %}
+    <p>This is a review lesson, so your rank stays Cadet until the exam. The badge is a reminder of what the eighteen checks add up to.</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Use this page as a conversation, not a test.</strong> Ask your child to explain one habit in their own words. A memorised sentence is weaker than a clumsy explanation with an example from your own house.</p>
+        <p><strong>Expect gaps, and pick two.</strong> Eighteen habits in one sitting is a lot. If four checks are missing, choose the two that matter most for your family this month and review those lessons together. The others can wait for the next rainy afternoon.</p>
+        <p><strong>What "ready" means here.</strong> A tick means the child can explain the habit and knows where the paper lives. It does not mean the family has finished the habit forever. The envelope gets resealed, the inventory gets updated, and the router gets new firmware.</p>
+        <p><strong>The exam is next, and it is friendly.</strong> Lesson 1.20 is fifteen scenario questions with a pass mark of 12. A retake reshuffles the choices, so a second try is practice rather than a repeat of the same page.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a1-20-cadet-exam/' | relative_url }}">Next: The Cadet CFSO Exam</a></p>
+</article>
+<script src="{{ '/assets/js/master.js' | relative_url }}"></script>

@@ -2,14 +2,6 @@
    Shared type, pills, steps, quiz, drawers, and progress live in
    passport.css and keys.css. */
 
-.lesson-subtitle {
-  margin: -0.2rem 0 0.2rem;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #4a3b6b;
-}
-
 /* Concept card */
 
 .concept-card {

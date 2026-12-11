@@ -66,6 +66,19 @@
   margin-top: 0.4rem;
 }
 
+.fine-print {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.lesson-subtitle {
+  margin: -0.2rem 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #4a3b6b;
+}
+
 .rule-grid,
 .builder-grid,
 .drawer-grid {

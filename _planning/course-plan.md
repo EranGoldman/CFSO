@@ -38,6 +38,7 @@ A1-01 Passport
   → A1-11 3-2-1 copy → A1-12 Restore drill → A1-13 Envelope
   → A1-14 Locks → A1-15 Disk lock → A1-16 Lost-phone plan
   → A1-17 Where the box sits → A1-18 Retire a gadget
+  → A1-19 Master checklist → A1-20 Cadet exam
         |
         v
 A2-01 Modem and router → A2-02 IP → A2-03 Subnet → A2-04 Ports
@@ -125,9 +126,11 @@ Hardware cell: `1` old PC, `2` Pi, `3` free VPS, `4` paid VPS. "Not used" means 
 | A1-15 | Lock the Disk | 1 of 1 | Cadet | 15 min | 0 | 1 Family computer · 2 not used · 3 not used · 4 not used | Read the disk-encryption status aloud. If the switch is a single setting and the parent agrees, turn it on and put the unlock note in the envelope. If encryption would take hours, the win is the status plus a date on the envelope. The computer must still boot when you stop. | 25 (10+5+5+5) | 385 | A1-13, A1-14 | disk encryption, recovery key, screen lock, encryption |
 | A1-16 | The Lost-Phone Plan (the Lost-Device Plan) | 1 of 1 | Cadet | 15 min | 0 | 1 Any family gadget, looked at, not wiped · 2 not used · 3 not used · 4 not used | Write one paper plan for any lost, stolen, sold, or thrown-away gadget, put it in the envelope, deregister one old device, and agree on the zero-shame rule. | 25 (10+5+5+5) | 410 | A1-13, A1-14 | lost-device plan, device finder, remote lock, deregister, serial number, IMEI, activation lock, factory reset, e-waste |
 | A1-17 | The Box Lives Here | 1 of 1 | Cadet | 15–20 min | 0 | 1 Paper home map of every gadget · 2 not used · 3 not used · 4 not used | Draw the home map, stamp every gadget with a CPU, update the Family Device Inventory list, write one guest rule, and keep the map offline. Move the box only with a parent. | 25 (10+5+5+5) | 435 | A1-14, SQ Fort Roll Call | router, CPU, asset inventory, guest network, firmware |
-| A1-18 | Goodbye, Old Gadget | 1 of 1 | Cadet | 30 min | 0 | 1 A device the family is already retiring, or paper if there is none · 2 not used · 3 not used · 4 not used | If a gadget is really leaving: confirm the A1-12 copy opens, then a parent factory-resets it. If nothing is leaving: finish the checklist on paper and stop before any wipe. | 25 (10+5+5+5) | 460 · Officer | A1-12, A1-13 | factory reset, e-waste |
+| A1-18 | Goodbye, Old Gadget | 1 of 1 | Cadet | 15 min | 0 | 1 A device the family is already retiring, or paper if there is none · 2 not used · 3 not used · 4 not used | Delete the online account, wipe only after a spare file opens, cross the gadget off the inventory, and recycle it through an official e-waste route. | 25 (10+5+5+5) | 460 | A1-12, A1-13, A1-17 | factory reset, user deletion, right to erasure, e-waste, ESG, asset inventory |
+| A1-19 | The Cadet Master Checklist | 1 of 1 | Cadet | 15 min | 0 | 1 Paper or the printable page · 2 not used · 3 not used · 4 not used | Explain all eighteen Arc 1 habits, review any gap, and print the master checklist. | 25 (10+5+5+5) | 485 | A1-01 to A1-18 | co-pilot, break-glass envelope |
+| A1-20 | The Cadet CFSO Exam | 1 of 1 | Cadet | 15–20 min | 0 | 1 Browser, no account · 2 not used · 3 not used · 4 not used | Pass at least 12 of 15 scenario questions. A miss lists the lesson to review, and a retake reshuffles the choices. | 25 (10+5+5+5) | 510 · Officer | A1-01 to A1-19 | exam, pass mark |
 
-Arc 1 ends at **460**. A spare disk or a paid vault plan can cost money. The written path spends EUR 0 with gear the family already has. **VERIFY before publishing:** the free password manager used as the example (Bitwarden is the intended example because a free vault exists and the app is open source; confirm what the free vault includes, and whether a family organization is free); passkey clicks for the one site the parent picked; the phone maker's lost-device page; disk-encryption steps for the one operating system in the house.
+Arc 1 ends at **510**. A spare disk or a paid vault plan can cost money. The written path spends EUR 0 with gear the family already has. **VERIFY before publishing:** the free password manager used as the example (Bitwarden is the intended example because a free vault exists and the app is open source; confirm what the free vault includes, and whether a family organization is free); passkey clicks for the one site the parent picked; the phone maker's lost-device page; disk-encryption steps for the one operating system in the house.
 
 ### Arc 2. The streets under the house
 
@@ -271,19 +274,19 @@ Side quests add **235** maximum points. **VERIFY before publishing:** Ventoy's c
 | Badge | Threshold this course uses | Post that awards it | What the reader has just proved |
 | --- | --- | --- | --- |
 | Cadet | 0 points to hold the rank. The printable certificate is awarded at the end of A1-01 (25 on the meter) so it marks a signed passport, not an empty browser. | A1-01 Your CFSO Passport | Co-pilot rule, said aloud, parent signature on paper. |
-| Officer | **460** main-path points | A1-18 Goodbye, Old Gadget | Habits, a tested restore, a sealed envelope, locks, and a disposal checklist. The streets come next. |
-| Chief | **1,085** main-path points | A3-13 Save the Shape, Not the Secrets | Home DNS filter, a tunnel or a written CGNAT stop, and a private repo with no private keys in it. |
+| Officer | **510** main-path points | A1-20 The Cadet CFSO Exam | Habits, a tested restore, a sealed envelope, locks, a disposal checklist, and a passed Cadet exam. The streets come next. |
+| Chief | **1,135** main-path points | A3-13 Save the Shape, Not the Secrets | Home DNS filter, a tunnel or a written CGNAT stop, and a private repo with no private keys in it. |
 
 Each of those three posts ends by printing that rank's certificate in the browser. The certificate says: "Learning certificate from the CFSO blog, not an official qualification." The name is typed for the print and not stored.
 
-**Why 460 and 1,085, instead of 250 and 600.** The brief's thresholds do not land on a finished skill.
+**Why 510 and 1,135, instead of 250 and 600.** The brief's thresholds do not land on a finished skill.
 
 - 250 main-path points is the last line of **A1-10 Social Street Smarts**. The reader would become an Officer with no restore drill and no envelope.
 - 600 main-path points falls inside **A2-06 The Door With a Guest List** (cumulative 610). The reader would become a Chief having never booted the helper.
 
-460 is the last point of Arc 1. 1,085 is the last point of Arc 3. Officer means "the family habits are real." Chief means "the house defence is up and the copy of it has no secrets in Git."
+510 is the last point of Arc 1. 1,135 is the last point of Arc 3. Officer means "the family habits are real." Chief means "the house defence is up and the copy of it has no secrets in Git."
 
-**Side quests do not move those two lines.** SQ-A through SQ-B2 are worth 115 sticker points and are scheduled before A3-13. If they counted toward Chief, a reader would cross 1,085 at **A3-10** (995 + 115), during house DNS week, before the tunnel and before the sanitized backup. The passport still shows sticker points. A reader who does every bonus and every side quest finishes at **2,370**.
+**Side quests do not move those two lines.** SQ-A through SQ-B2 are worth 115 sticker points and are scheduled before A3-13. If they counted toward Chief, a reader would cross 1,135 at **A3-10** (1,045 + 115), during house DNS week, before the tunnel and before the sanitized backup. The passport still shows sticker points. A reader who does every bonus and every side quest finishes at **2,420**.
 
 A reader who skips quizzes reaches the same posts later. The meter stores the points they actually earned. The table is the maximum.
 
@@ -375,7 +378,8 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | email | Messages that wait in an inbox until someone reads them. | A1-07 | Email |
 | encryption | Scrambling something so only the person with the key can read it. | A1-15 | Encryption |
 | e-waste | Old devices that should be wiped and then recycled, not thrown in a drawer forever or sold with your files still on them. | A1-18 | Electronic waste |
-| exam | The 40-question check plus three parent missions at the end of the course. | A6-10 | Exam. This is a CFSO word; it is not a school diploma. |
+| ESG | Environmental, Social, and Governance: three questions before gear leaves the house. | A1-18 | Environmental, social, and governance |
+| exam | The scored check. Arc 1 has 15 questions; the final exam has 40 plus three parent missions. | A1-20, A6-10 | Exam. This is a CFSO word; it is not a school diploma. |
 | export | A copy of settings you can carry to another machine. | A4-12 | No single article. Closest: Backup. |
 | factory reset | Putting a device back to the empty state it had when it was new. | A1-18 | Factory reset |
 | Fail2ban | A bouncer that temporarily blocks addresses which keep guessing passwords. | A4-07 | Fail2ban |
@@ -457,6 +461,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | repository | A project folder that Git remembers. | A3-05 | Repository (version control) |
 | resolver | A DNS helper that looks names up for you. Unbound is the one this course runs itself. | A3-09 | Domain Name System |
 | restore | Putting a file back from a backup and opening it to prove the copy is real. | A1-12 | Backup |
+| right to erasure | The GDPR rule that lets a person in the EU ask a company to delete their personal data. | A1-18 | Right to be forgotten. Article 17 of the GDPR. |
 | rollback | The written way to undo a change, tested once before you depend on it. | A3-10 | No single article. Closest: Backup. |
 | router | The post office in the house: it moves traffic between your street and the ISP. | A1-17 | Router (computing) |
 | screen lock | The lock on a phone or computer that asks for a secret when it wakes. | A1-14 | No single article. Closest: Computer security. |
@@ -489,6 +494,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | uptime | How long a service has stayed awake. | A5-04 | Uptime |
 | Uptime Kuma | A free tool that checks whether something is awake and shows it on a status page. | A5-04 | No Wikipedia article may exist. VERIFY. Closest: Network monitoring. |
 | user | A person-shaped account on a computer. The kid has one. The parent has the admin one too. | A3-03 | User (computing) |
+| user deletion | Deleting the online account itself, not just the app icon or the files on the device. | A1-18 | User (computing) |
 | username | The name an account goes by. It is not a secret, and it is still not posted on the blog. | A1-04 | User (computing) |
 | vault | The locked store inside a password manager. | A1-03 | Password manager |
 | Ventoy | A tool that turns a USB stick into a menu of installer images. | SQ-B1 | Ventoy — VERIFY the article exists; otherwise the entry links Live USB |
@@ -667,18 +673,18 @@ Week 26 is also the slip week if Wazuh or the cloud DNS proof overruns.
 
 | Block | Posts | Maximum |
 | --- | --- | --- |
-| Arc 1 | 17 × 25, plus A1-12 at 35 | 460 |
+| Arc 1 | 19 × 25, plus A1-12 at 35 | 510 |
 | Arc 2 | 7 × 25 + 2 × 30 | 235 |
 | Arc 3 | 13 × 30 | 390 |
 | Arc 4 | 5 × 30 + 7 × 35 | 395 |
 | Arc 5 | 9 × 35 | 315 |
 | Arc 6 | 9 × 35 + A6-10 at 25 | 340 |
-| Main path | 71 | **2,135** |
+| Main path | 73 | **2,185** |
 | Side quests | 1 × 35 + 5 × 40 | 235 |
-| Everything | 77 | **2,370** |
+| Everything | 79 | **2,420** |
 
-Running totals at arc boundaries: 460, 695, 1,085, 1,480, 1,795, 2,135. Officer is marked on A1-18 at 460. Chief is marked on A3-13 at 1,085. Cadet is held from 0 and the certificate prints at A1-01. The 250 and 600 marks from the original brief fall at A1-10 (250) and inside A2-06 (610), which is why section 5 moves them.
+Running totals at arc boundaries: 510, 745, 1,135, 1,530, 1,845, 2,185. Officer is marked on A1-20 at 510. Chief is marked on A3-13 at 1,135. Cadet is held from 0 and the certificate prints at A1-01. The 250 and 600 marks from the original brief fall at A1-10 (250) and inside A2-06 (610), which is why section 5 moves them.
 
-**Hours.** 77 × 30 minutes = 38.5 hours, plus the adult ISO page which is not in the kids' total.
+**Hours.** 79 × 30 minutes = 39.5 hours, plus the adult ISO page which is not in the kids' total.
 
 **Not written here.** No lesson body, no command, no price, no free-tier number presented as fact. Figures that the course needs (Wazuh RAM, Pi-hole minimums, AWS as a six-month lab) are labeled as planning figures to verify.

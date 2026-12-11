@@ -87,7 +87,7 @@ Subjects, in order:
 17. A sketch of where the router sits, and the guest rule that screens get locked.
 18. Goodbye to an old gadget: spare file opens, then a parent factory-resets, or a paper checklist and no wipe.
 
-Officer on the main path is awarded at the end of this arc (460 points if every bonus is ticked). It means the habits, the tested restore, the envelope, the locks, and the disposal checklist are real. The streets come next.
+Officer on the main path is awarded at the end of this arc (510 points if every bonus is ticked). It means the habits, the tested restore, the envelope, the locks, and the disposal checklist are real. The streets come next.
 
 ## Arc 2. The streets under the house (paid)
 

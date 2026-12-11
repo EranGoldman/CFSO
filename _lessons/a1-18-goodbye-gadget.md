@@ -1,43 +1,34 @@
 ---
-layout: lesson
+layout: gadget
 title: "Goodbye, Old Gadget"
-description: "Retire a device only after a spare copy opens. If nothing is leaving, finish the checklist on paper."
-summary: "Factory-reset a gadget the family is already retiring, or stop with a paper checklist."
-date: 2026-12-09
+subtitle: "Retire a Device · Clean Both Sides · Recycle With E-S-G"
+description: "Delete the online account, wipe the gadget only after a spare file opens, and recycle it through a real e-waste route."
+summary: "Let an old gadget leave clean: account deleted, data wiped, hardware recycled the E-S-G way."
+date: 2026-12-11
 arc: 1
 number: 18
 part: "1 of 1"
 rank: "Cadet"
-time: "30 minutes"
-cost: "0 EUR"
+access: free
+track: main
+time: "15 min"
+cost: "EUR 0"
 points: 10
-mission: "If a gadget is really leaving, confirm a spare file opens, then a parent factory-resets it. If nothing is leaving, finish the checklist on paper and stop before any wipe."
+mission: "If a gadget is really leaving, confirm a spare file opens, then a parent factory-resets it. Either way, delete the online account and recycle the hardware the E-S-G way."
 order: 118
-last_checked: "2026-12-09"
+last_checked: "2026-12-11"
 ---
 
-Old gadgets leave the house empty, or they do not leave.
-
-{% include goal.html text="By the end, an old gadget is wiped by a parent, or you have a paper checklist and nothing was wiped." %}
-
-{% include analogy.html text="Giving away a diary without tearing out the pages hands the next person your stories. A factory reset empties the diary after you have another copy." %}
-
-{% include before.html text="The Restore Drill worked. The envelope exists. A parent decides if any device is actually leaving the house." %}
-
-{% include parentbox.html text="You press the reset. You sign out of accounts first. You do not sell or donate a device that still has photos. Co-pilot rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The break-glass envelope stays on paper with a parent." %}
-
-{% include wrong.html text="Wiping the computer that holds the only family photos. Fix: stop when the spare copy is missing. Undo: a factory reset cannot bring those photos back. That is why the spare comes first." %}
-
-{% include quiz.html question="What has to open before a device is wiped?" answer="A file from the spare copy. A promise that the photos are probably fine is not enough." %}
-
-{% include learnmore.html text="Finishing this lesson prints the Officer idea on the roadmap when your points reach the end of Arc 1. The certificate says it is a learning certificate from the CFSO blog, not an official qualification." path1="/appendix/factory-reset/" label1="Factory reset" path2="/appendix/e-waste/" label2="E-waste" path3="/lessons/a2-01-post-office/" label3="Next arc: The Post Office in the Hallway" %}
-
-1. A {% include term.html t="factory reset" %} puts a device back to the empty state it had when it was new.
-2. {% include term.html t="e-waste" %} is old electronics. They should be wiped, then recycled or passed on, not sold with your files still on them.
-3. If no device is leaving, write the checklist on paper: spare file opens, accounts signed out by a parent, then reset, then recycle. Stop. That paper is the win.
-4. If a device is leaving, open one file from the spare copy first. A parent signs out of accounts. A parent runs the reset from the device's own settings. VERIFY the menu name.
-5. A parent takes it to a recycle point or a buyer only after it asks to be set up as new.
-6. Checkpoint: either the checklist is paper and every device still has its files, or the leaving device boots like a new one and the spare file still opens.
-7. Ask a parent to read your passport rank. Arc 1 is the Officer milestone in the course plan when the points from these lessons are all earned.
-
-{% include progress.html %}
+{% comment %}
+  The page kids see is _layouts/gadget.html.
+  Kept here so gen_appendix.py can build each term's Used in list.
+  term.html t="factory reset"
+  term.html t="user deletion"
+  term.html t="right to erasure"
+  term.html t="asset inventory"
+  term.html t="ESG"
+  term.html t="e-waste"
+  term.html t="firmware"
+  term.html t="co-pilot"
+  term.html t="break-glass envelope"
+{% endcomment %}

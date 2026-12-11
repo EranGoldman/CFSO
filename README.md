@@ -2,7 +2,7 @@
 
 A public kids' blog for ages 12 and up. A parent is the co-pilot. The main path is six arcs, in this order:
 
-1. Become the CFSO. Passwords, a second lock, backups, and the paper envelope. 18 lessons. No new hardware.
+1. Become the CFSO. Passwords, a second lock, backups, the paper envelope, and a Cadet exam. 20 lessons. No new hardware.
 2. The streets under the house. House numbers, streets, doors, and the phone book. 9 lessons.
 3. Home defence. One helper computer, a filter, and a private tunnel. 13 lessons.
 4. A free room far away. A free cloud computer, with a budget alarm first. 12 lessons.

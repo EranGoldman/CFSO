@@ -1,0 +1,344 @@
+/* Lesson 20: the Arc 1 graduation exam. Shared type, pills, drawers, and
+   progress come from passport.css. */
+
+.exam-banner {
+  margin: 0.8rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-left-width: 8px;
+  border-radius: 16px;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+#exam {
+  scroll-margin-top: 1rem;
+}
+
+.exam-rules-list {
+  margin: 0.6rem 0 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.exam-rules-list li {
+  margin: 0.35rem 0;
+}
+
+.exam-start-row {
+  margin: 0.8rem 0 0.4rem;
+}
+
+.exam-start,
+#exam-next,
+#exam-retake,
+.exam-highfive {
+  font-weight: 800;
+}
+
+.exam-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.exam-count {
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.exam-live {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.exam-bar {
+  height: 0.85rem;
+  margin: 0.55rem 0 1rem;
+  background: #eef2f9;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.exam-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #35c46b;
+  transition: width 0.3s ease;
+}
+
+.exam-prompt {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.exam-options {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.exam-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  color: #1b263b;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+}
+
+.exam-option:hover {
+  background: #fff6dc;
+}
+
+.exam-option:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.exam-option.is-picked {
+  background: #dce9ff;
+  border-color: #1b5fd0;
+  box-shadow: inset 0 0 0 2px #1b5fd0;
+}
+
+.exam-options.is-locked .exam-option {
+  cursor: default;
+}
+
+.exam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 1rem 0 0.3rem;
+}
+
+#exam-next:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.exam-hint {
+  margin: 0.2rem 0 0;
+}
+
+/* Results */
+
+.result-pass,
+.result-fail {
+  position: relative;
+  margin: 0.8rem 0 0;
+  padding: 1rem 1.05rem;
+  border: 4px solid #1b263b;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.result-pass {
+  background: #e5fff3;
+  border-color: #0c6a3e;
+  box-shadow: 7px 7px 0 #c7f0d2;
+}
+
+.result-fail {
+  background: #fff8d6;
+  box-shadow: 7px 7px 0 #ffe0b8;
+}
+
+.exam-pass-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.exam-pass-badge {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.4rem;
+}
+
+.exam-pass-score,
+.exam-fail-score {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.5rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.exam-pass-copy {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.6rem;
+}
+
+.exam-pass-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+}
+
+.exam-highfive-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
+  align-items: center;
+  margin: 0.4rem 0 0;
+}
+
+.exam-highfive {
+  background: #fff;
+}
+
+.exam-highfive[aria-pressed="true"] {
+  background: #d9f5d9;
+  border-color: #0c6a3e;
+}
+
+.exam-highfive-note {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.exam-fail-title {
+  margin: 0 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.missed-title {
+  margin: 0.8rem 0 0.4rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.1rem;
+}
+
+.missed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.missed-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+}
+
+.missed-list .missed-q {
+  margin: 0 0 0.25rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.missed-list .missed-a {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.missed-list .missed-link {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.exam-retake-line {
+  margin: 0.7rem 0 0;
+}
+
+.quiet-link {
+  background: #fff;
+}
+
+/* Confetti, drawn with span pieces and one CSS fall. */
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confetti span {
+  position: absolute;
+  top: -12px;
+  width: 0.55rem;
+  height: 0.9rem;
+  border-radius: 2px;
+  opacity: 0.95;
+  animation: confetti-fall 2.6s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(28rem) rotate(620deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .exam-bar-fill,
+  .ready-fill {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .exam-prompt {
+    font-size: 1.1rem;
+  }
+
+  .exam-option {
+    font-size: 1rem;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .exam-pass-title {
+    font-size: 1.3rem;
+  }
+
+  .result-pass,
+  .result-fail {
+    padding: 0.85rem 0.8rem;
+  }
+}

@@ -198,6 +198,28 @@
     "arc": 1
   },
   {
+    "slug": "a1-19-cadet-master-checklist",
+    "title": "The Cadet Master Checklist",
+    "url": "/lessons/a1-19-cadet-master-checklist/",
+    "access": "free",
+    "track": "main",
+    "rank": "Cadet",
+    "base_points": 10,
+    "extra_points": 0,
+    "arc": 1
+  },
+  {
+    "slug": "a1-20-cadet-exam",
+    "title": "The Cadet CFSO Exam",
+    "url": "/lessons/a1-20-cadet-exam/",
+    "access": "free",
+    "track": "main",
+    "rank": "Cadet",
+    "base_points": 10,
+    "extra_points": 0,
+    "arc": 1
+  },
+  {
     "slug": "a2-01-post-office",
     "title": "The Post Office in the Hallway",
     "url": "/lessons/a2-01-post-office/",

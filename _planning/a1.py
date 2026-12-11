@@ -479,27 +479,80 @@ add(dict(
 add(dict(
     slug="a1-18-goodbye-gadget",
     title="Goodbye, Old Gadget",
-    description="Retire a device only after a spare copy opens. If nothing is leaving, finish the checklist on paper.",
-    summary="Factory-reset a gadget the family is already retiring, or stop with a paper checklist.",
+    description="Delete the online account, wipe the gadget only after a spare file opens, and recycle it through a real e-waste route.",
+    summary="Let an old gadget leave clean: account deleted, data wiped, hardware recycled the E-S-G way.",
     arc=1, number=18, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=118,
-    mission="If a gadget is really leaving, confirm a spare file opens, then a parent factory-resets it. If nothing is leaving, finish the checklist on paper and stop before any wipe.",
-    goal="By the end, an old gadget is wiped by a parent, or you have a paper checklist and nothing was wiped.",
+    mission="If a gadget is really leaving, confirm a spare file opens, then a parent factory-resets it. Either way, delete the online account and recycle the hardware the E-S-G way.",
+    goal="By the end, an old gadget is wiped by a parent, or you have a paper checklist and nothing was wiped. Either way the online account is deleted too, and the gadget leaves through a real e-waste route.",
     analogy="Giving away a diary without tearing out the pages hands the next person your stories. A factory reset empties the diary after you have another copy.",
-    before="The Restore Drill worked. The envelope exists. A parent decides if any device is actually leaving the house.",
-    parent="You press the reset. You sign out of accounts first. You do not sell or donate a device that still has photos. " + PILOT,
+    before="The Restore Drill worked, and the break-glass envelope exists. A parent decides if any device is actually leaving the house.",
+    parent="You press the reset, and you delete the account. Two sides, two jobs. Check the router sticker and the camera question another day. " + PILOT,
     wrong="Wiping the computer that holds the only family photos. Fix: stop when the spare copy is missing. Undo: a factory reset cannot bring those photos back. That is why the spare comes first.",
-    quiz_q="What has to open before a device is wiped?",
-    quiz_a="A file from the spare copy. A promise that the photos are probably fine is not enough.",
-    learn="Finishing this lesson prints the Officer idea on the roadmap when your points reach the end of Arc 1. The certificate says it is a learning certificate from the CFSO blog, not an official qualification.",
-    links=[("/appendix/factory-reset/", "Factory reset"), ("/appendix/e-waste/", "E-waste"), ("/lessons/a2-01-post-office/", "Next arc: The Post Office in the Hallway")],
+    quiz_q="What MUST open and work before a parent ever starts a factory reset?",
+    quiz_a="A real file from the spare backup copy. A promise that the photos are probably fine is not enough.",
+    learn="A gadget has two sides: the plastic in your hand and the account online. This lesson closes both, then sends the hardware out through a real recycling door.",
+    links=[("/appendix/factory-reset/", "Factory reset"), ("/appendix/user-deletion/", "User deletion"), ("/appendix/right-to-erasure/", "Right to erasure"), ("/appendix/e-waste/", "E-waste"), ("/appendix/esg/", "ESG"), ("/lessons/a1-19-cadet-master-checklist/", "Next: The Cadet Master Checklist")],
     lead="Old gadgets leave the house empty, or they do not leave.",
     steps="""
-1. A {% include term.html t="factory reset" %} puts a device back to the empty state it had when it was new.
-2. {% include term.html t="e-waste" %} is old electronics. They should be wiped, then recycled or passed on, not sold with your files still on them.
-3. If no device is leaving, write the checklist on paper: spare file opens, accounts signed out by a parent, then reset, then recycle. Stop. That paper is the win.
-4. If a device is leaving, open one file from the spare copy first. A parent signs out of accounts. A parent runs the reset from the device's own settings. VERIFY the menu name.
-5. A parent takes it to a recycle point or a buyer only after it asks to be set up as new.
-6. Checkpoint: either the checklist is paper and every device still has its files, or the leaving device boots like a new one and the spare file still opens.
-7. Ask a parent to read your passport rank. Arc 1 is the Officer milestone in the course plan when the points from these lessons are all earned.
+1. A {% include term.html t="factory reset" %} empties the plastic in your hand. It does not touch the online account.
+2. {% include term.html t="user deletion" %} closes that account. Deleting the app icon changes nothing on the internet.
+3. Sign out everywhere and remove the SIM and microSD card. The card can outlive the gadget, as the Garbage-Bin Kindle showed.
+4. A parent deletes any account the family no longer uses. In the EU, the {% include term.html t="right to erasure" %} backs that request.
+5. Open one real file from the spare copy, then reset. Cross the gadget off the {% include term.html t="asset inventory" %} the same day.
+6. Recycle with the E-S-G rule: protect the planet, protect people, follow the rules. {% include term.html t="e-waste" %} never goes in household trash.
+7. Checkpoint: the account is gone, the gadget asks to be set up as new, the inventory line is crossed off, and a parent has a drop-off point.
+""",
+))
+
+add(dict(
+    slug="a1-19-cadet-master-checklist",
+    title="The Cadet Master Checklist",
+    description="Eighteen Arc 1 habits in three pillars. Tick what you can explain, review the gaps, and print the page.",
+    summary="A full Arc 1 review: eighteen habits, three pillars, one printable page.",
+    arc=1, number=19, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=119,
+    mission="Explain all eighteen Arc 1 habits to a parent, review any gap, and print the master checklist for the family folder.",
+    goal="Check off every CFSO habit you built in Arc 1, and spot any missing skill before you take the Cadet Exam.",
+    analogy="Before a rocket launches, astronauts run a pre-flight checklist. Every green check means your family fort is ready.",
+    before="This is a review, not a new lesson. Paper and a pencil are enough, and nothing is bought.",
+    parent="Ask for an explanation, not a recitation. Pick the two missing habits that matter most for your family this month. " + PILOT,
+    wrong="Ticking all eighteen in one minute to reach the exam. Fix: explain each line out loud, and let a gap stay a gap. Undo: untick it and spend two minutes on the lesson it points to.",
+    quiz_q="What does a green tick on the master checklist mean?",
+    quiz_a="You can explain the habit in your own words and know where its paper lives. It does not mean the habit is finished forever.",
+    learn="The checklist is the closed-book review. The exam is the friendly scored check that follows it.",
+    links=[("/lessons/a1-20-cadet-exam/", "Next: The Cadet CFSO Exam"), ("/roadmap/", "Roadmap"), ("/parents/", "Parent guide")],
+    lead="Eighteen habits, three pillars, one page before the exam.",
+    steps="""
+1. Pillar one is keys and identity: codename, passphrases, the parent-owned vault, three keys moved, the second lock, and passkeys.
+2. Pillar two is messages, updates, and privacy: email parts, phishing, real update screens, and one tightened setting.
+3. Pillar three is backups, locks, and cleanup: 3-2-1 copies, the Restore Drill, the sealed envelope, screen locks, disk encryption, the lost-device plan, the Home Tech Map, and clean disposal.
+4. Read each line out loud. Tick it only when the sentence comes out easily. Otherwise tap Review and spend two minutes there.
+5. Print the master checklist and keep it with the family folder. No passwords and no serial numbers on the page.
+6. Checkpoint: eighteen ticks or a short list of gaps, the printed page, and the exam next.
+""",
+))
+
+add(dict(
+    slug="a1-20-cadet-exam",
+    title="The Cadet CFSO Exam",
+    description="Fifteen Arc 1 scenario questions. Pass with 12 out of 15 to unlock Arc 2: The Home Street.",
+    summary="Take the fifteen-question Cadet exam. Pass with 12, review the misses, and unlock Arc 2.",
+    arc=1, number=20, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=120,
+    mission="Pass at least 12 of 15 Arc 1 questions, review any missed clue, and unlock Arc 2: The Home Street.",
+    goal="Pass at least 12 out of 15 real-life CFSO challenges to prove your Arc 1 habits and unlock Arc 2: The Home Street.",
+    analogy="Every firefighter runs a final test before earning their helmet. No trick questions, just real choices you already practised.",
+    before="Fifteen questions, one at a time. A parent sits nearby but does not answer for you.",
+    parent="Stay nearby, read a question aloud if asked, and let the choice be theirs. A score below 12 lists only the missed clues. " + PILOT,
+    wrong="A parent answers the hard questions. Fix: hand the mouse back and let the child choose. Undo: a retake reshuffles the choices, so a second attempt is practice rather than a repeat.",
+    quiz_q="What score passes the Cadet exam?",
+    quiz_a="12 out of 15, which is 80 percent. A retake reshuffles the answer choices.",
+    learn="The exam is a learning check from this blog, not an accredited qualification. It stays in this browser.",
+    links=[("/appendix/exam/", "Exam"), ("/appendix/pass-mark/", "Pass mark"), ("/lessons/a2-01-post-office/", "Next arc: The Post Office in the Hallway")],
+    lead="Fifteen real choices stand between Cadet and the streets under the house.",
+    steps="""
+1. Fifteen questions, one at a time, with the answer choices reshuffled on every attempt.
+2. Twelve correct answers pass. There is no timer, because guessing fast is not a skill.
+3. A pass ticks the quick check and the mission, and it unlocks Arc 2: The Home Street.
+4. A miss is not a wall. The result page lists only the missed questions with a one-line clue and a link back to the lesson.
+5. Retake it as often as you like. The page never asks for a password, an address, or a card.
 """,
 ))

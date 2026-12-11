@@ -7,8 +7,8 @@ from pathlib import Path
 
 RANK_POINTS = {"Cadet": 10, "Officer": 15, "Chief": 20}
 CADET_CERT_AT = 25
-OFFICER_AT = 460
-CHIEF_AT = 1085
+OFFICER_AT = 510
+CHIEF_AT = 1135
 
 PACKAGE_DATA = Path(__file__).resolve().parent / "data"
 

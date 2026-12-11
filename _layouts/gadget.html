@@ -1,0 +1,249 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-gadget"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">♻️ </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="A gadget leaves the house in two pieces: the plastic in your hand, and the account online. Say goodbye to both." %}
+    {% capture goal_html %}
+    <p>By the end, an old gadget is wiped by a parent, or you have a paper checklist and nothing was wiped. Either way the online account is deleted too, and the gadget leaves through a real e-waste route.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Giving away a diary without tearing out the pages hands the next person your stories. A factory reset empties the diary after you have another copy.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> The Restore Drill worked, and the break-glass envelope exists. A parent decides if any device is actually leaving the house. You will read, point, and cross things off. A parent presses the reset. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="two-sides">
+    <h2 class="tilt"><span aria-hidden="true">🧠 </span>Two sides of one gadget</h2>
+    <div class="concept-card">
+      <p class="concept-lead">A gadget has a front and a back. Cleaning one side is not cleaning the gadget.</p>
+      <div class="sides-grid">
+        <div class="side-card">
+          <p class="side-label"><span aria-hidden="true">📦 </span>The plastic in your hand</p>
+          <p>Photos, school files, apps, and saved logins sit on the device. A {% include term.html t="factory reset" %} empties this side.</p>
+        </div>
+        <div class="side-card">
+          <p class="side-label"><span aria-hidden="true">☁️ </span>The account online</p>
+          <p>The maker still has a profile with your name, purchases, and a sign-in. Only a real {% include term.html t="user deletion" %} closes this side.</p>
+        </div>
+      </div>
+      <p class="concept-rule"><strong>The trap:</strong> deleting the app icon, or even a full factory reset, does <em>not</em> delete the online account. The account waits on the internet, still able to receive a password reset.</p>
+    </div>
+  </section>
+
+  <section id="user-deletion">
+    <h2 class="tilt"><span aria-hidden="true">🗑️ </span>User deletion: clean both sides</h2>
+    <p>This is the order that works. Paper first, plastic second, account third, bin last.</p>
+
+    <ol class="cleanup-strip">
+      <li class="cleanup-step">
+        <p class="cleanup-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">🚪 </span>Deregister &amp; sign out</h3>
+        <p>Sign out everywhere the gadget still trusts: Apple, Google, Amazon, the password vault, and any game store. Then open the little tray and take out the physical SIM card and the microSD card.</p>
+        <p class="device-note"><span aria-hidden="true">📚 </span>Remember the Garbage-Bin Kindle from Lesson 1.16? The card in the tray can hold books, photos, and old downloads. A reset never touches it.</p>
+      </li>
+      <li class="cleanup-step">
+        <p class="cleanup-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">👻 </span>Delete old unused accounts</h3>
+        <p>That game you stopped playing in 2022 still has your email, your birthday, and a password you reused. Ask a parent to delete the account properly, inside the site's settings. Do not just uninstall the app.</p>
+        <p class="device-note"><span aria-hidden="true">🇪🇺 </span><strong>Note for parents:</strong> in the EU, including Luxembourg, the GDPR gives a person the {% include term.html t="right to erasure" %}. A polite written request is usually enough, and a real deletion beats a forgotten ghost account.</p>
+      </li>
+      <li class="cleanup-step">
+        <p class="cleanup-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🧼 </span>Wipe, then cross off the inventory</h3>
+        <p>Only after a spare file opens, a parent runs the factory reset from the device's own settings. When the gadget asks to be set up like new, it is empty. Now cross it off the {% include term.html t="asset inventory" %} from Lessons 1.9 and 1.17.</p>
+        <p class="device-note"><span aria-hidden="true">🧾 </span>An inventory line that stays after the gadget is gone is a ghost. Cross it off the same day, or a parent will hunt a device that is already at the recycling park.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="mission-steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Six steps to a clean goodbye</h2>
+    <p>One gadget at a time. Tick each card only when it is really done.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 6 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="verify">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">📂 </span>Prove the spare copy opens</h3>
+        <p>Open one real photo or one school document from the spare copy, on a different device. Not the folder. The file. If it opens, the family still has the memory after the gadget is empty.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🛑 </span>No opening file means no reset today. A folder full of grey icons is not a backup.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="signout">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🚪 </span>Deregister, sign out, empty the tray</h3>
+        <p>With a parent, sign out of the accounts the gadget still uses. Remove the device from the maker's device list. Then take out the SIM card and the microSD card and keep them in a small labelled bag.</p>
+        <p class="device-note"><span aria-hidden="true">📦 </span>The Garbage-Bin Kindle rule: a card can outlive the gadget. A card in the bin is a memory in the bin.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="ghosts">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">👻 </span>Delete the unused accounts</h3>
+        <p>List the accounts that lived on this gadget. For each one, decide: still used, or goodbye? Still used stays. Goodbye is deleted properly by a parent, and the confirmation email is kept until it arrives.</p>
+        <p class="device-note"><span aria-hidden="true">🧹 </span>Uninstalling an app is like taking the doormat. Deleting the account is changing the lock.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="reset">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🧼 </span>A parent runs the factory reset</h3>
+        <p>A parent opens the device's own settings and looks for the reset screen. The words differ by maker, so read the menu out loud before tapping. Choose the option that erases all content and returns the gadget to its first-day state.</p>
+        <p class="device-note"><span aria-hidden="true">🔍 </span>VERIFY the menu name on the maker's own help page. A reset button found in a hurry is how the wrong device gets emptied.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="inventory">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">📋 </span>Wipe, then cross it off the inventory</h3>
+        <p>When the gadget shows its welcome screen, it is empty. Open the Family Device Inventory list, find that gadget's line, and cross it off with the date. If it was sold, write where it went.</p>
+        <p class="device-note"><span aria-hidden="true">🗺️ </span>The Home Tech Map from Lesson 1.17 has a symbol for this gadget. Erase it there too, so the map still tells the truth.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="recycle">
+        <p class="step-num" aria-hidden="true">6</p>
+        <h3><span aria-hidden="true">♻️ </span>Send it out the right door</h3>
+        <p>A parent carries the wiped gadget to an official e-waste recycling park or a shop take-back bin. A working gadget that still gets security updates may be donated instead. It never goes in the kitchen bin.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🔥 </span>Never regular trash. The batteries inside can start a fire in the truck, and the metals inside do not belong in soil.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Six steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Open a spare file, sign out and remove the SIM and memory card, delete unused accounts with a parent, reset the gadget only after the spare opens, cross it off the inventory, then recycle it at an official e-waste point.</p>
+    </noscript>
+  </section>
+
+  <section id="esg">
+    <h2 class="tilt"><span aria-hidden="true">🌍 </span>Recycle smart: the E-S-G rule</h2>
+    <p>Three letters to remember before anything leaves the house. They come from the grown-up world of company reports, and they fit a family just as well.</p>
+
+    <div class="esg-grid">
+      <article class="esg-card esg-e">
+        <p class="esg-letter" aria-hidden="true">E</p>
+        <h3><span aria-hidden="true">🌍 </span>Environment: protect the planet</h3>
+        <p>Old gadgets hold toxic metals and <strong>lithium batteries that can catch fire in a garbage truck</strong>. They also hold copper and gold that can be reused instead of mined again.</p>
+        <p class="esg-rule">Never toss electronics in the regular trash.</p>
+      </article>
+
+      <article class="esg-card esg-s">
+        <p class="esg-letter" aria-hidden="true">S</p>
+        <h3><span aria-hidden="true">🤝 </span>Social: protect people</h3>
+        <p>If the gadget is wiped, works, and still gets security updates, donating it lets another kid use it. If it is broken, a certified recycler keeps workers safe instead of dumping toxic waste illegally.</p>
+        <p class="esg-rule">A working gadget can be a gift. A broken one needs a professional.</p>
+      </article>
+
+      <article class="esg-card esg-g">
+        <p class="esg-letter" aria-hidden="true">G</p>
+        <h3><span aria-hidden="true">📜 </span>Governance: follow the rules and guard data</h3>
+        <p>Order matters: verify the backup opens, then delete accounts and wipe the data, then drop it at an official e-waste park or an electronics shop take-back bin.</p>
+        <p class="esg-rule">Data first, plastic second. Never the other way round.</p>
+      </article>
+    </div>
+
+    <p class="fine-print">{% include term.html t="ESG" %} is short for Environmental, Social, and Governance. In this lesson it is a memory hook for three good habits, not a company score.</p>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass them and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A spare that opens, a deleted account, and a real recycling door. That is a clean goodbye.</p>
+    </div>
+    <noscript>
+      <p>A spare file must open first. Batteries and metals never go in household trash. Old accounts are deleted, not just uninstalled.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You now know how a gadget leaves the house without taking your family's data with it.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Two sides, two jobs.</strong> A factory reset removes local files. Account deletion removes the profile the maker still holds. Families usually do the first and forget the second, which is why a six-year-old tablet can still hold a live account with a child's name and birthday.</p>
+        <p><strong>The order is the safety.</strong> Verify a spare file opens, remove and keep the SIM and microSD, delete the accounts, then reset. If a reset happens first, the account deletion still works, but any local proof of what the gadget held is gone.</p>
+        <p><strong>GDPR in the EU and Luxembourg.</strong> The {% include term.html t="right to erasure" %} lets a person ask a company to delete personal data. Use the account's own delete page first. A written request to the company's privacy contact is the backup plan, and a confirmation email is worth keeping.</p>
+        <p><strong>Recycling is a real errand.</strong> An official e-waste park or a shop take-back bin is usually free. A gadget that still receives {% include term.html t="firmware" %} updates can be donated instead, but only after the account is gone and the screen shows its welcome page.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you press the reset, you approve any deletion, and you keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Wiping the computer that holds the only family photos.</strong> Fix: stop when the spare copy is missing, and do not reset anything that day. Undo: a factory reset cannot bring those photos back. That is why the spare comes first.</li>
+          <li><strong>Deleting the app, then calling the account gone.</strong> Fix: sign in to the service on another device and look for the account, or check for a "delete account" page. Undo: complete the deletion later from any browser. The old password still works until you do.</li>
+          <li><strong>The old gadget goes in the kitchen bin.</strong> Fix: stop, take it out safely, and keep it away from heat until an adult carries it to a take-back point. Undo: never put it in the recycling box with paper either. Batteries need the electronics door, not the blue bin.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/factory-reset/' | relative_url }}">Factory reset</a></li>
+          <li><a href="{{ '/appendix/user-deletion/' | relative_url }}">User deletion</a></li>
+          <li><a href="{{ '/appendix/right-to-erasure/' | relative_url }}">Right to erasure</a></li>
+          <li><a href="{{ '/appendix/e-waste/' | relative_url }}">E-waste</a></li>
+          <li><a href="{{ '/appendix/esg/' | relative_url }}">ESG</a></li>
+          <li><a href="{{ '/appendix/asset-inventory/' | relative_url }}">Asset inventory</a></li>
+          <li><a href="{{ '/appendix/deregister/' | relative_url }}">Deregister</a></li>
+          <li><a href="{{ '/lessons/a1-16-lost-phone/' | relative_url }}">Back: The Lost-Phone Plan</a></li>
+          <li><a href="{{ '/lessons/a1-19-cadet-master-checklist/' | relative_url }}">Next: The Cadet Master Checklist</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a1-19-cadet-master-checklist/' | relative_url }}">Next lesson: The Cadet Master Checklist</a></p>
+</article>
+<script src="{{ '/assets/js/gadget.js' | relative_url }}"></script>

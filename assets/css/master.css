@@ -1,0 +1,373 @@
+/* Lesson 19: the Arc 1 master audit. Shared type, pills, drawers, and
+   progress come from passport.css. */
+
+.ready-card {
+  margin: 1rem 0 1.2rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #d8e6ff;
+}
+
+.ready-line {
+  margin: 0 0 0.5rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.ready-bar {
+  height: 1rem;
+  background: #eef2f9;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ready-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #35c46b;
+  transition: width 0.3s ease;
+}
+
+.ready-note {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ready-card.is-done {
+  background: #f3fff4;
+  border-color: #0c6a3e;
+  box-shadow: 6px 6px 0 #c7f0d2;
+}
+
+.pillar {
+  margin: 1.2rem 0;
+  padding: 0.85rem 0.9rem 1rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+}
+
+.pillar-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.7rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pillar-head h3 {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.pillar-count {
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  background: #ffe066;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pillar-sub {
+  margin: 0.3rem 0 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.audit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.7rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 0 0.4rem;
+  padding: 0.5rem 0.55rem;
+  background: #fbfcff;
+  border: 2px solid #d5dcea;
+  border-radius: 14px;
+}
+
+.audit-item:last-child {
+  margin-bottom: 0;
+}
+
+.audit-item.is-ready {
+  background: #f1fff3;
+  border-color: #0c6a3e;
+}
+
+.audit-check {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.audit-check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.audit-box {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.12rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 7px;
+}
+
+.audit-check input:checked + .audit-box {
+  background: #35c46b;
+  border-color: #0c6a3e;
+  position: relative;
+}
+
+.audit-check input:checked + .audit-box::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: Verdana, "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.audit-check input:focus-visible + .audit-box {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.audit-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.audit-text strong {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.9rem;
+  margin-right: 0.15rem;
+}
+
+.review-link {
+  flex: 0 0 auto;
+  margin-left: 2.05rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.print-row {
+  margin: 1.1rem 0 0.6rem;
+}
+
+/* Call to action */
+
+.exam-cta {
+  margin: 1rem 0 0;
+  padding: 1rem 1.05rem;
+  background: #fff8d6;
+  border: 4px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 7px 7px 0 #ffe0b8;
+}
+
+.exam-cta-title {
+  margin: 0 0 0.3rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.exam-cta .button {
+  margin: 0.2rem 0;
+}
+
+.exam-cta.is-ready {
+  background: #e5fff3;
+  border-color: #0c6a3e;
+  box-shadow: 7px 7px 0 #c7f0d2;
+}
+
+/* The printable sheet is hidden on screen. */
+
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .wave,
+  .skip-link {
+    display: none !important;
+  }
+
+  .passport > *:not(#master-print) {
+    display: none !important;
+  }
+
+  #master-print {
+    display: block !important;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  body,
+  main,
+  .passport {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  main {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .print-head {
+    border-bottom: 2px solid #000;
+    padding-bottom: 2mm;
+    margin-bottom: 5mm;
+  }
+
+  #master-print .print-title {
+    margin: 0;
+    font-size: 16pt;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  #master-print .print-sub {
+    margin: 1mm 0 0;
+    font-size: 9pt;
+  }
+
+  .print-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6mm;
+  }
+
+  #master-print p,
+  #master-print li {
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  #master-print .print-pillar-title {
+    margin: 0 0 2mm;
+    font-size: 10.5pt;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .print-pillar ul {
+    margin: 0 0 4mm;
+    padding: 0;
+    list-style: none;
+  }
+
+  .print-pillar li {
+    display: flex;
+    gap: 2mm;
+    align-items: flex-start;
+    margin: 0 0 3.2mm;
+  }
+
+  .print-box {
+    flex: 0 0 auto;
+    width: 4.2mm;
+    height: 4.2mm;
+    margin-top: 0.5mm;
+    border: 1.2pt solid #000;
+    border-radius: 1mm;
+    font-size: 8pt;
+    line-height: 3.4mm;
+    text-align: center;
+  }
+
+  .print-pillar li.is-ready .print-box::after {
+    content: "✓";
+  }
+
+  #master-print .print-ready-line {
+    margin: 5mm 0 2mm;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  #master-print .print-sign {
+    margin: 0 0 3mm;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  #master-print .print-foot {
+    margin: 4mm 0 0;
+    padding-top: 2mm;
+    border-top: 1px solid #000;
+    font-size: 8.5pt;
+  }
+}
+
+@media (max-width: 40rem) {
+  .pillar {
+    padding: 0.75rem 0.7rem 0.9rem;
+  }
+
+  .audit-check {
+    flex-basis: 100%;
+  }
+
+  .review-link {
+    margin-left: 2.05rem;
+  }
+
+  .ready-line {
+    font-size: 1.15rem;
+  }
+}

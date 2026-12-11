@@ -35,6 +35,11 @@ used_in:
     path: "/lessons/a1-16-lost-phone/"
   - label: "The Box Lives Here"
     path: "/lessons/a1-17-box-lives-here/"
+  - label: "The Cadet Master Checklist"
+    path: "/lessons/a1-19-cadet-master-checklist/"
+  - label: "The Cadet CFSO Exam"
+    path: "/lessons/a1-20-cadet-exam/"
+
 ---
 
 This is a CFSO word. The Wikipedia page is about disaster recovery in general.

@@ -1,0 +1,145 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-exam"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · Graduation</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🎯 </span>Pass: 12 / 15 (80%)</li>
+      <li><span aria-hidden="true">🏅 </span>Unlocks Arc 2</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="15"
+      aria-valuenow="0"
+      aria-valuetext="Question 0 of 15.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">Question 0 of 15.</p>
+    {% include mascot.html text="No trick questions today. Every choice is one you already practised in Arc 1, with a parent nearby." %}
+    {% capture goal_html %}
+    <p>Pass at least 12 out of 15 real-life CFSO challenges to prove your Arc 1 habits and unlock Arc 2: The Home Street.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Every firefighter runs a final test before earning their helmet. No trick questions, just real choices you already practised.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Fifteen questions, one at a time. A parent sits nearby but does not answer for you. Your score stays in this browser. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <p class="exam-banner"><span aria-hidden="true">🔒 </span><strong>Privacy and fairness:</strong> no real passwords or personal info needed. If you miss a question, we show you which lesson to review, and you can try again anytime.</p>
+  </header>
+
+  <section id="exam">
+    <h2 class="tilt"><span aria-hidden="true">🎓 </span>The graduation exam</h2>
+
+    <div id="exam-intro">
+      <ul class="exam-rules-list">
+        <li><strong>15 questions.</strong> Each one is a small real-life scene.</li>
+        <li><strong>12 correct to pass.</strong> That is 80 percent, like a real driving theory test.</li>
+        <li><strong>No timer.</strong> Read slowly. Guessing fast is not a skill.</li>
+        <li><strong>Retakes are free.</strong> A retake reshuffles the answer choices.</li>
+      </ul>
+      <p class="exam-start-row">
+        <button type="button" class="button exam-start" id="exam-start">Start the Cadet Exam</button>
+      </p>
+      <p class="fine-print" id="exam-last" hidden></p>
+      <noscript>
+        <p>Turn on JavaScript to take the exam. The closed-book version is the master checklist in Lesson 1.19.</p>
+      </noscript>
+    </div>
+
+    <div id="exam-run" hidden>
+      <div class="exam-top">
+        <p class="exam-count" id="exam-count">Question 1 of 15</p>
+        <p class="exam-live" id="exam-live" aria-live="polite"></p>
+      </div>
+      <div class="exam-bar" aria-hidden="true">
+        <span class="exam-bar-fill" id="exam-bar-fill" style="width: 0%"></span>
+      </div>
+      <p class="exam-prompt" id="exam-prompt"></p>
+      <div class="exam-options" id="exam-options" role="group" aria-labelledby="exam-prompt"></div>
+      <p class="exam-actions">
+        <button type="button" class="button" id="exam-next" disabled>Next question</button>
+        <button type="button" class="quiet-button" id="exam-quit">Stop for now</button>
+      </p>
+      <p class="fine-print" id="exam-hint">Pick one answer. You can change it until you press Next.</p>
+    </div>
+
+    <div id="exam-result" hidden>
+      <div class="result-pass" id="result-pass" hidden>
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+        <p class="exam-pass-title">🎉 PASSED! Arc 1 Cadet Habits Mastered!</p>
+        <p class="exam-pass-badge">{% include badge.html rank=page.rank %}</p>
+        <p class="exam-pass-score" id="exam-pass-score"></p>
+        <p class="exam-pass-copy">Every gate in the fort has a habit behind it. Locks, copies, codes, and a clean goodbye for old gear.</p>
+        <p class="exam-pass-actions">
+          <a class="button" href="{{ '/cert/' | relative_url }}"><span aria-hidden="true">🖨️ </span>Go to My Cadet Certificate</a>
+          <a class="button" href="{{ '/lessons/a2-01-post-office/' | relative_url }}"><span aria-hidden="true">🏘️ </span>Start Arc 2: The Home Street →</a>
+        </p>
+        <p class="exam-highfive-row">
+          <button type="button" class="button exam-highfive" id="exam-highfive"><span aria-hidden="true">🤝 </span>Parent Co-Pilot high-five</button>
+          <span class="exam-highfive-note" id="exam-highfive-note">Tap it together with a parent to add the last +5 XP.</span>
+        </p>
+      </div>
+
+      <div class="result-fail" id="result-fail" hidden>
+        <p class="exam-fail-title">Almost there, Cadet!</p>
+        <p class="exam-fail-score" id="exam-fail-score"></p>
+        <div class="mascot-line">
+          <img src="{{ '/assets/img/mascot.svg' | relative_url }}" width="96" height="96" alt="">
+          <p class="speech">Review the clues below and try again. Every pro practises, and a retake gets fresh answer choices.</p>
+        </div>
+        <h3 class="missed-title">Clues for the ones that got away</h3>
+        <ul class="missed-list" id="missed-list"></ul>
+        <p class="exam-actions">
+          <button type="button" class="button" id="exam-retake"><span aria-hidden="true">🔄 </span>Retake Exam</button>
+          <a class="button quiet-link" href="{{ '/lessons/a1-19-cadet-master-checklist/' | relative_url }}">Open the master checklist</a>
+        </p>
+      </div>
+
+      <p class="fine-print exam-retake-line" id="exam-pass-retake" hidden>
+        <button type="button" class="quiet-button" id="exam-retake-pass">Take it again for fun</button>
+      </p>
+    </div>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>What this exam is.</strong> It is a fifteen-question learning check, written for a child who has finished Arc 1. It is not an accredited qualification, and it does not leave this browser.</p>
+        <p><strong>How to sit with your child.</strong> Stay nearby, read a question aloud if asked, and let the choice be theirs. If they ask "is this right?", the honest answer is "say what you would do at home, then press your choice."</p>
+        <p><strong>If the score is below 12.</strong> The page lists only the missed questions with a one-line explanation and a link back to the lesson. That list is a better study plan than the score. Two short reviews usually move a score from 10 to 13.</p>
+        <p><strong>What passing unlocks.</strong> A pass unlocks Arc 2: The Home Street, where the family looks at the router, house numbers, and the guest Wi-Fi street. The same co-pilot rule continues there: your child reads and points, and you press the buttons that can change the network.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <ul>
+          <li><a href="{{ '/appendix/exam/' | relative_url }}">Exam</a></li>
+          <li><a href="{{ '/appendix/pass-mark/' | relative_url }}">Pass mark</a></li>
+          <li><a href="{{ '/lessons/a1-19-cadet-master-checklist/' | relative_url }}">Back: The Cadet Master Checklist</a></li>
+          <li><a href="{{ '/lessons/a2-01-post-office/' | relative_url }}">Next arc: The Post Office in the Hallway</a></li>
+          <li><a href="{{ '/cert/' | relative_url }}">Check a certificate</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a2-01-post-office/' | relative_url }}">Next arc: The Post Office in the Hallway</a></p>
+</article>
+<script src="{{ '/assets/js/exam.js' | relative_url }}"></script>
