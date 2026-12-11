@@ -146,7 +146,7 @@ Run this before finishing any post. Report any failures to the user.
 - Every lesson front matter has `access` (`free` or `paid`) and `track` (`main` or `side`).
 - Arc 1 is free. A missing `access` on an Arc 1 lesson stays free. A missing `access` on any other lesson is paid. `side_quest: true` keeps those points off the Officer and Chief lines.
 - Base points come from the lesson rank: 10 Cadet, 15 Officer, 20 Chief. Optional `extra_points` are added when the mission is ticked.
-- The lesson layout includes the progress box: Mark as done, a quick-check checkbox (+5), a mission checkbox (+5), and a parent-check checkbox (+5).
+- The lesson layout includes the Mission Checklist. The four saved keys stay `done`, `quiz`, `mission`, and `parent_check`. The card shows 5 XP for each tick, 20 XP in all. Rank points on the server stay separate: base points when `done` is ticked, plus 5, plus 5, plus 5, plus any `extra_points` on the mission.
 - Main-path ranks: Cadet from 0, the Cadet certificate at 25 points, Officer at 460, Chief at 1085. Side-quest points are stickers and do not move Officer or Chief.
 - Arc 1 can be read with no account. Ticks for a logged-out reader stay in localStorage on that browser.
 - A parent may register, verify an email, and add student nicknames. The parent pays. The child does not get a login and does not type a card.

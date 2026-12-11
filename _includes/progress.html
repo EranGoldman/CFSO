@@ -1,6 +1,7 @@
 {% comment %}
   The lesson layout includes this box. Logged-out ticks stay in this browser.
   A logged-in parent saves them for the selected nickname.
+  The four keys stay done, quiz, mission, and parent_check.
 {% endcomment %}
 {% assign progress_base = 10 %}
 {% if page.rank == "Officer" %}
@@ -8,20 +9,55 @@
 {% elsif page.rank == "Chief" %}
   {% assign progress_base = 20 %}
 {% endif %}
-<section id="progress-save" class="box box-checkpoint">
-  <h2 class="tilt"><span aria-hidden="true">✅</span> Save your progress</h2>
+<section id="progress-save" class="box box-checkpoint mission-check">
+  <h2 class="tilt mission-check-title"><span aria-hidden="true">🏆 </span>Mission Checklist</h2>
   <div
     id="cfso-progress"
     data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
     data-accounts="{% if site.accounts_enabled %}yes{% else %}no{% endif %}"
     data-base="{{ progress_base }}"
     data-extra="{{ page.extra_points | default: 0 }}">
-    <label class="tick"><input type="checkbox" data-key="done"> Mark as done</label>
-    <label class="tick"><input type="checkbox" data-key="quiz"> Quick check done (+5)</label>
-    <label class="tick"><input type="checkbox" data-key="mission"> Mission done (+5)</label>
-    <label class="tick"><input type="checkbox" data-key="parent_check"> Parent check (+5)</label>
-    <p class="meta-line" data-points></p>
-    <p class="meta-line" data-note></p>
+    <div class="mission-grid">
+      <div class="mission-tasks">
+        <label class="mission-row">
+          <input type="checkbox" data-key="done">
+          <span class="mission-mark" aria-hidden="true"></span>
+          <span class="mission-copy"><span aria-hidden="true">📖 </span>I read this lesson</span>
+          <span class="xp-pill">+5 XP</span>
+        </label>
+        <label class="mission-row">
+          <input type="checkbox" data-key="quiz">
+          <span class="mission-mark" aria-hidden="true"></span>
+          <span class="mission-copy"><span aria-hidden="true">🧠 </span>Passed the Quick Check</span>
+          <span class="xp-pill">+5 XP</span>
+        </label>
+        <label class="mission-row">
+          <input type="checkbox" data-key="mission">
+          <span class="mission-mark" aria-hidden="true"></span>
+          <span class="mission-copy"><span aria-hidden="true">🛡️ </span>Finished the Mission</span>
+          <span class="xp-pill">+5 XP</span>
+        </label>
+        <label class="mission-row mission-row-parent">
+          <input type="checkbox" data-key="parent_check">
+          <span class="mission-mark" aria-hidden="true"></span>
+          <span class="mission-copy">
+            <span class="mission-label"><span aria-hidden="true">🤝 </span>Parent Co-Pilot Check</span>
+            <span class="mission-sub">Tap together with a parent!</span>
+          </span>
+          <span class="xp-pill">+5 XP</span>
+        </label>
+      </div>
+      <aside class="mission-score" id="mission-score">
+        <div class="xp-ring" id="xp-ring" style="--xp: 0">
+          <p class="xp-count"><span data-points>0 / 20</span><span class="xp-unit">XP</span></p>
+        </div>
+        <p class="xp-status" data-xp-status>Ready to earn your stars?</p>
+      </aside>
+    </div>
+    <div class="mission-foot">
+      <p class="mission-note" data-note>💾 Saved on this device! Ask a parent to log in so your badges stay safe.</p>
+      <a class="button mission-login" data-login href="{{ '/login' | relative_url }}">Parent Login</a>
+    </div>
   </div>
 </section>
 <script src="{{ '/assets/js/progress.js' | relative_url }}"></script>
