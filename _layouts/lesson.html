@@ -83,14 +83,7 @@ layout: default
   {% include mascot.html text=page.summary %}
   {% endif %}
 
-  <section id="goal">
-    <h2 class="tilt"><span aria-hidden="true">🎯</span> Goal</h2>
-    {% if goal_html == blank %}
-    <p class="empty-note">This section is empty. Add {% raw %}{% include goal.html text="..." %}{% endraw %} on its own line, at column 0.</p>
-    {% else %}
-    {{ goal_html }}
-    {% endif %}
-  </section>
+  {% include goal-card.html %}
 
   <section id="time-and-cost">
     <h2 class="tilt"><span aria-hidden="true">⏳</span> Time and Cost</h2>
@@ -101,15 +94,6 @@ layout: default
       <p><strong>Last checked:</strong> <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time></p>
       {% endif %}
     </div>
-  </section>
-
-  <section id="analogy">
-    <h2 class="tilt"><span aria-hidden="true">🌈</span> Analogy</h2>
-    {% if analogy_html == blank %}
-    <p class="empty-note">This section is empty. Add {% raw %}{% include analogy.html text="..." %}{% endraw %} on its own line, at column 0.</p>
-    {% else %}
-    {{ analogy_html }}
-    {% endif %}
   </section>
 
   <section id="before-you-start">

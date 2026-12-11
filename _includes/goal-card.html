@@ -1,0 +1,31 @@
+{% comment %}
+  One card for a lesson goal and its analogy.
+  Set goal_html and analogy_html before including this.
+  Both blank: print nothing.
+  Goal only: Mission Goal.
+  Analogy only: Picture This.
+  Both: Mission Goal, then a Picture it like this strip.
+{% endcomment %}
+{%- assign goal_card_goal = goal_html | strip -%}
+{%- assign goal_card_analogy = analogy_html | strip -%}
+{%- if goal_card_goal != blank or goal_card_analogy != blank -%}
+<section class="goal-card{% if goal_card_goal == blank %} goal-card-picture{% endif %}" id="{% if goal_card_goal != blank %}goal{% else %}analogy{% endif %}">
+  {%- if goal_card_goal != blank -%}
+  <h2 class="tilt goal-card-title"><span aria-hidden="true">🎯 </span>Mission Goal</h2>
+  <div class="goal-card-body">
+    {{ goal_html }}
+  </div>
+  {%- else -%}
+  <h2 class="tilt goal-card-title"><span aria-hidden="true">💡 </span>Picture This</h2>
+  <div class="goal-card-body">
+    {{ analogy_html }}
+  </div>
+  {%- endif -%}
+  {%- if goal_card_goal != blank and goal_card_analogy != blank -%}
+  <div class="goal-card-analogy">
+    <p class="goal-card-kicker"><span aria-hidden="true">💡 </span>Picture it like this:</p>
+    {{ analogy_html }}
+  </div>
+  {%- endif -%}
+</section>
+{%- endif -%}

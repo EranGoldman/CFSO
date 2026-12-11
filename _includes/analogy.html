@@ -4,9 +4,8 @@
 {{ include.text | markdownify | strip }}
 </div>
 {%- else -%}
-<section class="slot-inline">
-<h2 class="tilt"><span aria-hidden="true">🌈</span> Analogy</h2>
-{{ include.text | markdownify }}
-</section>
+{%- assign goal_html = "" -%}
+{%- capture analogy_html -%}{{ include.text | markdownify }}{%- endcapture -%}
+{%- include goal-card.html -%}
 {%- endif -%}
 {%- endif -%}

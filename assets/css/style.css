@@ -402,10 +402,101 @@ ul.appendix-jump {
   border-color: var(--chief-ink);
 }
 
-.term {
+a.term {
+  display: inline;
+  padding: 0.05em 0.4em 0.08em;
+  border-radius: 0.55em;
+  background: #eef5ff;
+  color: #1b263b;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
+}
+
+a.term .term-word {
+  text-decoration: underline dotted #123a8f;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1.5px;
+}
+
+a.term .term-book {
+  margin-left: 0.2em;
+  text-decoration: none;
+}
+
+a.term:hover,
+a.term:focus-visible {
+  background: #d7e8ff;
+}
+
+a.term:hover .term-word,
+a.term:focus-visible .term-word {
+  text-decoration-thickness: 2.5px;
+}
+
+.goal-card {
+  margin-top: 1.15rem;
+  padding: 0.2rem 1rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+  color: #1b263b;
+}
+
+.goal-card-picture {
+  background: #fffbe6;
+}
+
+.goal-card h2.goal-card-title {
+  display: inline-block;
+  margin: -0.95rem 0 0.85rem;
+  padding: 0.18rem 0.7rem;
+  background: #ffe066;
+  color: #1b263b;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.goal-card .goal-card-body,
+.goal-card .goal-card-analogy {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1b263b;
+}
+
+.goal-card .goal-card-body p,
+.goal-card .goal-card-analogy p {
+  margin: 0 0 0.55rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #1b263b;
+}
+
+.goal-card .goal-card-body p:last-child,
+.goal-card .goal-card-analogy p:last-child {
+  margin-bottom: 0;
+}
+
+.goal-card-analogy {
+  margin-top: 0.8rem;
+  padding: 0.7rem 0.85rem;
+  background: #fffbe6;
+  border-radius: 14px;
+  border-left: 6px solid #ffe066;
+}
+
+.goal-card .goal-card-kicker {
+  margin-bottom: 0.3rem;
+  font-weight: 800;
 }
 
 .option-num {

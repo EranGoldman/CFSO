@@ -38,12 +38,13 @@ layout: default
     <button type="button" class="button" id="safety-ok" aria-pressed="false">A parent is here</button>
   </section>
 
-  <section class="goal-card" id="goal">
-    <h2 class="tilt">Goal</h2>
-    <p>By the end, a parent has started Passbolt, saved the recovery kit on paper, added one fake secret, and stopped the lab.</p>
-    <p>Where it runs, cheapest first: an old computer the family already owns (EUR 0). A Pi is not this quest. A free or paid online server is not this quest. Do not put this lab on the public internet.</p>
-    <p>Does this computer fit? Passbolt's Docker page does not list a memory number. It asks for Docker, and on Linux a user who can run Docker without sudo. It also asks for email sending (SMTP) and a correct clock (NTP). A sleeping laptop stops the lab.</p>
-  </section>
+  {% capture goal_html %}
+  <p>By the end, you can watch a parent start Passbolt, save the recovery kit on paper, add one fake secret, and stop the lab.</p>
+  <p>Where it runs, cheapest first: an old computer the family already owns (EUR 0). A Pi is not this quest. A free or paid online server is not this quest. Do not put this lab on the public internet.</p>
+  <p>Does this computer fit? Passbolt's Docker page does not list a memory number. It asks for Docker, and on Linux a user who can run Docker without sudo. It also asks for email sending (SMTP) and a correct clock (NTP). A sleeping laptop stops the lab.</p>
+  {% endcapture %}
+  {% assign analogy_html = "" %}
+  {% include goal-card.html %}
 
   <section id="steps">
     <h2 class="tilt"><span aria-hidden="true">🪜 </span>Parent runs these</h2>

@@ -7,6 +7,8 @@ wikipedia: "https://en.wikipedia.org/wiki/Computer_security"
 used_in:
   - label: "Locks You Can Touch"
     path: "/lessons/a1-14-locks/"
+  - label: "Pocket Keyring"
+    path: "/side-quests/mobile-vault-app/"
 ---
 
 This is a CFSO phrase. The Wikipedia page is computer security in general.

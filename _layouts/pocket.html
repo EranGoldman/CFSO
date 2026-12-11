@@ -1,0 +1,144 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-pocket"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">📱 </span>Kid's phone/tablet</li>
+      <li><span aria-hidden="true">🤝 </span>Parent co-pilot required</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Carry ONLY your own keys—locked behind two doors!" %}
+    {% capture goal_html %}
+    <p>You can open one of your three kid keys on your phone, using the {% include term.html t="vault" %} app. A parent's bank never rides along.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Your pocket gets a key ring with three house keys. It does not get the key to the bank.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Lesson 4 is done, or a parent already saved three kid keys. Use the phone the kid already has. Do not buy a new phone. The app download is EUR 0. Do not type a card on this page.</p>
+  </header>
+
+  <section class="safety-stop" id="safety">
+    <h2 class="tilt">Safety rule</h2>
+    <p><strong>Do not sign this phone into the parent's full admin vault.</strong></p>
+    <p>A parent uses a separate kid {% include term.html t="account" %} inside the family plan, or a shared {% include term.html t="vault" %} that holds only kid and non-critical keys. Banking and parent admin logins never touch this phone.</p>
+    <p>Bitwarden's help says a family can put shared logins in a collection and choose who may open that collection. 1Password's help says each person has a private vault, and a family shares only the vaults they pick. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <button type="button" class="button" id="safety-ok" aria-pressed="false">The phone will see kid keys only</button>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣 </span>Five phone steps</h2>
+    <p>A parent is the {% include term.html t="co-pilot" %} and taps the store and the sign-in. You read the names.</p>
+
+    <article class="step-card" data-step="store">
+      <p class="step-num" aria-hidden="true">1</p>
+      <h3>Check the store label</h3>
+      <p>Open the official Apple App Store or Google Play Store. Find the vault you already chose.</p>
+      <ul>
+        <li><strong>Bitwarden Password Manager.</strong> The seller is Bitwarden Inc on both stores.</li>
+        <li><strong>1Password: Password Manager.</strong> The seller is AgileBits Inc. on the App Store, and AgileBits on Google Play.</li>
+      </ul>
+      <p>If the seller name does not match, stop. Do not install it.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The seller name matched</button>
+    </article>
+
+    <article class="step-card" data-step="wake">
+      <p class="step-num" aria-hidden="true">2</p>
+      <h3>Check door #1</h3>
+      <p>The phone already needs a PIN, passcode, or face or finger check to wake up. That is the {% include term.html t="screen lock" %}. If it wakes with no secret, a parent turns one on before the vault app.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The phone already locks</button>
+    </article>
+
+    <article class="step-card" data-step="signin">
+      <p class="step-num" aria-hidden="true">3</p>
+      <h3>Sign in to the kid's vault and set auto-lock</h3>
+      <p>Sign in together. Look at the list. You should see only the kid's keys. If a bank or a parent email is there, stop and sign out.</p>
+      <p>A parent sets the vault to lock after a short wait, then unlock with face, finger, or PIN. In Bitwarden that is Settings → Account security → Session timeout. Bitwarden's help lists a short choice such as 1 minute, and the action should be Lock. 1Password has its own lock setting in the app. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+      <button type="button" class="button step-done" aria-pressed="false">Only kid keys, and it locks</button>
+    </article>
+
+    <article class="step-card" data-step="fill">
+      <p class="step-num" aria-hidden="true">4</p>
+      <h3>Turn on system autofill</h3>
+      <p>{% include term.html t="autofill" %} offers a saved login when the address matches. On iPhone, both vendors say: Settings → General → AutoFill &amp; Passwords. Turn on AutoFill Passwords and Passkeys, then turn on your vault app.</p>
+      <p>On Android, open the vault app and its Autofill setting. Bitwarden says Settings → Autofill → Autofill services, then pick Bitwarden. 1Password says Settings → Autofill → Open Settings, then pick 1Password. The phone's own list opens from the app. Menus differ by phone.</p>
+      <p class="speech">Bonus shield: autofill looks at the real web address. A fake {% include term.html t="phishing" %} site with a different address should not get your password.</p>
+      <button type="button" class="button step-done" aria-pressed="false">Autofill is on</button>
+    </article>
+
+    <article class="step-card" data-step="prove">
+      <p class="step-num" aria-hidden="true">5</p>
+      <h3>Prove one key on the phone</h3>
+      <p>Log out of one of your three non-critical apps or sites. Sign back in with vault autofill. If the fill does not appear, a parent checks that the saved website name matches the real address.</p>
+      <button type="button" class="button step-done" aria-pressed="false">One key opened</button>
+    </article>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You hold the admin login. The phone signs in as the kid, or into one shared vault that has only kid keys. You can sign that phone out later from your own computer, using the vault's own account page.</p>
+        <p>Bitwarden: share a collection, not every collection. 1Password: share one family vault, not your private vault. Do not type a card to upgrade during this quest.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>The phone is lost.</strong> Fix: the screen lock and the vault auto-lock are the first two doors. A parent signs that phone out of the vault from the parent's own account. Undo: when the phone is back, sign in again only to the kid keys.</li>
+          <li><strong>Autofill is not popping up.</strong> Fix: a parent checks that the saved website address matches the page on the phone. On iPhone, confirm the vault app is on under Settings → General → AutoFill &amp; Passwords. On Android, open Autofill inside the vault app again. Undo: you can still copy the login from the open vault with a parent watching. Do not type it into a note.</li>
+          <li><strong>The parent's vault was signed in by accident.</strong> Fix: sign out now. Undo: remove any kid device from the parent account, then sign in with the kid account or the kid-only shared vault.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">⭐ </span>Sticker check</h2>
+    <p>One question. Pass it and the pocket sticker unlocks. It does not change Cadet rank.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Unlock the sticker</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Pocket Keyring sticker</p>
+      <p>Optional sticker. It does not block Cadet rank.</p>
+    </div>
+    <noscript>
+      <p>The phone should hold only the kid's keys. A parent's bank stays off this phone.</p>
+    </noscript>
+  </section>
+
+  <section id="finish" class="finish-card">
+    <p class="button-row">
+      <a class="button" href="{{ '/lessons/a1-04-three-keys/' | relative_url }}">Back to Three Keys Move In</a>
+      <a class="button" href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Next lesson: The Second Lock</a>
+    </p>
+  </section>
+</article>
+<script src="{{ '/assets/js/pocket.js' | relative_url }}"></script>

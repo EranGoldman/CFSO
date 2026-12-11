@@ -9,6 +9,10 @@ used_in:
     path: "/lessons/a1-01-passport/"
   - label: "The Family Vault"
     path: "/lessons/a1-03-family-vault/"
+  - label: "Three Keys Move In"
+    path: "/lessons/a1-04-three-keys/"
+  - label: "Pocket Keyring"
+    path: "/side-quests/mobile-vault-app/"
   - label: "Build a Local Vault with Passbolt & Docker"
     path: "/side-quests/passbolt-docker/"
 ---

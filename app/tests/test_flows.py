@@ -259,7 +259,14 @@ def test_legal_pages_state_the_rules(client):
     assert b"one-time fee" in terms.data
     assert b"Aumint.io S.\xc3\xa0 r.l.-S" in terms.data
     assert b"14 days" in refunds.data
-    assert b"CONTACT_EMAIL" in privacy.data
+    assert b"certificates stay until you delete the account" in refunds.data
+    assert b"dpo@aumint.io" in privacy.data
+    assert b"B251668" in privacy.data
+    assert b"LU33372867" in terms.data
+    assert b"DigitalOcean" in privacy.data
+    assert b"L-4279 Esch-sur-Alzette" in refunds.data
+    assert b"cnpd.public.lu" in privacy.data
+    assert b"cfso.progress.v1" in privacy.data
 
 
 def test_logout_invalidates_session(client, app):

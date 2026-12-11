@@ -15,7 +15,8 @@
   font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
 }
 
-.passport h2.tilt.mission-check-title {
+.passport h2.tilt.mission-check-title,
+.passport h2.tilt.goal-card-title {
   font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
   font-weight: 800;
   font-style: normal;

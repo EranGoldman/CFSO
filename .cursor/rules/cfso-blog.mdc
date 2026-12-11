@@ -12,3 +12,4 @@ This repo is the CFSO (Chief Family Security Officer) blog for kids 12+ with no 
 - Include a parent box and a "what could go wrong" section in every post.
 - Never include secrets, real IPs or family data in files or examples.
 - Never invent commands, versions or prices. Verify against official docs.
+- stop grok builds terminals as soon as the build done

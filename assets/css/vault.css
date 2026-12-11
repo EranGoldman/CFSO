@@ -1,6 +1,5 @@
 /* Lesson 3 extras. Shared type and drawers live in passport.css. */
 
-.goal-card,
 .quest-callout,
 .vault-option {
   margin-top: 0.8rem;
@@ -11,7 +10,6 @@
   box-shadow: 6px 6px 0 #ffd0e4;
 }
 
-.goal-card p:last-child,
 .quest-callout p:last-child {
   margin-bottom: 0;
 }

@@ -1,0 +1,166 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-keys"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · {{ page.rank }}</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🔑 </span>Rank: {{ page.rank | escape }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Three everyday boxes first. The treasure chest stays put!" %}
+    {% capture goal_html %}
+    <p>Move 3 of your own everyday logins into the family {% include term.html t="vault" %}—and prove every new key unlocks its door!</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Moving into a new house? Don't haul the treasure chest first—start by carrying three everyday boxes so you learn the hallway.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Finish The Family Vault. A parent is in the room. The vault already opens. You will not type a real {% include term.html t="password" %} on this page.</p>
+  </header>
+
+  <section class="safety-stop" id="safety">
+    <h2 class="tilt">Safety stop</h2>
+    <p><strong>Save the big doors for later!</strong> Do not practice on a parent's banking, main email, or phone master {% include term.html t="account" %} today.</p>
+    <p>Pick kid-owned or non-critical doors: a game, a reading or homework app, a hobby site, or a streaming profile.</p>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">👣 </span>Five small moves</h2>
+    <p>A parent types every secret. You point. One {% include term.html t="password manager" %} is the only key ring.</p>
+
+    <article class="step-card" data-step="pick">
+      <p class="step-num" aria-hidden="true">1</p>
+      <h3>Pick 3 low-stakes keys</h3>
+      <p>Choose three everyday doors. Leave the parent's bank, main email, and phone account alone.</p>
+      <div class="door-board" id="practice-doors">
+        <p class="door-title">My 3 Practice Doors</p>
+        <p>Tap the kinds you will move. Do not type a real password here.</p>
+        <div class="door-row">
+          <button type="button" class="door" data-door="game" aria-pressed="false"><span aria-hidden="true">🎮 </span>Game</button>
+          <button type="button" class="door" data-door="school" aria-pressed="false"><span aria-hidden="true">📚 </span>School/Reading</button>
+          <button type="button" class="door" data-door="hobby" aria-pressed="false"><span aria-hidden="true">🎨 </span>Hobby</button>
+        </div>
+        <p id="door-note" aria-live="polite">0 of 3 kinds picked.</p>
+      </div>
+    </article>
+
+    <article class="step-card" data-step="fresh">
+      <p class="step-num" aria-hidden="true">2</p>
+      <h3>Create a fresh passphrase for key #1</h3>
+      <p>A parent uses the vault's own generator. Make a new {% include term.html t="passphrase" %}. Never reuse an old {% include term.html t="password" %}.</p>
+      <button type="button" class="button step-done" aria-pressed="false">Parent made a new one</button>
+    </article>
+
+    <article class="step-card" data-step="save">
+      <p class="step-num" aria-hidden="true">3</p>
+      <h3>Save it inside the vault</h3>
+      <p>A parent saves the website or app name, the {% include term.html t="username" %}, and the new secret. A {% include term.html t="login" %} is the moment those two match and the door opens.</p>
+      <button type="button" class="button step-done" aria-pressed="false">It is saved</button>
+    </article>
+
+    <article class="step-card" data-step="test">
+      <p class="step-num" aria-hidden="true">4</p>
+      <h3>Test the door</h3>
+      <p>Log out of that one site. Log back in using only the vault. If it fails, the old password is still the key. Do not delete or overwrite the old password until the new login works.</p>
+      <button type="button" class="button step-done" aria-pressed="false">The new key worked</button>
+    </article>
+
+    <article class="step-card" data-step="rest">
+      <p class="step-num" aria-hidden="true">5</p>
+      <h3>Repeat for keys #2 and #3</h3>
+      <p>Do the same two doors. If the browser asks "Save password?", a parent turns that off. The keys live in one safe place: the vault. Then lock the vault.</p>
+      <button type="button" class="button step-done" aria-pressed="false">All three are in</button>
+    </article>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>This {% include term.html t="quiz" %} is two short taps. Pass it and this lesson's Cadet check unlocks. Your rank stays Cadet.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A parent still types the real secrets. Ticking a box is not that job.</p>
+    </div>
+    <noscript>
+      <p>The best first door is a game or a reading site, not a parent's bank or main email. After a new password is saved, log out and log back in before you delete the old one.</p>
+    </noscript>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p>You type every secret. You do not read a password aloud. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
+        <p>Today's three logins are kid-owned or non-critical. Banking, your main email, and the phone's master account wait for another day.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>You practiced on a parent's bank or main email.</strong> Fix: stop. Undo: a parent changes that password from a computer they trust, using the vault.</li>
+          <li><strong>The old password was deleted before the new login worked.</strong> Fix: use the saved old password if it is still in the vault, or the site's own reset with a parent. Undo: next time, test the new login first.</li>
+          <li><strong>A real password was typed into a note or this blog.</strong> Fix: this page has no password box. Undo: a parent changes that password from the vault.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/username/' | relative_url }}">Username</a></li>
+          <li><a href="{{ '/appendix/login/' | relative_url }}">Login</a></li>
+          <li><a href="{{ '/appendix/vault/' | relative_url }}">Vault</a></li>
+          <li><a href="{{ '/appendix/password-manager/' | relative_url }}">Password manager</a></li>
+          <li><a href="{{ '/side-quests/mobile-vault-app/' | relative_url }}">Pocket keyring side quest</a></li>
+          <li><a href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Next: The Second Lock</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done. Your rank is still Cadet.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <aside class="quest-callout" id="side-quest">
+    <p class="quest-kicker">Optional sticker · Does not block Cadet rank</p>
+    <h2 class="tilt">📱 Optional Side Quest: Put Your Keys in Your Pocket!</h2>
+    <p>Install the vault app on your phone with a parent so your 3 keys travel with you.</p>
+    <p><a class="button" href="{{ '/side-quests/mobile-vault-app/' | relative_url }}">Put your keys in your pocket</a></p>
+  </aside>
+
+  <p><a class="button" href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Next lesson: The Second Lock</a></p>
+</article>
+<script src="{{ '/assets/js/keys.js' | relative_url }}"></script>

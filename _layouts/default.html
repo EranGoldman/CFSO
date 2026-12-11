@@ -8,7 +8,7 @@
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} lessons" href="{{ '/feed/lessons.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/mascot.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" %}
+  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" %}
   <link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "passport" %}
@@ -22,6 +22,9 @@
   {% endif %}
   {% if page.layout == "passbolt" %}
   <link rel="stylesheet" href="{{ '/assets/css/passbolt.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "keys" or page.layout == "pocket" %}
+  <link rel="stylesheet" href="{{ '/assets/css/keys.css' | relative_url }}">
   {% endif %}
   {% if page.permalink == "/404.html" or page.permalink == "/cert/" or page.url == "/cert/" %}
   <meta name="robots" content="noindex">

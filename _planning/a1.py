@@ -85,6 +85,7 @@ add(dict(
 """,
 ))
 
+# Hand-built in _layouts/keys.html. Do not regenerate this lesson from the draft below.
 add(dict(
     slug="a1-04-three-keys",
     title="Three Keys Move In",

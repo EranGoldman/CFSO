@@ -2,79 +2,241 @@
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
 <h1 class="tilt">{{ title }}</h1>
-<p class="meta-line">Last updated 2026-12-09.</p>
-<p>These words are the rules for cfso.online. A parent reads them before paying. A child can read them too. The live page is the one that applies. When the words change, the date at the top changes.</p>
-{% if contact_email %}
-<p>Questions and refund requests go to <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>. Write from the email on the parent account.</p>
-{% else %}
-<p class="box box-warning">This server has not published a contact email yet. The operator sets <code>CONTACT_EMAIL</code> before checkout is switched on.</p>
-{% endif %}
+<p class="meta-line">Last updated 2026-12-11. These words are the rules for cfso.online. The live page is the one that applies. When the words change, the date at the top changes.</p>
+<p>A parent reads them before paying. A child can read them too.</p>
+{% set published_email = contact_email or "dpo@aumint.io" %}
+<p>Questions and refund requests go to <a href="mailto:{{ published_email }}">{{ published_email }}</a>. Write from the email on the parent account.</p>
 
 {% if kind == "privacy" %}
-<h2>Who this page is about</h2>
-<p>A parent may register. A child does not get a login and does not type a card. Use a nickname, not the child's full name, school, or email address.</p>
-<p>Aumint.io S.à r.l.-S runs this server and decides what the account stores. This page says what that server stores today.</p>
+<div class="box box-parent">
+  <h2>Plain-English summary for parents and kids</h2>
+  <ul>
+    <li>A child does not get an account, does not type an email, and does not type a card. The course uses a nickname.</li>
+    <li>Until a parent logs in, lesson ticks stay in this browser. After a parent logs in, the ticks for the selected nickname are saved on our server.</li>
+    <li>We do not sell data, and we do not use ad trackers or behaviour profiles. Stripe and the verification email only receive what the payment and that email need.</li>
+    <li>A parent pays once. For 14 days they can ask for the whole fee back. The certificate page stays up until the account is deleted.</li>
+  </ul>
+</div>
 
-<h2>What you can read with no account</h2>
-<p>Arc 1 and the public pages need no account. If nobody is logged in, lesson ticks stay in this browser only, under the name <code>cfso.progress.v1</code>. They are not sent to the server. Clearing the browser's site data removes them.</p>
-
-<h2>What the account stores</h2>
+<h2>Who decides</h2>
+<p>The data controller is Aumint.io S.à r.l.-S. This company decides what the account stores.</p>
 <ul>
-  <li>The parent's email, a hash of the password (not the password itself), and the time they ticked the guardian box, with the version of that box.</li>
-  <li>Whether the email is verified. The verify link is stored as a hash and expires after 48 hours. The server emails that link through the mail server configured on this host. That mail server sees the parent email and the message.</li>
-  <li>Up to 8 student nicknames, and a tick if that nickname may appear on a public certificate.</li>
-  <li>Lesson ticks (done, quick check, mission, parent check), exam scores, and certificate ids.</li>
-  <li>Stripe payment ids, the price id, whether a payment is pending, paid, or refunded, and which nickname it covers. The card number stays at Stripe. This server does not store it.</li>
-  <li>Stripe event ids, so the same payment message is not applied twice.</li>
-  <li>Login tries: the email, whether the try worked, and the time. After 8 failed tries in 15 minutes, login waits. These rows are not removed when you delete the account.</li>
+  <li>Address: 6, rue Jean-Pierre Pierrard, L-4279 Esch-sur-Alzette, Luxembourg</li>
+  <li>RCS Luxembourg: B251668</li>
+  <li>VAT / TVA: LU33372867</li>
+  <li>Website: <a href="https://cfso.online">https://cfso.online</a></li>
+  <li>Privacy email: <a href="mailto:{{ published_email }}">{{ published_email }}</a></li>
 </ul>
+<p>Write to that address for a privacy request. This page does not describe a separate appointment of a data-protection officer.</p>
 
-<h2>The cookie</h2>
-<p>A logged-in parent gets one cookie, <code>cfso_session</code>. It keeps the login, the selected nickname, and a form token. It is not used for ads. On the public site it is only sent over HTTPS. It lasts 14 days. Log out to end it. The site sets no other cookies and loads no analytics, ad scripts, or fonts from another server.</p>
+<h2>Children's privacy</h2>
+<p>GDPR Article 8 applies when a site relies on a child's consent for an online service offered directly to a child. Luxembourg's Law of 1 August 2018 did not set a lower age, so that age stays 16. A child under 16 cannot give that consent alone. A parent or legal guardian has to give it or allow it.</p>
+<p>This site does not ask a child to consent, to register, or to pay. The register page is for a parent. Arc 1 can be read with no account.</p>
+<p>The nickname form asks for a nickname of 1 to 40 characters. It refuses an email address. It has no box for a legal name, a birthday, or a school. It does not test whether the nickname is a real name. If you type a real name, it is stored as the nickname.</p>
+<p>The public certificate shows the nickname only if you tick "Show this nickname on the public certificate page". Otherwise the page says the parent chose to leave the nickname off. It always shows this sentence: "{{ disclaimer }}"</p>
+
+<h2>What we process, why, and how long</h2>
+<p>The legal basis is GDPR Article 6. "Until you delete the account" means until <a href="/delete-account">Delete this account</a> removes the live rows.</p>
+<div class="table-wrap">
+<table class="data">
+  <caption>Data this site processes</caption>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Legal basis</th>
+      <th>How long</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Parent email, a hash of the password (not the password), the time you ticked the guardian box, and the version of that box. Whether the email is verified.</td>
+      <td>Article 6(1)(b). The account is the contract.</td>
+      <td>Until you delete the account.</td>
+    </tr>
+    <tr>
+      <td>The email verification link, stored as a hash. The mail server that sends it sees the parent email and the message.</td>
+      <td>Article 6(1)(b).</td>
+      <td>The link expires after 48 hours. The hash is cleared when you verify. A new link replaces the old hash. If you never verify, the hash stays until you delete the account.</td>
+    </tr>
+    <tr>
+      <td>Up to 8 nicknames, the public-certificate tick, lesson ticks (done, quick check, mission, parent check), exam scores, and certificate ids.</td>
+      <td>Article 6(1)(b).</td>
+      <td>Until you delete the account.</td>
+    </tr>
+    <tr>
+      <td>Stripe checkout id, payment id, price id, whether the payment is pending, paid, or refunded, and which nickname it covers. The card number stays at Stripe. This server does not store it. This server does not store a billing address or a parent's legal name.</td>
+      <td>Article 6(1)(b), to open the paid chapters and to refund.</td>
+      <td>Until you delete the account, on this website. Stripe keeps the payment record under Stripe's own rules. See "Accounting copies" below.</td>
+    </tr>
+    <tr>
+      <td>Login tries: the email, whether the try worked, and the time. After 8 failed tries in 15 minutes, login waits.</td>
+      <td>Article 6(1)(f). Legitimate interest in stopping password guessing.</td>
+      <td>These rows are not removed when you delete the account. This software sets no expiry for them.</td>
+    </tr>
+    <tr>
+      <td>One cookie, <code>cfso_session</code>. It keeps the login, the selected nickname, and a form token. It is HttpOnly and SameSite Lax. When the site is served over HTTPS, the browser sends it only over HTTPS.</td>
+      <td>Article 6(1)(b). Strictly necessary to stay logged in.</td>
+      <td>14 days, or until you log out.</td>
+    </tr>
+    <tr>
+      <td>Browser storage on your device. Logged-out lesson ticks use the name <code>cfso.progress.v1</code>. Hands-on pages can also keep practice notes in this browser under <code>cfso.passport.v1</code>, <code>cfso.passwords.v1</code>, <code>cfso.vault.v1</code>, and <code>cfso.passbolt.v1</code>.</td>
+      <td>Strictly necessary storage on your device, so the page can remember ticks and practice notes. It is not sent to us while you are logged out. When a parent is logged in and a nickname is selected, the four lesson ticks are saved on the server for that nickname. The practice notes stay on the device. If that save fails, the ticks stay in this browser instead.</td>
+      <td>Until you clear this site's data in the browser.</td>
+    </tr>
+    <tr>
+      <td>The public certificate page at <code>/certs/</code> plus an id. It shows the rank (Cadet, Officer, Chief, or Exam), the issue date, and the sentence in the disclaimer. It shows the nickname only if you ticked the box.</td>
+      <td>Article 6(1)(b).</td>
+      <td>Until you delete the account. The link then stops working.</td>
+    </tr>
+    <tr>
+      <td>A short technical log the web server in front of the site may keep: the address, the time, and the page.</td>
+      <td>Article 6(1)(f). Legitimate interest in running and protecting the site. This application does not use that log to build a profile.</td>
+      <td>This application does not set an expiry for that log. [LOG RETENTION]</td>
+    </tr>
+    <tr>
+      <td>An encrypted backup of the database, if the operator has taken one.</td>
+      <td>Article 6(1)(f), to restore the service, and Article 6(1)(b) for the account data inside it.</td>
+      <td>Deleting the account removes the live rows. A backup taken earlier can still contain them until that backup file is deleted. This software sets no expiry for those files.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Accounting copies</h2>
+<p>Article 16 of the Luxembourg Code de commerce requires the documents it lists to be kept for 10 years from the close of the financial year they belong to. GDPR Article 6(1)(c) is the legal basis for a copy kept to meet that duty.</p>
+<p>This website does not keep that 10-year copy. Deleting the account removes the payment rows from the live database. Stripe can still hold the payment record. The seller's own accounting books are separate from this website. Until those books are described here, do not read this page as a promise that we archive invoices for 10 years.</p>
+
+<h2>Cookies and browser storage</h2>
+<p>The site sets no cookie until a parent logs in. The only cookie is <code>cfso_session</code>, described in the table. Logged-out ticks and practice notes sit in the browser's local storage, not in a cookie.</p>
+<p>The site sets no other cookies and loads no analytics, ad scripts, or fonts from another server. This storage is strictly necessary to provide the login and the lesson page you asked for. We do not show a cookie-consent banner for it. You can log out, and you can clear the site's data in the browser.</p>
 
 <h2>Who else can see it</h2>
 <ul>
-  <li>Stripe, when a parent pays. Stripe receives the parent email and the price, and Stripe processes the card on Stripe's own page. Stripe's privacy page is <a href="https://stripe.com/privacy">stripe.com/privacy</a>.</li>
-  <li>The mail server that sends the verification email.</li>
+  <li>Stripe, when a parent pays. We send Stripe the parent email and the price. Stripe processes the card on Stripe's page. Stripe's privacy page is <a href="https://stripe.com/privacy">stripe.com/privacy</a>.</li>
+  <li>The mail server configured on this host: [EMAIL PROVIDER]. It sees the parent email and the verification message.</li>
+  <li>DigitalOcean, LLC, which hosts the site on a server in Amsterdam, the Netherlands.</li>
   <li>Parent emails listed in the server's operator setting. Those people can open a private desk with parent emails, nicknames, and payment status. The desk does not show passwords or card numbers.</li>
-  <li>Anyone who has a certificate link. The page shows the nickname only when the parent ticked that box. It always says: "{{ disclaimer }}"</li>
+  <li>Anyone who has a certificate link. The page shows the nickname only when the parent ticked that box.</li>
 </ul>
-<p>The server may keep an encrypted backup of the database. Deleting the account removes it from the live database. A backup taken earlier can still contain it until that backup file is deleted. There is no automatic expiry for those files in this software.</p>
-<p>The web server in front of the site may keep a short technical log of the address, the time, and the page, so the site can run. This application does not use that log to build a profile.</p>
+<p>We do not sell accounts, nicknames, or payment records, and we do not share them for advertising.</p>
 
-<h2>What you can do</h2>
+<h2>Transfers outside the EEA</h2>
+<p>Stripe's Data Transfers Addendum says that a transfer of personal data from the EEA to Stripe in the United States uses the EU-US Data Privacy Framework first, and the European Commission's Standard Contractual Clauses if the Framework does not apply. Stripe's pages are <a href="https://stripe.com/legal/data-privacy-framework">stripe.com/legal/data-privacy-framework</a> and <a href="https://stripe.com/legal/dta">stripe.com/legal/dta</a>.</p>
+<p>The account database is hosted in Amsterdam, in the EEA. DigitalOcean says data stored in a chosen region stays in that region unless DigitalOcean informs the customer otherwise. DigitalOcean, LLC is established in the United States. Where it processes personal data in the United States, its data processing agreement uses the EU-US Data Privacy Framework, and the Standard Contractual Clauses if that Framework does not apply. The agreement is at <a href="https://www.digitalocean.com/legal/data-processing-agreement">digitalocean.com/legal/data-processing-agreement</a>.</p>
+<p>Where the verification mail server sits, and which transfer tool applies if it is outside the EEA: [EMAIL PROVIDER LOCATION AND TRANSFER TOOL].</p>
+
+<h2>Your GDPR rights</h2>
+<p>You can ask for access, rectification, erasure, restriction, and a portable copy. You can object to processing based on legitimate interest, including the login-try rows and the technical log. You can withdraw consent where processing is based on consent. Withdrawing consent does not undo processing that was already lawful.</p>
+<p>What you can do on the site today:</p>
 <ul>
-  <li><a href="/export-data">Download my data</a> saves a JSON file of the account, nicknames, ticks, exam scores, certificates, and payments. You need to be logged in.</li>
-  <li>On the nicknames page, turn the public-name tick on or off.</li>
-  <li><a href="/delete-account">Delete this account</a> removes the parent email, the nicknames, the lesson ticks, the exam scores, the certificates, and the payment rows from the live database. A public certificate link stops working. Deleting the account does not refund a payment. Ask for the refund first if you want the fee back. Stripe can still hold the payment record under Stripe's own rules.</li>
+  <li><a href="/export-data">Download my data</a> saves a JSON file of the account, nicknames, ticks, exam scores, certificates, and payments. You need to be logged in. The file does not include the password hash. This is the portable copy.</li>
+  <li>On the nicknames page, turn the public-name tick on or off. That tick is optional. Turning it off takes the nickname off the public certificate page.</li>
+  <li>There is no button to change the email or edit a nickname. Delete the account and register again if you need a different email. There is no button to edit a single lesson tick from this page. Open the lesson while that nickname is selected, or delete the account.</li>
+  <li><a href="/delete-account">Delete this account</a> removes the parent email, the nicknames, the lesson ticks, the exam scores, the certificates, and the payment rows from the live database. A public certificate link stops working. Deleting the account does not refund a payment. Ask for the refund first if you want the fee back. Login-try rows, an earlier backup, and Stripe's payment record can remain, as the table says.</li>
 </ul>
-<p>There is no button to change the email or edit a nickname. Delete the account and register again if you need a different email. There is no button to edit a single lesson tick from this page. Open the lesson while that nickname is selected, or delete the account.</p>
-<p>This site does not sell accounts, nicknames, or payment records.</p>
+<p>The account and the payment are based on the contract and, for the books, on a legal duty. They are not based on consent. To object, to restrict, or to ask for something the buttons do not do, write to the contact email.</p>
+<p>You can complain to the Commission nationale pour la protection des données (CNPD), the Luxembourg supervisory authority, at <a href="https://cnpd.public.lu/">cnpd.public.lu</a>. If you live in another EU country, you can also complain to the supervisory authority there. This does not remove your right to go to court.</p>
 
 {% elif kind == "terms" %}
-<p>cfso.online is a product of Aumint.io S.à r.l.-S.</p>
+<p>cfso.online is a product of Aumint.io S.à r.l.-S, 6, rue Jean-Pierre Pierrard, L-4279 Esch-sur-Alzette, Luxembourg, RCS Luxembourg B251668, VAT / TVA LU33372867.</p>
+
+<h2>Who may buy</h2>
+<p>Only a parent or legal guardian who is 18 or older may register or pay. On the register page you tick that you are the parent or legal guardian, and that your child will not type the password or a card. You choose the password. It must be at least 12 characters. Your child does not inherit it.</p>
+<p>The site does not check an identity document. You are responsible for that tick being true.</p>
+
 <h2>What you are buying</h2>
 <p>Arc 1 is free to read with no account. Other chapters open after a parent pays a one-time fee. The fee is not a subscription. Nothing renews.</p>
-<p>The amount and the currency are the Stripe Price. They are shown on Stripe's page before you pay. They are not written into this website's files. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
-<p>You must verify the parent email before you pay. With the server switch <code>per_student</code>, one payment opens the paid chapters for one nickname. With <code>per_family</code>, one payment covers every nickname on the account. The account page shows which switch this server is using. An account holds up to 8 nicknames.</p>
-<p>Paid chapters open when Stripe confirms the payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed.</p>
-
-<h2>What this is not</h2>
-<p>The lessons are a family learning blog. They are not school, not legal advice, and not a professional IT service. A certificate is a learning certificate from this blog, not an official qualification. The site does not use the words "accredited" or "official certification".</p>
-<p>A parent is the co-pilot. You approve anything that changes the house, spends money, or could lock the family out. Lessons can go out of date. Read the date on the lesson before you follow it. Do not type a home address, a school name, a password, a recovery code, or a real network address into a lesson.</p>
-<p>Use the lessons on machines your family may change, with the people in the house told when a lesson looks at the home network. Do not use them to break into someone else's computer, account, or network.</p>
-<p>The exam is a paid page. It stays closed until the question bank has at least 80 questions. The exam page says when it is still closed.</p>
-
-<h2>Your account</h2>
-<p>You are the parent or legal guardian when you tick the box on the register page. You choose the password. Your child does not inherit it. You can download the account data and you can delete the account. Deleting the account does not, by itself, send the fee back. The <a href="/refunds">refunds</a> page says how to ask.</p>
+<p>"Lifetime" means for as long as cfso.online offers the paid chapters that payment opened. If Aumint.io S.à r.l.-S stops offering them, it will post a notice on the site with as much warning as it reasonably can.</p>
+<p>You must verify the parent email before you pay. The account page shows this server's switch. With <code>per_student</code>, one payment opens the paid chapters for one nickname. With <code>per_family</code>, one payment covers every nickname on the account. An account holds up to 8 nicknames.</p>
+<p>The payment is for your family, for the nickname or the account that switch covers. You may read the lessons and use the labs at home. You may not resell access, copy the lessons to sell them, scrape the site, or run the lessons as a commercial course.</p>
+<p>Paid chapters open when Stripe confirms the payment. If you close Stripe's page before paying, nothing is charged and the chapters stay closed. A child does not enter a card. The card page is Stripe's page. You leave this site to pay.</p>
+<p>The amount and the currency are the Stripe Price. They are shown on Stripe's page before you pay. They are not written into this website's files. This website does not add a tax line of its own. The amount you confirm on Stripe is the amount you pay.</p>
+<p>Aumint.io S.à r.l.-S is registered for Luxembourg VAT under LU33372867. The invoice for a payment should show the VAT that applies to that sale. The amount you confirm on Stripe is the amount you pay.</p>
 <p>The pay button appears only when the Stripe keys are set and these pages are marked ready on the server. The operator can close checkout again by turning that switch off.</p>
 
+<h2>What this course is</h2>
+<p>The lessons are a family learning blog. They teach safe digital habits. They are not school, not legal advice, and not a professional IT service. They are not a promise that a cyberattack will fail.</p>
+<p>A parent is the co-pilot. You supervise hands-on labs, including changes to a router, a computer, or a home network. You approve anything that changes the house, spends money, or could lock the family out. You take backups before a lesson changes a device. Lessons can go out of date. Read the date on the lesson before you follow it.</p>
+<p>Do not type a home address, a school name, a password, a recovery code, or a real network address into a lesson. Use the lessons on machines your family may change, with the people in the house told when a lesson looks at the home network. Do not use them to break into someone else's computer, account, or network.</p>
+<p>The exam is a paid page. It stays closed until the question bank has at least 80 questions. The exam page says when it is still closed.</p>
+
+<h2>Certificates</h2>
+<p>A certificate is a page on this site. The link looks like <code>/certs/</code> followed by an id. Anyone with the link can open it. The page shows the rank (Cadet, Officer, Chief, or Exam), the issue date, and this sentence: "{{ disclaimer }}" It shows the nickname only if you ticked that box. It has no QR code. It is not a digitally signed file.</p>
+<p>It is a learning certificate from this blog. It is not an official qualification. This site does not use the words "accredited" or "official certification".</p>
+<p>We may remove a certificate that was issued by mistake or obtained by fraud. The control you can use yourself is <a href="/delete-account">Delete this account</a>, which removes every certificate on the account. A refund does not, by itself, take the certificate page down. The <a href="/refunds">refunds</a> page says what a refund does close.</p>
+
+<h2>Your account</h2>
+<p>You can <a href="/export-data">download the account data</a> and you can delete the account. Deleting the account does not, by itself, send the fee back.</p>
+
+<h2>Liability</h2>
+<p>Where the law allows a limit, our liability for a claim about a purchase is limited to the fee you paid for that purchase. Nothing on this page limits liability for death or personal injury caused by negligence, for fraud, or for gross negligence. Nothing on this page takes away a right the Luxembourg Code de la consommation, or other mandatory Luxembourg or EU consumer law, does not let a seller take away.</p>
+
+<h2>Law and disputes</h2>
+<p>These terms are governed by the laws of the Grand Duchy of Luxembourg. If you live in another EU country, you keep the mandatory consumer protections of the country where you live. Those protections still apply when Luxembourg law is the law of the contract.</p>
+<p>Write to the contact email first. If we cannot settle it, you can ask the Médiateur de la consommation (Service national du Médiateur de la consommation) at <a href="https://mediateurconsommation.public.lu/">mediateurconsommation.public.lu</a>. You can also bring a claim in the courts, including the courts of your place of residence when EU law gives you that right.</p>
+<p>We do not require you to use arbitration. The old EU online dispute resolution platform has closed, and this page does not link to it.</p>
+
 {% else %}
-<h2>How a refund works</h2>
-<p>The fee is paid once. You can ask for the whole fee back for 14 days after you pay. Write to the contact email on this page, from the parent email on the account, and include the date you paid and the nickname the payment was for.</p>
-<p>Aumint.io S.à r.l.-S refunds the payment in Stripe. This site has no refund button of its own. When Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free. Nicknames, lesson ticks, and certificates stay until you delete the account.</p>
-<p>After 14 days the operator may still refund. If they do, the same close happens. There is no automatic refund, and there is no partial refund in these rules.</p>
-<p>Deleting the account does not refund the card. Ask for the refund first if you want the money back. The card number never lands on this server. Stripe is where the refund is sent.</p>
+<div class="box box-parent">
+  <h2>The short version</h2>
+  <ul>
+    <li><strong>Within 14 days of the day you pay:</strong> you can withdraw, no reason needed, and we refund the whole fee. We send it to the same Stripe payment method within 14 days of receiving your notice. We charge no fee for the refund.</li>
+    <li><strong>What happens to access:</strong> when Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free.</li>
+    <li><strong>What happens to the certificate:</strong> the certificate page stays up. Nicknames, lesson ticks, and certificates stay until you delete the account. Deleting the account is a separate step, and it does not itself send the money back.</li>
+    <li><strong>After 14 days:</strong> the sale is final. The operator may still choose to refund the whole fee. There is no partial refund. If they do refund, the same close of paid chapters happens.</li>
+  </ul>
+</div>
+
+<h2>The 14-day right</h2>
+<p>This is a distance contract for digital content that is not supplied on a tangible medium. Under Article L. 222-9 of the Luxembourg Code de la consommation, you have 14 calendar days from the day the contract is concluded to withdraw, without giving a reason and without a penalty. The contract is concluded on the day you pay.</p>
+<p>If the last day is not a working day, the period runs until the next working day. This page tells you about the right. If a seller does not give that information, the period can run for 12 months more.</p>
+<p>Paid chapters open when Stripe confirms the payment. We do not ask you to give up the 14-day right in exchange for that early access. You can use the course and still withdraw within the 14 days. The refund is the whole fee. We do not deduct a sum for the days you had access.</p>
+<p>Article L. 222-10 requires the refund within 14 days after we are informed of your decision, using the same means of payment, at no cost to you. If the refund is late, the sum due is increased by the legal interest rate from the day after that deadline.</p>
+
+<h2>How to ask</h2>
+<p>Email the contact address on this page, from the email on the parent account. A clear statement is enough (Article L. 222-9). You can copy the model below. You do not have to use it.</p>
+<p>Aumint.io S.à r.l.-S refunds the payment in Stripe. This site has no refund button of its own. The card number never lands on this server. Stripe is where the refund is sent.</p>
 <p>If the pay button was closed, or you left Stripe's page before paying, there is no charge to refund.</p>
+<p>Deleting the account does not refund the card. Ask for the refund first if you want the money back.</p>
+
+<h2>Model withdrawal form</h2>
+<p>The official model is set out in Article R. 222-2 of the Code de la consommation. This English email is a clear statement of the same kind. Send it only if you want to withdraw.</p>
+<pre>
+To: Aumint.io S.à r.l.-S, 6, rue Jean-Pierre Pierrard, L-4279 Esch-sur-Alzette, Luxembourg, {{ published_email }}
+
+I notify you that I withdraw from the contract for the CFSO digital course below.
+
+Ordered on: [DATE YOU PAID]
+Stripe receipt or payment id: [STRIPE RECEIPT ID]
+Nickname the payment covered: [NICKNAME]
+Name: [PARENT NAME]
+Address: [PARENT ADDRESS]
+Email on the parent account: [PARENT EMAIL]
+Date: [TODAY'S DATE]
+</pre>
+
+<h2>After a refund</h2>
+<p>When Stripe tells this site the payment was refunded, that payment is marked refunded and the paid chapters it opened close. Arc 1 stays free. Nicknames, lesson ticks, and certificates stay until you delete the account.</p>
+<p>After 14 days there is no right to a refund. The operator may still refund the whole fee. If they do, the same close happens. There is no automatic refund, and there is no partial refund in these rules.</p>
+
+<h2>Records after a refund</h2>
+<p>A refund does not delete the account. The payment row on this website stays, marked refunded, until you delete the account. Stripe keeps the payment record under Stripe's own rules. An earlier encrypted backup can still contain the row until that backup file is deleted.</p>
+<p>This website does not keep a separate 10-year invoice file. Article 16 of the Code de commerce can still require the seller to keep accounting documents for 10 years from the close of the financial year. That copy, if the seller keeps one, is the seller's books, not a file this website currently stores.</p>
 {% endif %}
+
+<div class="box box-warning">
+  <h2>Pre-launch checklist before turning on Stripe</h2>
+  <p>Operator note. This box is not part of the contract. Remove it after every placeholder below is filled, and only then set <code>LEGAL_READY=true</code>.</p>
+  <ul>
+    <li>Set <code>CONTACT_EMAIL=dpo@aumint.io</code> on the server so the live setting matches this page.</li>
+    <li>Name [EMAIL PROVIDER], and replace [EMAIL PROVIDER LOCATION AND TRANSFER TOOL] if that server is outside the EEA.</li>
+    <li>Replace [LOG RETENTION] with the real period for the web server log, after you set that period.</li>
+    <li>Decide how long login-try rows are kept. The software currently keeps them with no expiry, including after account deletion.</li>
+    <li>Keep accounting documents in the seller's books for 10 years from the close of the financial year (Code de commerce, article 16). This app deletes payment rows when the account is deleted. Do not tell parents the website archives invoices for 10 years until a real process does that, and then describe it in "Accounting copies".</li>
+    <li>Do not write that a refund takes the certificate page down, unless the software is changed to do that. Today the link keeps working until the account is deleted.</li>
+    <li>Do not write that a parent can enter a child's legal name in a separate box, or that a certificate has a QR code or a digital signature. Those are not in the software.</li>
+    <li>Effective date of these pages: 2026-12-11. Change the date at the top if you edit them again.</li>
+    <li>Read <a href="/privacy">/privacy</a>, <a href="/terms">/terms</a>, and <a href="/refunds">/refunds</a> on the live site. Then set <code>LEGAL_READY=true</code>.</li>
+  </ul>
+</div>
 {% endblock %}

@@ -9,6 +9,10 @@ used_in:
     path: "/lessons/a1-02-passwords/"
   - label: "The Family Vault"
     path: "/lessons/a1-03-family-vault/"
+  - label: "Three Keys Move In"
+    path: "/lessons/a1-04-three-keys/"
+  - label: "Pocket Keyring"
+    path: "/side-quests/mobile-vault-app/"
 ---
 
 Bitwarden's own pricing page, checked 2026-12-11, still shows a free plan at $0 with unlimited devices, plus a way to share with one other person. Paid family plans cost money. Confirm the live price before a parent types a card.

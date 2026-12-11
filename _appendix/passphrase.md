@@ -9,4 +9,6 @@ used_in:
     path: "/lessons/a1-02-passwords/"
   - label: "The Family Vault"
     path: "/lessons/a1-03-family-vault/"
+  - label: "Three Keys Move In"
+    path: "/lessons/a1-04-three-keys/"
 ---

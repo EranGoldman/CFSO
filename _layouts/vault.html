@@ -27,11 +27,13 @@ layout: default
     </div>
     <p id="mission-progress-label" aria-live="polite">0 of 3 done. Next: the family rule.</p>
     {% include mascot.html text="Remember one great passphrase—let the vault guard and remember all the rest!" %}
-    <section class="goal-card" id="goal">
-      <h2 class="tilt">Goal</h2>
-      <p>By the end, a parent-owned {% include term.html t="vault" %} opens, and you are not the only person who can open it.</p>
-      <p>A {% include term.html t="password manager" %} is a key ring. One {% include term.html t="master password" %} opens the ring. A parent keeps that key, and a paper copy waits in the {% include term.html t="break-glass envelope" %}.</p>
-    </section>
+    {% capture goal_html %}
+    <p>By the end, you can watch a parent open the family {% include term.html t="vault" %}, and you know you are not the only person who can open it.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A {% include term.html t="password manager" %} is a key ring. One {% include term.html t="master password" %} opens the ring. A parent keeps that key, and a paper copy waits in the {% include term.html t="break-glass envelope" %}.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
     <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Finish Passwords That Don't Suck. A parent is in the room. Use a phone or computer the family already owns.</p>
   </header>
 
@@ -128,7 +130,7 @@ layout: default
         <summary>Parent tip</summary>
         <p>You create the account. You type the master password. You put a paper copy in the envelope. Your child does not leave as the only owner. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys.</p>
         <p>Start on Bitwarden's free plan unless you have already chosen another vault. Do not type a card from this page. If you pick 1Password, print the Emergency Kit and name a second family organizer, because an organizer cannot recover their own account.</p>
-        <p>Do not make the Passbolt laptop lab the only family vault. The next lesson is where three real logins move in, and you type every secret.</p>
+        <p>Do not make the Passbolt laptop lab the only family vault. The next lesson moves three kid or non-critical logins. You still type every secret. A parent's bank stays out.</p>
       </details>
       <details class="drawer drawer-warn">
         <summary>What could go wrong</summary>

@@ -15,5 +15,5 @@
 {%- else -%}
 {%- assign term_href = "/appendix/" | append: term_slug | append: "/" | relative_url -%}
 {%- endif -%}
-<a class="term" href="{{ term_href }}">{{ include.t | escape }} <span aria-hidden="true">📖</span><span class="visually-hidden"> (see the appendix)</span></a>
+<a class="term" href="{{ term_href }}"><span class="term-word">{{ include.t | escape }}</span><span class="term-book" aria-hidden="true">📖</span><span class="visually-hidden"> (see the appendix)</span></a>
 {%- endif -%}
