@@ -5,6 +5,8 @@ definition: "A separate Wi-Fi street for visitors and for gadgets you do not ful
 analogy: "A side path that does not have a key to every room."
 wikipedia: "https://en.wikipedia.org/wiki/Wi-Fi"
 used_in:
+  - label: "Your Street"
+    path: "/lessons/a2-03-your-street/"
   - label: "Guests and Gadget Street"
     path: "/lessons/a2-08-guest-street/"
   - label: "The Box Lives Here"

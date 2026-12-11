@@ -5,6 +5,8 @@ definition: "A way of sending packets that does not keep checking they arrived."
 analogy: "A shout across a room."
 wikipedia: "https://en.wikipedia.org/wiki/User_Datagram_Protocol"
 used_in:
+  - label: "Welcome to Internet City"
+    path: "/lessons/a2-01-post-office/"
   - label: "Apartment Doors"
     path: "/lessons/a2-04-apartment-doors/"
 ---

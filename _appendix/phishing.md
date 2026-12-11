@@ -5,6 +5,8 @@ definition: "A fake message dressed like a real company, hoping you will hand ov
 analogy: "A fake letter with a real shop's logo."
 wikipedia: "https://en.wikipedia.org/wiki/Phishing"
 used_in:
+  - label: "Welcome to Internet City"
+    path: "/lessons/a2-01-post-office/"
   - label: "Phish Food"
     path: "/lessons/a1-08-phish/"
   - label: "Pocket Keyring"

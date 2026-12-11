@@ -140,9 +140,9 @@ Arc 1 ends at **510**. A spare disk or a paid vault plan can cost money. The wri
 
 | # | Post title (fun, kid-friendly) | Part | Rank level | Time | Cost (EUR) | Hardware path (old PC / Pi / free VPS / paid VPS) | Mission (real-world task) | Pts (base + bonus) | Cumulative pts | Prerequisite posts | New appendix terms |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A2-01 | The Post Office in the Hallway | 1 of 1 | Cadet | 30 min | 0 | 1 Look at the home box · 2 not used · 3 not used · 4 not used | Label a sketch "modem" and "router" by pointing at the real boxes with a parent. Do not log in. | 25 (10+5+5+5) | 485 | Arc 1 complete | ISP, modem |
-| A2-02 | House Numbers | 1 of 1 | Cadet | 30 min | 0 | 1 Family computer settings screen · 2 not used · 3 not used · 4 not used | Find this device's private address in settings and write it on paper. The blog examples stay on the documentation ranges. | 25 (10+5+5+5) | 510 | A2-01 | IP address, private address, public address |
-| A2-03 | Your Street | 1 of 1 | Cadet | 30 min | 0 | 1 Paper · 2 not used · 3 not used · 4 not used | Draw the home street: three devices as houses on one private subnet. Keep the real prefix on the paper, not in the blog. | 25 (10+5+5+5) | 535 | A2-02 | subnet |
+| A2-01 | Welcome to Internet City | 1 of 1 | Cadet | 15 min | 0 | 1 Look at the home box · 2 not used · 3 not used · 4 not used | Draw the 4-stop Internet City map, tag L1, L2, L3, and L8 on it, and pass the quick check. Do not unplug a cable or press a reset button. | 25 (10+5+5+5) | 485 | Arc 1 complete | ISP, modem, router, internet, OSI model, Layer 8, HTTPS, DNS, TLS, port, TCP, UDP, IP address, NAT, subnet, Wi-Fi, Ethernet, MAC address |
+| A2-02 | House Numbers | 1 of 1 | Cadet | 10 min | 0 | 1 Family computer settings screen · 2 not used · 3 not used · 4 not used | Read your device's private IP and the router's gateway on screen, write the router number on paper for the family folder, and keep the public IP off chats and screenshots. Examples stay on the documentation ranges. | 25 (10+5+5+5) | 510 | A2-01 | IP address, private address, public address, default gateway, IPv6 |
+| A2-03 | Your Street | 1 of 1 | Cadet | 10 min | 0 | 1 Paper · 2 not used · 3 not used · 4 not used | Read three private IPs, split each into a street name and a house number, and draw the home subnet on paper. Keep the real street name on the paper, not in the blog. | 25 (10+5+5+5) | 535 | A2-02 | subnet, subnet mask, LAN |
 | A2-04 | Apartment Doors | 1 of 1 | Cadet | 30 min | 0 | 1 Paper · 2 not used · 3 not used · 4 not used | Point at a picture of one house number with two doors (a web door and a DNS door) and say which is TCP or UDP for the four famous doors the post names (80, 443, 53, 22). | 25 (10+5+5+5) | 560 | A2-02 | port, TCP, UDP, packet |
 | A2-05 | The Doorman's List | 1 of 1 | Cadet | 30 min | 0 | 1 Family computer · 2 not used · 3 not used · 4 not used | Show a parent that the computer got its house number by DHCP. Write "our number can change" on the A2-03 sketch. | 25 (10+5+5+5) | 585 | A2-02, A2-03 | NAT, DHCP |
 | A2-06 | The Door With a Guest List | 1 of 1 | Cadet | 30 min | 0 | 1 Family computer firewall status · 2 not used · 3 not used · 4 not used | Show that the computer's firewall is on, or turn it on with a parent. Change no router rule. | 25 (10+5+5+5) | 610 | A2-04 | firewall, firewall rule |
@@ -363,6 +363,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | control | In the adult page, one formal habit a security standard expects. | Adult ISO page | Security control — VERIFY the article title (Control (management) is the wrong door) |
 | CPU | The chip that does the computer's thinking. | SQ-A | Central processing unit |
 | dashboard | A page of charts that shows how a machine is feeling. | A5-02 | Dashboard (computing) — VERIFY; many articles are about cars or business |
+| default gateway | The router's address on the house street. The door a device uses when a message has to leave the home network. | A2-02 | Default gateway |
 | DHCP | The doorman that hands each device a house number for a while. | A2-05 | Dynamic Host Configuration Protocol |
 | DHCP reservation | A note that tells the doorman to keep giving one device the same house number. | A3-04 | Dynamic Host Configuration Protocol |
 | digest | A short daily note: what looked fine, what a human should check. | A6-05 | No single article. This is a CFSO word. Closest: Log file. |
@@ -377,6 +378,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | domain name | The words humans type, like a shop's name, before DNS finds the house number. | A2-09 | Domain name |
 | email | Messages that wait in an inbox until someone reads them. | A1-07 | Email |
 | encryption | Scrambling something so only the person with the key can read it. | A1-15 | Encryption |
+| Ethernet | The wired way to join a local network: a cable and the port it clicks into. | A2-01 | Ethernet |
 | e-waste | Old devices that should be wiped and then recycled, not thrown in a drawer forever or sold with your files still on them. | A1-18 | Electronic waste |
 | ESG | Environmental, Social, and Governance: three questions before gear leaves the house. | A1-18 | Environmental, social, and governance |
 | exam | The scored check. Arc 1 has 15 questions; the final exam has 40 plus three parent missions and leads to the real Aumint Academy certificate. | A1-20, A6-10 | Exam. The course covers about 90% of the CISSP certificate material. |
@@ -392,16 +394,21 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | GitHub Pages | GitHub's free way to publish a static site from a repository. | SQ-C3 | GitHub Pages |
 | guest network | A separate Wi-Fi street for visitors and for gadgets you do not fully trust. | A2-08 | No single article. Closest: Wi-Fi. |
 | host | A computer that runs a service for other devices. In this course it is usually the helper. | A3-01 | Host (network) |
+| HTTPS | The padlocked web request: the page travels over an encrypted connection. | A2-01 | HTTPS |
 | ignore file | A list of filenames Git must not save, used here to keep secrets out. | A3-06 | Git |
 | incident | Something that went wrong and needs the family's written plan. | A6-07 | Incident management |
 | inbox | The place new email waits. | A1-07 | Email |
+| internet | A network of networks: thousands of ISPs linked together across countries and undersea cables. No single computer runs it. | A2-01 | Internet |
 | IoT | Ordinary objects with a network connection: plugs, cameras, speakers. | A2-08 | Internet of things |
+| IPv6 | The newer, much longer address system, written with letters and colons. It exists because the world ran out of four-number IPv4 addresses. | A2-02 | IPv6 |
 | IP address | The house number of a device on a network. | A2-02 | IP address |
 | ISO 27001 | An adult standard for running security as a set of habits. Not a kids' badge. | Adult ISO page | ISO/IEC 27001 |
 | ISP | The company that brings the internet to the house. | A2-01 | Internet service provider |
 | Jekyll | The tool that turns Markdown files into this blog on your computer. | SQ-C2 | Jekyll (software) |
 | key pair | A public key you can share and a private key you must not. | A4-04 | Public-key cryptography |
 | label | The word you put on an alert: Ignore, Check, or Act. | A6-04 | No article for this trio. This is a CFSO word. Closest: Alert message. |
+| LAN | Local Area Network. The devices on your own street at home, talking to each other without going out to the internet. | A2-03 | LAN |
+| Layer 8 | An old IT joke name for the human layer above the seven OSI layers. Not an official layer. It is the person holding the phone. | A2-01 | Layer 8 |
 | link | Clickable text or a URL. In email, a parent checks it before anyone follows it. | A1-07 | Hyperlink |
 | Linux | An operating system this course uses on the old computer and on the Pi. | SQ-B2 | Linux |
 | listen address | The house number a service pays attention to. DNS in the cloud listens on the tunnel, not on the street. | A4-09 | No single article. Closest: Port (computer networking). |
@@ -411,6 +418,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | log | A written trail of events a program saw. | A5-01 | Log file |
 | login | The moment an account opens because a username and a secret matched. | A1-04 | Login |
 | lost-device plan | The paper steps for a missing phone: who to tell, how a parent locks it, how you prove it is yours. | A1-16 | No single article. Closest: Mobile security. |
+| MAC address | The hardware name built into a network chip, used between devices on one local network. | A2-01 | MAC address |
 | Markdown | A simple way to write text that becomes a web page. | SQ-C2 | Markdown |
 | master password | The one password that opens the vault. A parent knows it. It is also written for the envelope, not photographed. | A1-03 | Password manager |
 | metric | A number about a computer over time, such as how full the disk is. | A5-02 | Network monitoring — VERIFY; "Metric (unit)" is the wrong article |
@@ -424,6 +432,7 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | Ollama | A free tool that runs a language model on a computer you control. | A6-01 | Ollama — VERIFY that a Wikipedia article exists; if it does not, link Large language model and say the product name in the entry |
 | open resolver | A DNS server that answers lookups for the whole internet. This course never builds one. | A4-09 | Open resolver |
 | operating system | The base software that starts the computer and runs everything else. | A1-09 | Operating system |
+| OSI model | A seven-layer teaching map of the jobs a message passes through. Real networks follow TCP/IP, so this is a map for talking, not a pipe. | A2-01 | OSI model |
 | packet | A small wrapped piece of network traffic. | A2-04 | Network packet |
 | parent check | A parent confirming a mission was really done. Worth +5. Stored only in this browser. | A1-01 | No article. This is a CFSO word. |
 | pass mark | The score that counts as a pass: 32 out of 40, plus the three missions. | A6-10 | No article. This is a CFSO word. |
@@ -481,10 +490,12 @@ Course-only words have no honest one-to-one article. They link to the closest ar
 | static address | A house number that stays put. This course gets one with a DHCP reservation when the router allows it. | A3-04 | IP address |
 | status page | A simple "up or down" board. This course keeps it at home. | A5-05 | No single article. Closest: Network monitoring. |
 | subnet | The street a group of house numbers belongs to. | A2-03 | Subnetwork |
+| subnet mask | The stencil that tells a device which part of an address is the street name and which part is the house number. Homes often use 255.255.255.0, nicknamed /24. | A2-03 | Subnetwork |
 | TCP | A way of sending packets that checks they arrived, like a tracked parcel. | A2-04 | Transmission Control Protocol |
 | Telegram | A messaging app with bots a parent can create. Used if Signal cannot send the digest. | A6-06 | Telegram (software) |
 | template | A config file with placeholders where secrets would have been. Safe to put in Git. | A3-13 | No single article. Closest: Configuration file. |
 | third party | A company or model that is not this family and not the computer in the house. | A6-02 | Third party |
+| TLS | The rules that lock a connection between two devices so the messages cannot be read on the way. | A2-01 | Transport Layer Security |
 | triage | Sorting alerts into Ignore, Check, or Act so the important one gets a human. | A6-04 | Triage. The medical article is the analogy; the entry must say the course uses the word for alerts. |
 | trial | A time-limited free try. AWS, in this course, is a trial lab, not a permanent home. | A4-02 | No single article. Closest: Cloud computing. |
 | tunnel | A private path between two peers, so traffic is wrapped on the way across the internet. | A3-11 | Tunneling protocol |

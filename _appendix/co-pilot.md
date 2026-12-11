@@ -5,6 +5,8 @@ definition: "The parent who sits in the chair for secrets, money, and anything t
 analogy: "The adult in the passenger seat who still holds the spare key."
 wikipedia: "https://en.wikipedia.org/wiki/Parental_controls"
 used_in:
+  - label: "Welcome to Internet City"
+    path: "/lessons/a2-01-post-office/"
   - label: "Your CFSO Passport"
     path: "/lessons/a1-01-passport/"
   - label: "The Family Vault"

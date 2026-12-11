@@ -1,0 +1,271 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-street"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🗺️ </span>Layer 3: Network</li>
+      <li><span aria-hidden="true">🏘️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Your phone, the laptop, and the router all live on one street. Today we draw that street on paper." %}
+    {% capture goal_html %}
+    <p>Read three private addresses, underline the street name in blue, circle each house number in yellow, and draw one road with the router at the highway gate.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A subnet is a street. The houses on that street can talk without going out to the highway.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> House Numbers is done, and the paper with the router's private address is on the table. A parent holds each device while you read the screen. You will look, point, and draw. You will not change an address, open the router page, or type a real number into this blog. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>Floor 3 draws the street and hands out the numbers. Floor 2 is the local postie who walks letters along that same street.</p>
+    {% include arc2-strip.html active="1,2,3,8" primary="3" secondary="2" protocols="L2=Wi-Fi, Ethernet; L3=IP (IPv4); L8=Paper rule" pills="IP (IPv4)|The street address; Subnet Mask|255.255.255.0 / /24; LAN|Local street chat" peek="Guest Street / VLAN|A fenced-off street" banner="🏗️ Staying on Floor 3 (Network) with a high-five to Floor 2 (Data Link) — today we draw the boundaries of your home street!" caption="Floor 3 decides which street a device belongs to. Floor 2 delivers right along it, with no highway trip at all." %}
+  </section>
+
+  <section id="decode">
+    <h2 class="tilt"><span aria-hidden="true">🛣️ </span>Decode the street sign</h2>
+    <p>One home address, two jobs. The front part names the street. The last part numbers the house. Read it left to right, like a street sign.</p>
+
+    <div class="sign">
+      <p class="sign-addr" aria-label="The address 192.168.1.25, split into street name 192.168.1 and house number 25">
+        <span class="sign-street">192.168.1</span><span class="sign-house">.25</span>
+      </p>
+      <div class="sign-legend">
+        <p class="sign-key sign-key-street"><span aria-hidden="true">🛣️ </span><strong>Street Name</strong><br><span class="sign-key-note">Same for every device on your home subnet.</span></p>
+        <p class="sign-key sign-key-house"><span aria-hidden="true">🏠 </span><strong>House Number</strong><br><span class="sign-key-note">Unique for each phone, laptop, or TV.</span></p>
+      </div>
+    </div>
+
+    <div class="stencil">
+      <p class="stencil-kicker"><span aria-hidden="true">✨ </span>Magic stencil</p>
+      <p class="stencil-mask"><code>Subnet Mask: 255.255.255.0</code><span class="stencil-nick">nickname <code>/24</code></span></p>
+      <p class="stencil-note">The three <code>255</code>s lock the street name in place. The <code>0</code> leaves room for up to <strong>254 houses</strong>, from <code>.1</code> to <code>.254</code>, on your street.</p>
+    </div>
+
+    <figure class="street-map">
+      <figcaption class="street-map-caption"><span aria-hidden="true">🏘️ </span>Your street at home, with the router at the gate</figcaption>
+      <div class="street-map-row">
+        <p class="street-hwy"><span aria-hidden="true">🛣️ </span>ISP Highway</p>
+        <p class="street-gate"><span class="street-gate-icon" aria-hidden="true">🚪</span><span class="street-gate-name">Router gate</span><span class="street-gate-num">.1</span></p>
+        <ul class="street-houses">
+          <li class="street-house"><span class="street-house-icon" aria-hidden="true">💻</span><span class="street-house-name">Laptop</span><span class="street-house-num">.12</span></li>
+          <li class="street-house"><span class="street-house-icon" aria-hidden="true">📱</span><span class="street-house-name">Phone</span><span class="street-house-num">.25</span></li>
+          <li class="street-house"><span class="street-house-icon" aria-hidden="true">📺</span><span class="street-house-name">Smart TV</span><span class="street-house-num">.38</span></li>
+        </ul>
+      </div>
+      <p class="street-road"><span>Street: <code>192.168.1.__</code></span></p>
+      <p class="street-map-note"><span aria-hidden="true">💬 </span>The three houses chat straight down the street. Only messages for the outside world go through the gate and out to the highway.</p>
+    </figure>
+
+    <p class="sneak-peek"><span aria-hidden="true">🔮 </span><strong>Security sneak peek:</strong> why care about streets? Later in Arc 2 we build a separate <strong>Guest Street</strong>, so visitors and smart gadgets stay behind a fence, away from the family computer.</p>
+  </section>
+
+  <section id="game">
+    <h2 class="tilt"><span aria-hidden="true">🚦 </span>Same street or hit the highway?</h2>
+    <p>Two addresses, one question. Compare the <strong>first three numbers</strong>. If they match, the two devices can chat right on the street. If they do not, the message has to visit the router gate.</p>
+
+    <div id="street-game" class="game">
+      <p class="game-score" id="game-score" aria-live="polite">0 of 4 answered.</p>
+
+      <div class="game-grid">
+        <article class="pair-card" data-answer="same" data-streets="192.168.1 and 192.168.1" data-hint="Look at group three: both say 192.168.1. Same street, so they can chat without the gate.">
+          <p class="pair-label">Pair 1</p>
+          <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">192.168.1.42</span></p>
+          <div class="pair-choices">
+            <button type="button" class="pair-choice" data-pick="same">🏘️ Same Street (Local Chat)</button>
+            <button type="button" class="pair-choice" data-pick="highway">🛣️ Different Street (Ask the Router!)</button>
+          </div>
+          <p class="pair-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Same Street!</strong> Both start with <code>192.168.1</code>, so they talk directly and never touch the highway.</p>
+        </article>
+
+        <article class="pair-card" data-answer="highway" data-streets="192.168.1 and 192.168.50" data-hint="Group three is 1 on one side and 50 on the other. Two different streets, so the gate has to help.">
+          <p class="pair-label">Pair 2</p>
+          <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">192.168.50.10</span></p>
+          <div class="pair-choices">
+            <button type="button" class="pair-choice" data-pick="same">🏘️ Same Street (Local Chat)</button>
+            <button type="button" class="pair-choice" data-pick="highway">🛣️ Different Street (Ask the Router!)</button>
+          </div>
+          <p class="pair-reveal" hidden><span aria-hidden="true">🛣️ </span><strong>Different Street!</strong> Street <code>.1</code> and street <code>.50</code> are two roads, so the router gate has to pass the message along.</p>
+        </article>
+
+        <article class="pair-card" data-answer="same" data-streets="10.0.0 and 10.0.0" data-hint="Both start with 10.0.0. A different numbers game, but the same street rule.">
+          <p class="pair-label">Pair 3</p>
+          <p class="pair-ips"><span class="pair-ip">10.0.0.5</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip">10.0.0.19</span></p>
+          <div class="pair-choices">
+            <button type="button" class="pair-choice" data-pick="same">🏘️ Same Street (Local Chat)</button>
+            <button type="button" class="pair-choice" data-pick="highway">🛣️ Different Street (Ask the Router!)</button>
+          </div>
+          <p class="pair-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Same Street!</strong> Both live on <code>10.0.0</code>. Different street name, same rule: they chat locally.</p>
+        </article>
+
+        <article class="pair-card" data-answer="highway" data-streets="192.168.1 and the public internet" data-hint="203.0.113.8 is a public address out in Internet City, not a house on your street. That one always takes the highway.">
+          <p class="pair-label">Pair 4</p>
+          <p class="pair-ips"><span class="pair-ip">192.168.1.10</span><span class="pair-vs" aria-hidden="true">↔</span><span class="pair-ip pair-ip-public">203.0.113.8</span></p>
+          <div class="pair-choices">
+            <button type="button" class="pair-choice" data-pick="same">🏘️ Same Street (Local Chat)</button>
+            <button type="button" class="pair-choice" data-pick="highway">🛣️ Different Street (Ask the Router!)</button>
+          </div>
+          <p class="pair-reveal" hidden><span aria-hidden="true">🛣️ </span><strong>Hit the Highway!</strong> <code>203.0.113.8</code> is a public address out in Internet City, so the message leaves through the gate.</p>
+        </article>
+      </div>
+
+      <div class="game-feedback" id="game-feedback" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <p>192.168.1.10 and 192.168.1.42 share a street, and so do 10.0.0.5 and 10.0.0.19. 192.168.1.10 and 192.168.50.10 do not, and neither do 192.168.1.10 and 203.0.113.8.</p>
+    </noscript>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Five steps: look, colour, draw</h2>
+    <p>No router changes today. You read numbers off screens, colour them on paper, and draw one road. A parent holds the device and taps.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="notes">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">📋 </span>Grab your Lesson 2.2 paper notes</h3>
+        <p>Find the page where you wrote the <strong>router's</strong> private address. It usually looks like <code>192.168.1.1</code>. That is house number <code>.1</code> on your street, and it is the gate at the end.</p>
+        <p class="device-note"><span aria-hidden="true">🧭 </span>Not sure which line is the router? Look for the one labelled <em>Router</em> or <em>Gateway</em>. Ask a parent before writing anything new.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="devices">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🔍 </span>Check three devices on your home Wi-Fi</h3>
+        <p>With a parent, peek at the private IP of three family gadgets: a laptop, a phone, and a tablet or smart TV. Use the settings tabs from Lesson 2.2 if you forget the path.</p>
+        <p class="device-note"><span aria-hidden="true">👀 </span>Look only. Do not edit a number, do not tap <em>Static</em>, and do not press <em>Save</em> on anything.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="colour">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🎨 </span>Colour-code the street name</h3>
+        <p>Write the three addresses on paper. Underline the <strong>first three numbers</strong> in blue: that is the street name. Circle the <strong>last number</strong> in yellow: that is each gadget's house number.</p>
+        <p class="device-note"><span aria-hidden="true">🟦🟨 </span>Look along the blue parts. They should match. If one does not, that device may be on a different street, and that is worth writing down.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="draw">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">✏️ </span>Draw "your street"</h3>
+        <p>Draw one road. Label it with your street name and two blanks, like <code>192.168.1.__</code>. Put the <strong>router (<code>.1</code>)</strong> at the highway gate. Sketch your three gadgets as little houses along the road.</p>
+        <p class="device-note"><span aria-hidden="true">🗺️ </span>Add this page to the Home Tech Map or the Family Paper Folder from Arc 1. A pencil sketch is the whole mission.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="safety">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">🛑 </span>Safety stop check</h3>
+        <p>Say these out loud with your parent: I did not type or change any IP setting, I only looked and learned, and my sketch stays offline in the family paper folder.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🧠 </span>A photo of the sketch is the same as the sketch. Keep it off chats, game servers, and public posts, just like the numbers themselves.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Read the router address from Lesson 2.2, look at three devices on the home Wi-Fi, underline the street name in blue, circle the house numbers in yellow, and draw one road with the router at the gate.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. A street is a group of houses that can talk without leaving home. Floor 3 draws the street, and Floor 2 walks the letters along it.</p>
+    </div>
+    <noscript>
+      <p>A subnet is a local street of devices that talk directly to each other. In 192.168.1.25 with mask 255.255.255.0, the street is 192.168.1 and the house is 25. Layer 3 is the Network Layer.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You can now split an address into a street name and a house number.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Where the stencil comes from.</strong> Most home routers hand out a <code>/24</code> street, written as the mask <code>255.255.255.0</code>. The first three groups name the street and the last group numbers the house, so <code>192.168.1.0</code> is the street itself, <code>.1</code> to <code>.254</code> are usable houses, and <code>.255</code> is the broadcast address, the street-wide megaphone that every house hears. That is 254 usable addresses, which is plenty for a family and the reason the default is so common.</p>
+        <p><strong>Why Floor 2 matters here.</strong> Once two devices are on the same subnet, they find each other on Layer 2. The frame is delivered by the switch inside the router or by Wi-Fi itself, using hardware addresses, and the traffic never leaves the house. That is why a local file share or a printer still works when the ISP line is down. Layer 3 decides "same street?" and Layer 2 does the walking.</p>
+        <p><strong>The mask is the real answer key.</strong> A device decides "same street or gateway?" by comparing the two addresses through its mask. With <code>/24</code>, the first three groups must match. Change the mask and the street boundaries move, which is exactly what happens with <code>/16</code> home networks built from <code>10.0.x.x</code> or <code>172.16.x.x</code>. Do not change a mask today; this is background, not a task.</p>
+        <p><strong>Where this leads in Arc 2.</strong> A guest network is usually a second subnet with its own street name and, often, a VLAN tag on Layer 2. Because the router will not pass local traffic between two separate streets by default, guests and smart gadgets cannot reach the family computer. That is the same concept here, used as a fence.</p>
+        <p><strong>This lesson is hands-off on purpose.</strong> Nothing is changed, no admin page is opened, and no app is installed. If a device refuses to show its address, write "not checked" and move on. Three houses and one road on paper is a finished lesson.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent taps the settings screen, types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Switching a device from Automatic (DHCP) to Manual IP and typing a wrong number.</strong> Fix: turn the switch back to Automatic, then reconnect to Wi-Fi. Undo: if the gadget stays offline, a parent reboots the router once, which usually clears the mistake. Keep settings on look-only today and this cannot happen.</li>
+          <li><strong>Checking a phone that quietly fell back to mobile data.</strong> Fix: turn Wi-Fi back on and confirm the phone shows your home network name. Undo: nothing is broken. A phone on 5G shows the carrier's street, which is why its number looks completely different.</li>
+          <li><strong>Seeing two different house streets at home.</strong> Fix: check whether one device joined the Guest Wi-Fi or a second router or extender. Undo: write both streets down and label which device is on which. That is a useful discovery, not a fault.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/subnet/' | relative_url }}">Subnet</a></li>
+          <li><a href="{{ '/appendix/subnet-mask/' | relative_url }}">Subnet mask</a></li>
+          <li><a href="{{ '/appendix/lan/' | relative_url }}">LAN</a></li>
+          <li><a href="{{ '/appendix/private-address/' | relative_url }}">Private address</a></li>
+          <li><a href="{{ '/appendix/default-gateway/' | relative_url }}">Default gateway</a></li>
+          <li><a href="{{ '/appendix/router/' | relative_url }}">Router</a></li>
+          <li><a href="{{ '/appendix/guest-network/' | relative_url }}">Guest network</a></li>
+          <li><a href="{{ '/appendix/layer-8/' | relative_url }}">Layer 8</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">Next: Apartment Doors</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">Next lesson: Apartment Doors</a></p>
+</article>
+<script src="{{ '/assets/js/street.js' | relative_url }}"></script>

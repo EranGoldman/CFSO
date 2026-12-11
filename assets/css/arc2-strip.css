@@ -1,0 +1,322 @@
+/* Arc 2 · Layers and Protocols Bar.
+   One stylesheet for the reusable _includes/arc2-strip.html component.
+   Loaded for every lesson in Arc 2, so later layouts can drop the include in
+   without touching this file. */
+
+.arc2-strip {
+  margin: 1rem 0 1.2rem;
+  padding: 0.8rem 0.85rem 0.9rem;
+  background: #f4f8ff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #cfe0ff;
+}
+
+.arc2-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 0.6rem;
+}
+
+.arc2-strip-kicker {
+  margin: 0;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.arc2-strip-legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #4a3b6b;
+}
+
+.arc2-strip-list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arc2-chip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  align-items: flex-start;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem 0.4rem 0.45rem;
+  background: #fff;
+  border: 2px solid #1b263b;
+  border-radius: 12px;
+  line-height: 1.2;
+}
+
+.arc2-chip-num {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #4a3b6b;
+}
+
+.arc2-chip-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.arc2-chip-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* The floor banner: one sentence of framing above the bar. */
+
+.arc2-floor-banner {
+  margin: 0.6rem 0 0.85rem;
+  padding: 0.65rem 0.8rem;
+  background: #e9f1ff;
+  border: 3px solid #1b263b;
+  border-left-width: 8px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Unlocked floors glow. */
+
+.arc2-chip.is-on {
+  background: #fffbe0;
+  border-color: #7a5b00;
+  box-shadow: inset 0 0 0 2px #ffe066, 0 0 0 2px #cfe0ff;
+}
+
+.arc2-chip.is-on .arc2-chip-num {
+  color: #6b4a00;
+}
+
+/* The floor this lesson teaches gets the strongest glow. */
+
+.arc2-chip.is-primary {
+  background: #e8f1ff;
+  border-color: #14367a;
+  box-shadow: inset 0 0 0 2px #7fb2ff, 0 0 0 3px #d4e6ff, 0 6px 14px rgba(27, 95, 208, 0.28);
+}
+
+.arc2-chip.is-primary .arc2-chip-num {
+  color: #14367a;
+}
+
+.arc2-chip.is-primary::before {
+  content: none;
+}
+
+.arc2-chip-tag {
+  position: absolute;
+  top: 0.12rem;
+  right: 0.3rem;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.arc2-chip-today {
+  color: #14367a;
+}
+
+/* A helper floor the lesson leans on but does not teach as its topic. */
+
+.arc2-chip.is-secondary {
+  background: #eefbe8;
+  border-color: #1f6f3f;
+  box-shadow: inset 0 0 0 2px #9fdc9a, 0 0 0 3px #e2f6dd, 0 4px 10px rgba(31, 111, 63, 0.2);
+}
+
+.arc2-chip.is-secondary .arc2-chip-num {
+  color: #1f6f3f;
+}
+
+.arc2-chip-also {
+  color: #1f6f3f;
+}
+
+.arc2-chip.is-human {
+  background: #ffe6f1;
+  border-color: #9d1c53;
+  box-shadow: inset 0 0 0 2px #ff8ab4, 0 0 0 2px #ffe066;
+}
+
+.arc2-chip.is-human .arc2-chip-num {
+  color: #7a0f3d;
+}
+
+.arc2-chip-tags {
+  margin-top: 0.1rem;
+  padding: 0.05rem 0.25rem;
+  background: #fff;
+  border: 1px solid #b9a35a;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #4a3b00;
+  overflow-wrap: anywhere;
+}
+
+/* Muted floors wait for a later lesson. */
+
+.arc2-chip.is-locked {
+  background: #eef1f6;
+  border-style: dashed;
+  border-color: #8c93a3;
+  color: #5d6475;
+}
+
+.arc2-chip.is-locked .arc2-chip-num,
+.arc2-chip.is-locked .arc2-chip-icon {
+  opacity: 0.55;
+}
+
+.arc2-chip-lock {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.25rem;
+  font-size: 0.62rem;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+/* The "later" tooltip. CSS only, so the strip needs no script tag. */
+
+.arc2-chip.is-locked::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.45rem);
+  z-index: 5;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.35rem 0.5rem;
+  background: #1b263b;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  transform: translate(-50%, 0.25rem);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.arc2-chip.is-locked:hover::after,
+.arc2-chip.is-locked:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.arc2-chip.is-locked:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+/* Muted "coming later" protocol pills. */
+
+.arc2-proto-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0.65rem 0 0;
+}
+
+.arc2-proto-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.arc2-proto {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.arc2-proto.is-peek {
+  background: #eef1f6;
+  border-style: dashed;
+  border-color: #8c93a3;
+  color: #4c5364;
+}
+
+.arc2-proto-note {
+  font-weight: 700;
+  color: #3b4a60;
+}
+
+.arc2-proto-row + .arc2-proto-row {
+  margin-top: 0.35rem;
+}
+
+.arc2-strip-caption {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Compact version for later Arc 2 lessons: numbers and icons only. */
+
+.arc2-strip.is-compact {
+  padding: 0.6rem 0.7rem 0.7rem;
+  box-shadow: 4px 4px 0 #cfe0ff;
+}
+
+.arc2-strip.is-compact .arc2-strip-list {
+  gap: 0.3rem;
+}
+
+.arc2-strip.is-compact .arc2-chip {
+  align-items: center;
+  padding: 0.3rem 0.2rem;
+  text-align: center;
+}
+
+.arc2-strip.is-compact .arc2-chip-name {
+  font-size: 0.66rem;
+}
+
+@media (max-width: 60rem) {
+  .arc2-strip-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 30rem) {
+  .arc2-strip-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .arc2-chip-name {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,383 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-city"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🏙️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Welcome to Internet City! Today we walk from your bedroom to the edge of the world, and nobody touches a single cable." %}
+    {% capture goal_html %}
+    <p>Trace the 4 stops from your bedroom Wi-Fi out to Internet City, spot your home's router and modem, and meet the 8 layers that keep messages moving.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>Your Wi-Fi router is your house's neighborhood street, the modem is the highway on-ramp, your ISP is the city road company, and the internet is a giant world of connected cities (ISPs).</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Arc 1 is finished, including the break-glass envelope and the home map from Lesson 1.17. A parent walks with you. You will look, point, and draw. You will not unplug a cable, press a reset button, or log in to anything. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>Every lesson in Arc 2 shows this bar near the top. The bright floors are the ones you know. The muted floors are waiting for a later lesson. You do not need all eight today.</p>
+    {% include arc2-strip.html active="1,2,3,8" protocols="L1=Cables, Wi-Fi; L2=Wi-Fi, Ethernet; L3=IP, NAT; L8=You!" caption="Today's four floors: the cables (L1), the home street (L2), the addresses (L3), and the human on top (L8)." %}
+  </section>
+
+  <section id="tour">
+    <h2 class="tilt"><span aria-hidden="true">🚗 </span>The 4-stop Internet City tour</h2>
+    <p>Tap a stop and follow the glowing envelope from your bedroom out to the world. This is a walk you can do with one finger. No hardware gets touched.</p>
+
+    <div class="tour" id="tour-app" style="--stop: 1">
+      <div class="tour-track">
+        <span class="tour-packet" id="tour-packet" aria-hidden="true">✉️</span>
+        <div class="tour-stops" role="group" aria-label="The four stops from your bedroom to the internet">
+          <button type="button" class="tour-stop" data-stop="1" aria-pressed="true">
+            <span class="tour-stop-icon" aria-hidden="true">🏠</span>
+            <span class="tour-stop-name">House Wi-Fi</span>
+            <span class="tour-stop-sub">Router</span>
+          </button>
+          <button type="button" class="tour-stop" data-stop="2" aria-pressed="false">
+            <span class="tour-stop-icon" aria-hidden="true">🛣️</span>
+            <span class="tour-stop-name">Modem</span>
+            <span class="tour-stop-sub">On-ramp</span>
+          </button>
+          <button type="button" class="tour-stop" data-stop="3" aria-pressed="false">
+            <span class="tour-stop-icon" aria-hidden="true">🏢</span>
+            <span class="tour-stop-name">ISP</span>
+            <span class="tour-stop-sub">Your city</span>
+          </button>
+          <button type="button" class="tour-stop" data-stop="4" aria-pressed="false">
+            <span class="tour-stop-icon" aria-hidden="true">🌍</span>
+            <span class="tour-stop-name">Internet</span>
+            <span class="tour-stop-sub">All cities</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tour-panels">
+        <article class="tour-panel" data-panel="1">
+          <p class="tour-kicker">Stop 1 of 4 · inside the house</p>
+          <h3><span aria-hidden="true">🏠 </span>House Wi-Fi: the router</h3>
+          <p>The router is the street inside your home. It directs traffic between every phone, laptop, tablet, console, and smart TV in the house, so the TV can stream while a phone loads a page.</p>
+          <p class="tour-note"><span aria-hidden="true">📦 </span>Some homes have a 2-in-1 box that holds <strong>both</strong> the router and the modem inside one case. Then there is one box with two jobs, and that is normal.</p>
+        </article>
+
+        <article class="tour-panel" data-panel="2" hidden>
+          <p class="tour-kicker">Stop 2 of 4 · the edge of the house</p>
+          <h3><span aria-hidden="true">🛣️ </span>Modem: the highway on-ramp</h3>
+          <p>The modem takes the signals your home uses and turns them into the fibre, cable, or phone-line signals that travel down the street. It is the on-ramp between your house and the road outside.</p>
+          <p class="tour-note"><span aria-hidden="true">🔎 </span>On a fibre line the box is often called an <strong>ONT</strong> (optical network terminal). Many people still say modem, and that is fine for today.</p>
+        </article>
+
+        <article class="tour-panel" data-panel="3" hidden>
+          <p class="tour-kicker">Stop 3 of 4 · the local city</p>
+          <h3><span aria-hidden="true">🏢 </span>ISP: your local city</h3>
+          <p>Your Internet Service Provider is the company that links your house ramp to the region's high-speed roads. It answers when the internet is out, and its name is on the bill a parent pays.</p>
+          <p class="tour-note"><span aria-hidden="true">✏️ </span>Write the family's ISP name on your sketch today. That is one line a parent will be glad to have when something breaks.</p>
+        </article>
+
+        <article class="tour-panel" data-panel="4" hidden>
+          <p class="tour-kicker">Stop 4 of 4 · the whole world</p>
+          <h3><span aria-hidden="true">🌍 </span>The internet: a network of ISPs</h3>
+          <p>The internet is thousands of ISPs linked together across countries, with undersea cables under the oceans. There is no single giant magic computer that runs it.</p>
+          <p class="tour-note"><span aria-hidden="true">🧭 </span>So when a page is slow, the problem might be your street, your city, or a city on another continent. That is why "turn it off and on" sometimes is not enough.</p>
+        </article>
+      </div>
+
+      <p class="tour-actions">
+        <button type="button" class="quiet-button" id="tour-next">Next stop <span aria-hidden="true">→</span></button>
+      </p>
+    </div>
+  </section>
+
+  <section id="tower">
+    <h2 class="tilt"><span aria-hidden="true">🏗️ </span>The 8-floor tower of Internet City</h2>
+    <p>A message climbs this tower on the way out, and comes back down on the way in. Tap a floor to see its job.</p>
+    <p class="tower-reminder"><span aria-hidden="true">🛡️ </span><strong>Don't memorize all 8 floors today!</strong> We unlock them one by one through Arc 2. Four are open now, and the rest are a preview.</p>
+
+    <div class="tower-wrap">
+      <ol class="tower" id="tower" aria-label="The eight floors, from the human on top down to the cables">
+        <li class="floor is-open is-human" data-floor="8">
+          <button type="button" class="floor-btn" data-floor="8" aria-expanded="true" aria-controls="floor-detail">
+            <span class="floor-num">L8</span>
+            <span class="floor-icon" aria-hidden="true">🧠</span>
+            <span class="floor-name">Human Factor</span>
+            <span class="floor-state">You!</span>
+          </button>
+        </li>
+        <li class="floor is-later" data-floor="7">
+          <button type="button" class="floor-btn" data-floor="7" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L7</span>
+            <span class="floor-icon" aria-hidden="true">📱</span>
+            <span class="floor-name">Application</span>
+            <span class="floor-state">Later</span>
+          </button>
+        </li>
+        <li class="floor is-later" data-floor="6">
+          <button type="button" class="floor-btn" data-floor="6" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L6</span>
+            <span class="floor-icon" aria-hidden="true">🔐</span>
+            <span class="floor-name">Presentation</span>
+            <span class="floor-state">Later</span>
+          </button>
+        </li>
+        <li class="floor is-later" data-floor="5">
+          <button type="button" class="floor-btn" data-floor="5" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L5</span>
+            <span class="floor-icon" aria-hidden="true">🤝</span>
+            <span class="floor-name">Session</span>
+            <span class="floor-state">Later</span>
+          </button>
+        </li>
+        <li class="floor is-later" data-floor="4">
+          <button type="button" class="floor-btn" data-floor="4" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L4</span>
+            <span class="floor-icon" aria-hidden="true">🚪</span>
+            <span class="floor-name">Transport</span>
+            <span class="floor-state">Later</span>
+          </button>
+        </li>
+        <li class="floor is-open" data-floor="3">
+          <button type="button" class="floor-btn" data-floor="3" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L3</span>
+            <span class="floor-icon" aria-hidden="true">🗺️</span>
+            <span class="floor-name">Network</span>
+            <span class="floor-state">Open</span>
+          </button>
+        </li>
+        <li class="floor is-open" data-floor="2">
+          <button type="button" class="floor-btn" data-floor="2" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L2</span>
+            <span class="floor-icon" aria-hidden="true">🏘️</span>
+            <span class="floor-name">Data Link</span>
+            <span class="floor-state">Open</span>
+          </button>
+        </li>
+        <li class="floor is-open" data-floor="1">
+          <button type="button" class="floor-btn" data-floor="1" aria-expanded="false" aria-controls="floor-detail">
+            <span class="floor-num">L1</span>
+            <span class="floor-icon" aria-hidden="true">⚡</span>
+            <span class="floor-name">Physical</span>
+            <span class="floor-state">Open</span>
+          </button>
+        </li>
+      </ol>
+
+      <div class="floor-detail" id="floor-detail" aria-live="polite">
+        <article class="floor-panel" data-detail="8">
+          <p class="floor-detail-kicker"><span class="floor-badge">L8</span> The boss of the tower</p>
+          <h3><span aria-hidden="true">🧠 </span>Human Factor: you and your family</h3>
+          <p>This is the floor with no chip and no cable. You click, you choose passphrases, you spot phishing, and you ask before installing. Every Arc 1 habit lives up here.</p>
+          <p class="floor-callout"><span aria-hidden="true">⚠️ </span>Even the strongest tower fails if Layer 8 opens the gate to a scammer!</p>
+          <p class="floor-chips-label">In this lesson: your choices</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/phishing/' | relative_url }}">Phishing</a><a class="floor-chip" href="{{ '/appendix/passphrase/' | relative_url }}">Passphrase</a><a class="floor-chip" href="{{ '/appendix/layer-8/' | relative_url }}">Layer 8</a></p>
+        </article>
+
+        <article class="floor-panel" data-detail="7" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L7</span> What you see</p>
+          <h3><span aria-hidden="true">📱 </span>Application: apps, games, and websites</h3>
+          <p>Everything with a screen and a name lives here: the browser, the game, the chat app, the school site. This floor speaks the language the app understands.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/https/' | relative_url }}">HTTPS</a><a class="floor-chip" href="{{ '/appendix/dns/' | relative_url }}">DNS</a></p>
+          <p class="floor-later">Unlocked later in Arc 2, when we look up a name and open a padlock.</p>
+        </article>
+
+        <article class="floor-panel" data-detail="6" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L6</span> The lock on the parcel</p>
+          <h3><span aria-hidden="true">🔐 </span>Presentation: locks and formats</h3>
+          <p>This floor scrambles a message so only the other end can read it, and it tidies pictures and video into a shape both sides understand.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/tls/' | relative_url }}">TLS</a></p>
+          <p class="floor-later">Unlocked later in Arc 2, with the padlock in the address bar.</p>
+        </article>
+
+        <article class="floor-panel" data-detail="5" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L5</span> The conversation</p>
+          <h3><span aria-hidden="true">🤝 </span>Session: hello, hold, goodbye</h3>
+          <p>This floor starts a conversation, keeps it open while the two devices talk, and closes it politely at the end. One page load can be several conversations.</p>
+          <p class="floor-later">A friendly floor, and a short one. It comes back later in Arc 2.</p>
+        </article>
+
+        <article class="floor-panel" data-detail="4" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L4</span> The door number</p>
+          <h3><span aria-hidden="true">🚪 </span>Transport: which door, and did it arrive?</h3>
+          <p>One house can have many doors. This floor picks the right door number for the job, then checks that the parcels arrived and puts them back in order.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/port/' | relative_url }}">Ports 443, 80, 53, 22</a><a class="floor-chip" href="{{ '/appendix/tcp/' | relative_url }}">TCP</a><a class="floor-chip" href="{{ '/appendix/udp/' | relative_url }}">UDP</a></p>
+          <p class="floor-later">Unlocked in the ports lesson, later in Arc 2.</p>
+        </article>
+
+        <article class="floor-panel" data-detail="3" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L3</span> Open today</p>
+          <h3><span aria-hidden="true">🗺️ </span>Network: addresses and routes</h3>
+          <p>This floor writes a house number on every parcel and decides which streets it travels down to reach another city. Your router is a busy worker on this floor.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/ip-address/' | relative_url }}">IP</a><a class="floor-chip" href="{{ '/appendix/nat/' | relative_url }}">NAT</a><a class="floor-chip" href="{{ '/appendix/subnet/' | relative_url }}">Subnets</a></p>
+        </article>
+
+        <article class="floor-panel" data-detail="2" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L2</span> Open today</p>
+          <h3><span aria-hidden="true">🏘️ </span>Data Link: hop by hop on your street</h3>
+          <p>This floor moves data between neighbours on your own home street, from your phone to the router, one hop at a time. It uses the hardware name of each device.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/wi-fi/' | relative_url }}">Wi-Fi</a><a class="floor-chip" href="{{ '/appendix/ethernet/' | relative_url }}">Ethernet</a><a class="floor-chip" href="{{ '/appendix/mac-address/' | relative_url }}">MAC</a></p>
+        </article>
+
+        <article class="floor-panel" data-detail="1" hidden>
+          <p class="floor-detail-kicker"><span class="floor-badge">L1</span> Open today</p>
+          <h3><span aria-hidden="true">⚡ </span>Physical: real things you can touch</h3>
+          <p>The bottom floor is not a picture. It is real cables, glass fibre, blinking lights, and radio waves in the air. If the cable is out, every floor above it is out too.</p>
+          <p class="floor-chips-label">Examples</p>
+          <p class="floor-chips"><a class="floor-chip" href="{{ '/appendix/modem/' | relative_url }}">Modem</a><a class="floor-chip" href="{{ '/appendix/wi-fi/' | relative_url }}">Radio waves</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Five steps: the hands-off hardware tour</h2>
+    <p>You are a detective today, not an electrician. Look, point, and draw. A parent stays beside you the whole time.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 5 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="walk">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">👀 </span>Walk to the internet box with a parent</h3>
+        <p>Follow the main cable coming into the house: a coax cable, a fibre line, or a phone wall jack. Point at where it enters. Do not unplug anything, and do not follow it into a cupboard you cannot reach safely.</p>
+        <p class="device-note"><span aria-hidden="true">🔌 </span>This cable is the L1 floor. It is the only floor you can touch, which is exactly why we do not touch it today.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="boxes">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🔍 </span>One box or two?</h3>
+        <p>Count the boxes. A separate modem and a separate Wi-Fi router is two boxes. One case with both jobs is a gateway box. Either answer is a good answer, and neither is a mistake.</p>
+        <p class="device-note"><span aria-hidden="true">🔤 </span>Read the labels out loud. Words like <em>ONT</em>, <em>router</em>, <em>gateway</em>, or the ISP's own name are clues, not a test.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="map">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">✏️ </span>Draw your 4-stop Internet City map</h3>
+        <p>Sketch five boxes in a line: my device → house Wi-Fi router → modem → ISP (write the name) → the internet. Then tuck the page next to your Home Tech Map from Lesson 1.17.</p>
+        <p class="device-note"><span aria-hidden="true">📄 </span>Paper only. No passwords, no serial numbers, and no photo of the sketch on a public site.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="labels">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🏷️ </span>Tag the layers on your sketch</h3>
+        <p>Write <strong>L1</strong> beside the cables and the Wi-Fi waves, <strong>L2</strong> and <strong>L3</strong> beside the router, and <strong>L8</strong> beside a stick figure of you. Four tags is enough for today.</p>
+        <p class="device-note"><span aria-hidden="true">🏗️ </span>You just built the bottom of the tower and the top of the tower. The middle floors arrive in later lessons.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="safety">
+        <p class="step-num" aria-hidden="true">5</p>
+        <h3><span aria-hidden="true">🚫 </span>Safety stop check</h3>
+        <p>Say these three out loud with your parent: no cord was pulled, no tiny reset pinhole was touched, and nobody logged in. Then load one page to prove the house still works.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🛑 </span>A tiny reset pinhole can erase the box settings and take the whole house offline. It is not a button. It is a trap door.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Five steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Walk to the box with a parent, count the boxes, draw the four stops on paper, tag L1, L2, L3, and L8, and confirm that no cable and no reset button was touched.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Router, modem, ISP, internet, and the human on floor 8. That is the whole tour.</p>
+    </div>
+    <noscript>
+      <p>Router, then modem, then ISP, then the internet. The internet is a network of thousands of ISPs. Layer 8 is you, the human, and your choices still matter.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You now know how a message leaves your bedroom and reaches another city.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>What the four stops really are.</strong> The router moves traffic between your home network and the ISP link, and usually runs NAT and DHCP as well. The modem converts between your home's signals and whatever the ISP's line uses. On fibre the box is often an <strong>ONT</strong> (optical network terminal), and many people still call it a modem. A gateway box is a modem and router in one case, which is what most families now have.</p>
+        <p><strong>About "Layer 8".</strong> The OSI model has seven official layers. "Layer 8" is an old IT joke for the human or political layer above them. It is in this lesson on purpose, because the safest tower still fails when a person clicks the wrong link. The lesson says so, so a curious kid does not repeat the joke as fact.</p>
+        <p><strong>Why the model is a teaching tool.</strong> Real networks mostly follow the TCP/IP model, not OSI. OSI is a tidy map for explaining jobs, and a good one for a first look. Do not correct a child who says the layers are "how the internet works". Say the map helps us talk about the parts.</p>
+        <p><strong>This lesson is hands-off on purpose.</strong> Nothing is unplugged, no reset pinhole is pressed, and no admin page is opened. If a box is in a cupboard or high on a shelf, the photo on the wall is enough. The paper sketch is the win.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Unplugging a cable to see what happens.</strong> Fix: match the cable to the port it left, push it back in until it clicks, and wait a few minutes. Undo: the internet usually returns by itself. If not, a parent restarts the box once, then calls the ISP.</li>
+          <li><strong>Pressing the tiny reset pinhole.</strong> Fix: do not. It can wipe the box settings and take the house offline. Undo: only a parent with the ISP's details and the Wi-Fi settings can rebuild it, so this is a repair job, not a lesson step.</li>
+          <li><strong>Writing the Wi-Fi password on the sketch that gets photographed.</strong> Fix: keep passwords out of the drawing and in the envelope. Undo: if a photo already left the house, a parent changes the Wi-Fi passphrase later, on purpose, and reconnects the family devices.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/isp/' | relative_url }}">ISP</a></li>
+          <li><a href="{{ '/appendix/modem/' | relative_url }}">Modem</a></li>
+          <li><a href="{{ '/appendix/router/' | relative_url }}">Router</a></li>
+          <li><a href="{{ '/appendix/internet/' | relative_url }}">Internet</a></li>
+          <li><a href="{{ '/appendix/osi-model/' | relative_url }}">OSI model</a></li>
+          <li><a href="{{ '/appendix/layer-8/' | relative_url }}">Layer 8</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/lessons/a2-02-house-numbers/' | relative_url }}">Next: House Numbers</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a2-02-house-numbers/' | relative_url }}">Next lesson: House Numbers</a></p>
+</article>
+<script src="{{ '/assets/js/city.js' | relative_url }}"></script>

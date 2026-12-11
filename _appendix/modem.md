@@ -5,6 +5,6 @@ definition: "The box that speaks to the ISP. Sometimes it is stuck to the router
 analogy: "The road from the post office to the internet company."
 wikipedia: "https://en.wikipedia.org/wiki/Modem"
 used_in:
-  - label: "The Post Office in the Hallway"
+  - label: "Welcome to Internet City"
     path: "/lessons/a2-01-post-office/"
 ---

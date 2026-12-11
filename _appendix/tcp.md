@@ -5,6 +5,8 @@ definition: "A way of sending packets that checks they arrived, like a tracked p
 analogy: "A tracked parcel."
 wikipedia: "https://en.wikipedia.org/wiki/Transmission_Control_Protocol"
 used_in:
+  - label: "Welcome to Internet City"
+    path: "/lessons/a2-01-post-office/"
   - label: "Apartment Doors"
     path: "/lessons/a2-04-apartment-doors/"
 ---

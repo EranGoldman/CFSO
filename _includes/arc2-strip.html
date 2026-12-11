@@ -1,0 +1,139 @@
+{% comment %}
+  Arc 2 · Layers and Protocols Bar. One component for every lesson in Arc 2.
+
+  Params
+    active     Layer numbers shown as unlocked, comma separated, no spaces.
+               Example: "1,2,3,8". activeLayers is accepted as the same thing.
+    protocols  Protocol tags for the unlocked layers. One ";" separated pair per
+               layer, written Ln=tag, tag. Tags print only on unlocked floors.
+               Example: "L1=Wi-Fi, Cable; L3=IP, NAT"
+    caption    Optional one line under the bar.
+    compact    "yes" prints the short version, with no protocol tags.
+    primary    Layer numbers that get the extra strong glow, comma separated.
+               Example: primary="3". Use it for the floor a lesson is teaching.
+    secondary  Layer numbers that get a softer "also today" glow, comma
+               separated. Example: secondary="2". For a helper floor the lesson
+               leans on but does not teach as its main topic.
+    banner     One sentence above the floors, for "today we ride the elevator
+               to floor 3" style framing. Keep it to one sentence.
+    peek       Muted "coming later" protocol pills. One ";" separated pair per
+               pill, written Label|Short note.
+               Example: peek="IPv6|Giant future neighborhood"
+    pills      Bright protocol pills for a lesson whose tags need more room
+               than a chip allows. One ";" separated pair per pill, written
+               Label|Short note. Example: pills="Subnet Mask|255.255.255.0 / /24"
+
+  How to use this on later lessons (copy the line, change the numbers):
+    L2.2 House Numbers     active="1,2,3,8"   protocols="L1=Wi-Fi, Cable; L3=IP address, NAT"
+                           primary="3" banner="..." peek="IPv6|Giant future neighborhood"
+    L2.3 Your Street       active="1,2,3,8"   protocols="L2=Wi-Fi, LAN; L3=Subnet"
+                           primary="3" secondary="2" banner="..." peek="VLAN|Guest street"
+    L2.4 Ports             active="1,2,3,4,8" protocols="L3=IP; L4=Port 443, 80, 53, 22"
+    L2.5 NAT & DHCP        active="1,2,3,4,8" protocols="L3=NAT, IP address"
+    L2.6 Firewall          active="1,2,3,4,7,8" protocols="L4=Port; L7=HTTPS"
+    L2.7 Wi-Fi password    active="1,2,8"     protocols="L1=Radio waves; L2=Wi-Fi"
+    L2.8 Guest network     active="1,2,3,8"   protocols="L2=Wi-Fi; L3=Subnet"
+    L2.9 DNS               active="1,2,3,7,8" protocols="L3=IP address; L7=DNS"
+  A layer number that is not listed stays muted with a "later" tooltip, so the
+  same component keeps working as the chapter grows.
+{% endcomment %}
+{%- assign strip_active_in = include.activeLayers | default: include.active -%}
+{%- assign strip_active = "," | append: strip_active_in | append: "," -%}
+{%- assign strip_primary = "," | append: include.primary | append: "," -%}
+{%- assign strip_secondary = "," | append: include.secondary | append: "," -%}
+{%- assign strip_pairs = include.protocols | split: ";" -%}
+{%- if include.banner %}
+<p class="arc2-floor-banner">{{ include.banner }}</p>
+{%- endif %}
+<div class="arc2-strip{% if include.compact == 'yes' %} is-compact{% endif %}">
+  <p class="arc2-strip-head">
+    <span class="arc2-strip-kicker"><span aria-hidden="true">🏙️ </span>Internet City: the 8 floors</span>
+    <span class="arc2-strip-legend">Bright floors are unlocked. Muted floors come later.</span>
+  </p>
+  <ol class="arc2-strip-list" aria-label="The eight floors of Internet City, from cables at layer 1 up to the human at layer 8">
+    {%- for i in (1..8) -%}
+      {%- case i -%}
+        {%- when 1 -%}
+          {%- assign strip_icon = "⚡" -%}
+          {%- assign strip_name = "Physical" -%}
+        {%- when 2 -%}
+          {%- assign strip_icon = "🏘️" -%}
+          {%- assign strip_name = "Data Link" -%}
+        {%- when 3 -%}
+          {%- assign strip_icon = "🗺️" -%}
+          {%- assign strip_name = "Network" -%}
+        {%- when 4 -%}
+          {%- assign strip_icon = "🚪" -%}
+          {%- assign strip_name = "Transport" -%}
+        {%- when 5 -%}
+          {%- assign strip_icon = "🤝" -%}
+          {%- assign strip_name = "Session" -%}
+        {%- when 6 -%}
+          {%- assign strip_icon = "🔐" -%}
+          {%- assign strip_name = "Presentation" -%}
+        {%- when 7 -%}
+          {%- assign strip_icon = "📱" -%}
+          {%- assign strip_name = "Application" -%}
+        {%- else -%}
+          {%- assign strip_icon = "🧠" -%}
+          {%- assign strip_name = "Human" -%}
+      {%- endcase -%}
+      {%- assign strip_key = "L" | append: i -%}
+      {%- assign strip_tags = "" -%}
+      {%- for pair in strip_pairs -%}
+        {%- assign kv = pair | split: "=" -%}
+        {%- assign kv_key = kv[0] | strip -%}
+        {%- if kv_key == strip_key -%}
+          {%- assign strip_tags = kv[1] | strip -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign strip_check = "," | append: i | append: "," -%}
+      {%- if strip_active contains strip_check -%}
+    <li class="arc2-chip is-on{% if strip_primary contains strip_check %} is-primary{% endif %}{% if strip_secondary contains strip_check %} is-secondary{% endif %}{% if i == 8 %} is-human{% endif %}">
+      {%- if strip_primary contains strip_check %}
+      <span class="arc2-chip-tag arc2-chip-today">Today</span>
+      {%- elsif strip_secondary contains strip_check %}
+      <span class="arc2-chip-tag arc2-chip-also">Also</span>
+      {%- endif %}
+      <span class="arc2-chip-num">L{{ i }}</span>
+      <span class="arc2-chip-icon" aria-hidden="true">{{ strip_icon }}</span>
+      <span class="arc2-chip-name">{{ strip_name }}</span>
+      {%- if strip_tags != "" and include.compact != "yes" %}
+      <span class="arc2-chip-tags">{{ strip_tags }}</span>
+      {%- endif %}
+    </li>
+      {%- else -%}
+    <li class="arc2-chip is-locked" tabindex="0" data-tip="Unlocked later in Chapter 2!">
+      <span class="arc2-chip-num">L{{ i }}</span>
+      <span class="arc2-chip-icon" aria-hidden="true">{{ strip_icon }}</span>
+      <span class="arc2-chip-name">{{ strip_name }}</span>
+      <span class="arc2-chip-lock" aria-hidden="true">🔒</span>
+      <span class="visually-hidden">Unlocked later in Chapter 2.</span>
+    </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ol>
+  {%- if include.pills -%}
+  {%- assign strip_pills = include.pills | split: ";" %}
+  <p class="arc2-proto-row">
+    <span class="arc2-proto-kicker">On the wire:</span>
+    {%- for pill in strip_pills -%}
+      {%- assign pill_parts = pill | split: "|" %}
+    <span class="arc2-proto"><span aria-hidden="true">✅ </span>{{ pill_parts[0] | strip | escape }}{% if pill_parts[1] %} <span class="arc2-proto-note">{{ pill_parts[1] | strip | escape }}</span>{% endif %}</span>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+  {%- if include.peek -%}
+  {%- assign strip_peeks = include.peek | split: ";" %}
+  <p class="arc2-proto-row">
+    <span class="arc2-proto-kicker">Coming later:</span>
+    {%- for peek in strip_peeks -%}
+      {%- assign peek_parts = peek | split: "|" %}
+    <span class="arc2-proto is-peek"><span aria-hidden="true">🔒 </span>{{ peek_parts[0] | strip | escape }}{% if peek_parts[1] %} <span class="arc2-proto-note">{{ peek_parts[1] | strip | escape }}</span>{% endif %}</span>
+    {%- endfor %}
+  </p>
+  {%- endif %}
+  {%- if include.caption %}
+  <p class="arc2-strip-caption">{{ include.caption }}</p>
+  {%- endif %}
+</div>

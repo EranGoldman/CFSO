@@ -1,0 +1,308 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-house"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🗺️ </span>Layer 3: Network</li>
+      <li><span aria-hidden="true">🛡️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="Every house on the street needs a number. Today you find yours, and you keep it on paper." %}
+    {% capture goal_html %}
+    <p>Find your device's private IP and your router's private IP in settings, spot the shared street prefix, and write the router's number on paper for the family folder.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>An IP address is a house number. A private IP is the number on your own street. A public IP is the number the city gives the whole building, so post from outside can find you.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Welcome to Internet City is done, and the Home Tech Map from Lesson 1.17 is nearby. A parent holds the device while you read the screen together. You will look and write on paper. You will not log in to the router, change a setting, install an app, or type any address of your own into this blog. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>Two floors light up today: Floor 3 paints the house numbers, and Floor 8 is you, deciding who gets to see them.</p>
+    {% include arc2-strip.html active="1,2,3,8" primary="3" protocols="L1=Radio waves, Cable; L2=Wi-Fi, Ethernet; L3=IP (IPv4), Private IP, Public IP; L8=Privacy rule" peek="IPv6|Giant future neighborhood" banner="🏗️ Today we ride the elevator to Floor 3 (Network Layer) — where Internet City paints IP house numbers on every device and routes envelopes between streets!" caption="Floor 3 is the address floor. Floor 8 is the privacy rule that keeps the outside number off the internet." %}
+  </section>
+
+  <section id="compare">
+    <h2 class="tilt"><span aria-hidden="true">🏘️ </span>Private street vs. public city</h2>
+    <p>One address is for inside the house. The other is for the whole outside world. They look alike, but they are not the same job.</p>
+
+    <div class="compare">
+      <article class="compare-col compare-private">
+        <p class="compare-kicker">Layer 3 · inside the house</p>
+        <h3><span aria-hidden="true">🏘️ </span>Private IP</h3>
+        <p class="compare-lead">The house number on your own street. It only means something inside your home network.</p>
+        <p class="compare-label">It starts with one of these:</p>
+        <ul class="ip-range">
+          <li><code>192.168.x.x</code></li>
+          <li><code>10.x.x.x</code></li>
+          <li><code>172.16.x.x</code> to <code>172.31.x.x</code></li>
+        </ul>
+        <p class="compare-rule"><span aria-hidden="true">🏠 </span>Used only inside your home Wi-Fi street. School and café networks use these ranges too.</p>
+        <p class="fun-fact"><span aria-hidden="true">😄 </span><strong>Fun fact:</strong> millions of other families also have a router at <code>192.168.1.1</code>. That is fine, just like thousands of buildings can all have an Apartment #1.</p>
+      </article>
+
+      <article class="compare-col compare-public">
+        <p class="compare-kicker">Layer 3 · outside in the city</p>
+        <h3><span aria-hidden="true">🌍 </span>Public IP</h3>
+        <p class="compare-lead">The number the city paints on your whole building, so post from the outside world can find the building.</p>
+        <p class="compare-label">Your ISP (the city road company) gives it to your home:</p>
+        <p class="ip-sample"><code>203.0.113.45</code><br><span class="ip-sample-note">a practice address from the documentation range</span></p>
+        <p class="compare-rule"><span aria-hidden="true">🏢 </span>It looks like any other four-number address. Every device in the house usually shares one, through the router.</p>
+        <p class="privacy-rule"><span aria-hidden="true">🧠 </span><strong>Layer 8 privacy rule:</strong> keep your public IP private. Never paste it into game chats, Discord servers, livestreams, or screenshots. Strangers can guess your city and ISP, or poke at your home router.</p>
+      </article>
+    </div>
+
+    <p class="compare-footnote"><span aria-hidden="true">📝 </span>Both sample addresses on this page (<code>203.0.113.45</code> and every teaching number) come from ranges kept for examples. They are nobody's real home, so copying them here is safe.</p>
+  </section>
+
+  <section id="detective">
+    <h2 class="tilt"><span aria-hidden="true">🕵️ </span>Private or public? The IP detective game</h2>
+    <p>Four cards, four addresses. Read the first two numbers, then tap your answer. A wrong tap is free, and the hint teaches the pattern.</p>
+
+    <div id="detective-app" class="detective">
+      <p class="detective-score" id="detective-score" aria-live="polite">0 of 4 solved.</p>
+
+      <div class="detective-grid">
+        <article class="ip-card" data-answer="private" data-hint="Look at the first two numbers: 192.168. is one of the three private ranges.">
+          <p class="ip-label">Card 1</p>
+          <p class="ip-value">192.168.1.1</p>
+          <div class="ip-choices">
+            <button type="button" class="ip-choice" data-pick="private">🏘️ Private</button>
+            <button type="button" class="ip-choice" data-pick="public">🌍 Public</button>
+          </div>
+          <p class="ip-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Private.</strong> The typical home router: the front gate on your private street.</p>
+        </article>
+
+        <article class="ip-card" data-answer="private" data-hint="10.x.x.x is a private range too. Home and school streets both use it.">
+          <p class="ip-label">Card 2</p>
+          <p class="ip-value">10.0.0.25</p>
+          <div class="ip-choices">
+            <button type="button" class="ip-choice" data-pick="private">🏘️ Private</button>
+            <button type="button" class="ip-choice" data-pick="public">🌍 Public</button>
+          </div>
+          <p class="ip-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Private.</strong> It lives inside a home or school street, never out in the city.</p>
+        </article>
+
+        <article class="ip-card" data-answer="public" data-hint="198.51.100. is not one of the three private ranges, so this one is out in the city.">
+          <p class="ip-label">Card 3</p>
+          <p class="ip-value">198.51.100.14</p>
+          <div class="ip-choices">
+            <button type="button" class="ip-choice" data-pick="private">🏘️ Private</button>
+            <button type="button" class="ip-choice" data-pick="public">🌍 Public</button>
+          </div>
+          <p class="ip-reveal" hidden><span aria-hidden="true">🌍 </span><strong>Public.</strong> An address out in Internet City. If it were real, it would stay off chats and screenshots.</p>
+        </article>
+
+        <article class="ip-card" data-answer="private" data-hint="172.16 up to 172.31 is the third private range. 172.20 sits inside it.">
+          <p class="ip-label">Card 4</p>
+          <p class="ip-value">172.20.4.8</p>
+          <div class="ip-choices">
+            <button type="button" class="ip-choice" data-pick="private">🏘️ Private</button>
+            <button type="button" class="ip-choice" data-pick="public">🌍 Public</button>
+          </div>
+          <p class="ip-reveal" hidden><span aria-hidden="true">🏘️ </span><strong>Private.</strong> It sits inside the 172.16 to 172.31 local range.</p>
+        </article>
+      </div>
+
+      <div class="detective-feedback" id="detective-feedback" aria-live="polite"></div>
+    </div>
+
+    <noscript>
+      <p>192.168.1.1, 10.0.0.25, and 172.20.4.8 are private. 198.51.100.14 is public. Private addresses only work inside a local street.</p>
+    </noscript>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Four steps: read the screen, write on paper</h2>
+    <p>You are a reader today, not a fixer. A parent holds the device and taps. You read the words out loud, and you write the router's number on paper.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 4 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="lookup">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">👀 </span>Look up your device's private IP and router address</h3>
+        <p>Pick the device you are holding. Tap its tab, and read only that one. Settings pages change names now and then, so look for the words <strong>IP address</strong> and <strong>Router</strong> (or <strong>Gateway</strong>) even if the path moved.</p>
+
+        <div class="os-tabs" role="tablist" aria-label="Pick your device">
+          <button type="button" class="os-tab" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="true" data-os="mac"><span aria-hidden="true">🍎 </span>Mac</button>
+          <button type="button" class="os-tab" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1" data-os="windows"><span aria-hidden="true">🪟 </span>Windows</button>
+          <button type="button" class="os-tab" role="tab" id="tab-iphone" aria-controls="panel-iphone" aria-selected="false" tabindex="-1" data-os="iphone"><span aria-hidden="true">📱 </span>iPhone / iPad</button>
+          <button type="button" class="os-tab" role="tab" id="tab-android" aria-controls="panel-android" aria-selected="false" tabindex="-1" data-os="android"><span aria-hidden="true">🤖 </span>Android</button>
+        </div>
+
+        <div class="os-panels">
+          <div class="os-panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac">
+            <p class="os-path"><span aria-hidden="true">🍎 </span>System Settings → Wi-Fi → <strong>Details…</strong></p>
+            <dl class="os-facts">
+              <dt>IP Address</dt>
+              <dd>your Mac's own number on the home street, like <code>192.168.1.42</code></dd>
+              <dt>Router</dt>
+              <dd>the front gate of the house, usually <code>192.168.1.1</code></dd>
+            </dl>
+          </div>
+
+          <div class="os-panel" id="panel-windows" role="tabpanel" aria-labelledby="tab-windows" hidden>
+            <p class="os-path"><span aria-hidden="true">🪟 </span>Settings → Network &amp; internet → Wi-Fi → your network → <strong>Properties</strong> (some builds say <strong>Hardware properties</strong>)</p>
+            <dl class="os-facts">
+              <dt>IPv4 address</dt>
+              <dd>your PC's own number on the home street, like <code>192.168.1.42</code></dd>
+              <dt>IPv4 default gateway</dt>
+              <dd>the front gate of the house, usually <code>192.168.1.1</code></dd>
+            </dl>
+          </div>
+
+          <div class="os-panel" id="panel-iphone" role="tabpanel" aria-labelledby="tab-iphone" hidden>
+            <p class="os-path"><span aria-hidden="true">📱 </span>Settings → Wi-Fi → tap the <strong>ⓘ</strong> beside your network</p>
+            <dl class="os-facts">
+              <dt>IP Address</dt>
+              <dd>your phone's own number on the home street, like <code>192.168.1.42</code></dd>
+              <dt>Router</dt>
+              <dd>the front gate of the house, usually <code>192.168.1.1</code></dd>
+            </dl>
+          </div>
+
+          <div class="os-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
+            <p class="os-path"><span aria-hidden="true">🤖 </span>Settings → Network &amp; internet → Internet → tap your network, or the <strong>gear</strong> beside it</p>
+            <dl class="os-facts">
+              <dt>IP address</dt>
+              <dd>your phone's own number on the home street, like <code>192.168.1.42</code></dd>
+              <dt>Gateway</dt>
+              <dd>the front gate of the house, usually <code>192.168.1.1</code>. Some phones say <em>Router</em>.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <p class="device-note"><span aria-hidden="true">🛑 </span>Reading only. Do not tap <em>Forget this network</em>, <em>Configure IP</em>, <em>Static</em>, or <em>Renew lease</em>. Those change how the house connects. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="pattern">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🔍 </span>Spot the pattern</h3>
+        <p>Put the two numbers side by side. Your device might be <code>192.168.1.42</code> and the router <code>192.168.1.1</code>. The first three groups match, so they are on the same street. Only the last number is different, like house numbers on one road.</p>
+        <p class="device-note"><span aria-hidden="true">🚪 </span>The router is almost always house <code>.1</code> on that street. Your phone, laptop, and TV get the other numbers.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="write">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">✏️ </span>Write the router's private address on paper</h3>
+        <p>Write the <strong>router</strong> number (the gateway), not your phone's number, on the Home Tech Map from Lesson 1.17 or in the Family Paper Folder. Label it clearly: "router, inside the house".</p>
+        <p class="device-note"><span aria-hidden="true">🔐 </span>Paper only. No photo of the page on a public site, and no typing it into a chat. We do <strong>not</strong> open the router admin page today.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="safety">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🛑 </span>Layer 8 safety check</h3>
+        <p>Say these out loud with your parent: I did not look up my public IP on a website, I did not paste any address into a chat, and my only copy of a real number is on paper in the house.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🧠 </span>A private number like <code>192.168.1.1</code> is the same in millions of homes, so it tells a stranger nothing. A public number can point at your city, so it stays home.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Four steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Open settings with a parent, read the IP address and the router or gateway, write the router number on paper, and confirm that no public address was shared online.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Floor 3 hands out the numbers, and Floor 8 decides who gets to see them. That is the whole address lesson.</p>
+    </div>
+    <noscript>
+      <p>Layer 3 is the Network Layer, where IP addresses live. 192.168.1.1 is private. A public IP stays off chats and screenshots because it points at your city and ISP.</p>
+    </noscript>
+  </section>
+
+  <section id="rank">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You can now read a private address and tell it apart from a public one.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide">
+        <summary>Parent tip</summary>
+        <p><strong>Layer 3 is the addressing floor.</strong> In the OSI map, the Network Layer is where IP addresses live and where routing decisions are described. The router is the busiest worker on that floor: it keeps a private street inside the house and forwards traffic through one public address. That forwarding trick is NAT, and it is the topic of a later lesson, so a simple "the router shares one outside number" is enough today.</p>
+        <p><strong>Why the three ranges.</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code> are reserved for private networks by RFC 1918. They are never routed on the public internet, which is why every family can reuse <code>192.168.1.1</code> without a collision. If a device shows something outside those ranges, it may be on a school or mobile network, or the page is showing a public address.</p>
+        <p><strong>IPv6 in one breath.</strong> IPv4 has about 4.3 billion addresses, and the world ran out of fresh blocks years ago. IPv6 uses 128 bits and looks like groups of letters and numbers with colons, for example <code>2001:db8::1</code>. Many homes now have both. If your child sees a long colon address, that is normal: look for the dotted IPv4 line for today's task.</p>
+        <p><strong>What each address reveals.</strong> A private address such as <code>192.168.1.1</code> is not sensitive: millions of homes use it, so it says nothing about your location. A public address is different. It can reveal an approximate city and the ISP, and in gaming it invites port scans, swatting pranks, and denial-of-service attacks. That is why the rule is "keep the public one off chats, streams, and screenshots".</p>
+        <p><strong>This lesson is read-only on purpose.</strong> Nothing is changed, no admin page is opened, and no app is installed. The win is one handwritten router number in the family folder.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent taps the settings screen, types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Opening a random "what's my IP" search result and sharing a screenshot.</strong> Fix: close the tab, and do not post the picture. Undo: a parent deletes the post and, if a game or chat was involved, reports it in the app. The number itself cannot be "unshared", so the repair is removing it and staying quiet about it.</li>
+          <li><strong>Confusing your device's address with the router's address.</strong> Fix: your phone or Mac ends in a different last number, like <code>192.168.1.42</code>. The router is almost always <code>192.168.1.1</code>. Undo: cross out the wrong line and write the one labelled Router or Gateway.</li>
+          <li><strong>Seeing a long address full of colons and thinking something broke.</strong> Fix: that is IPv6, and it is normal. Look for the line labelled IPv4 with four numbers and dots. Undo: nothing to undo, but do not copy the IPv6 address into a chat either.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/ip-address/' | relative_url }}">IP address</a></li>
+          <li><a href="{{ '/appendix/private-address/' | relative_url }}">Private address</a></li>
+          <li><a href="{{ '/appendix/public-address/' | relative_url }}">Public address</a></li>
+          <li><a href="{{ '/appendix/default-gateway/' | relative_url }}">Default gateway</a></li>
+          <li><a href="{{ '/appendix/ipv6/' | relative_url }}">IPv6</a></li>
+          <li><a href="{{ '/appendix/nat/' | relative_url }}">NAT</a></li>
+          <li><a href="{{ '/appendix/subnet/' | relative_url }}">Subnet</a></li>
+          <li><a href="{{ '/appendix/layer-8/' | relative_url }}">Layer 8</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/lessons/a2-03-your-street/' | relative_url }}">Next: Your Street</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p><a class="button" href="{{ '/lessons/a2-03-your-street/' | relative_url }}">Next lesson: Your Street</a></p>
+</article>
+<script src="{{ '/assets/js/house.js' | relative_url }}"></script>

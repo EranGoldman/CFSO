@@ -4,7 +4,7 @@
 
 add(dict(
     slug="a2-01-post-office",
-    title="The Post Office in the Hallway",
+    title="Welcome to Internet City",
     description="Point at the modem and the router with a parent. Do not log in.",
     summary="Label the modem and the router on a sketch. Leave the password alone.",
     arc=2, number=1, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=201,
@@ -31,52 +31,52 @@ add(dict(
 add(dict(
     slug="a2-02-house-numbers",
     title="House Numbers",
-    description="Find this device's private address in settings and write it on paper.",
-    summary="Find a private IP address on one device and keep it on paper.",
+    description="Find this device's private IP and the router's address in settings, then keep the real numbers on paper.",
+    summary="Read one private IP and the router's gateway on screen, write the router number on paper, and keep the public IP offline.",
     arc=2, number=2, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=202,
-    mission="Find this device's private address in settings and write it on paper. Blog examples stay on documentation ranges.",
-    goal="By the end, you can point at this device's private address and you know not to publish it.",
-    analogy="An IP address is a house number. A private address is a number used on your street. A public address is a number on the wider internet.",
-    before="The Post Office in the Hallway is done. A parent opens the device settings. Examples in this lesson use documentation addresses such as 192.0.2.1. That number is a teaching example, not your house.",
-    parent="You read the settings page. You stop the child from posting the real number. " + PILOT,
-    wrong="Typing the family's real address into this public blog or a chat. Fix: close the editor. The blog does not save a draft of your number if you never submitted a form. This site has no form for it. Undo: if you posted it somewhere else, a parent deletes that post.",
-    quiz_q="Where does the real private address get written?",
-    quiz_a="On paper at home. The lesson examples use documentation addresses only.",
+    mission="Read your device's private IP and the router's gateway on screen, write the router number on paper for the family folder, and keep the public IP off chats and screenshots.",
+    goal="By the end, you can point at this device's private address, you know the router's address, and both stay on paper.",
+    analogy="An IP address is a house number. A private IP is the number on your own street. A public IP is the number the city gives the whole building, so post from outside can find you.",
+    before="Welcome to Internet City is done, and the Home Tech Map from Lesson 1.17 is nearby. A parent holds the device. You will look and write on paper, and you will not log in to the router or change a setting.",
+    parent="You hold the device and read the settings page with the child. You stop any public address from being posted. " + PILOT,
+    wrong="Opening a random what-is-my-IP page and sharing a screenshot. Fix: close the tab and do not post the picture. Undo: a parent deletes the post and reports it in the app. Confusing the device address with the router address: fix by writing the line labelled Router or Gateway. A long address full of colons is IPv6, which is normal; look for the dotted IPv4 line.",
+    quiz_q="Which layer of the Internet City tower handles IP addresses?",
+    quiz_a="Layer 3, the Network Layer. House numbers and routes live there.",
     learn="Streets come next.",
-    links=[("/appendix/ip-address/", "IP address"), ("/appendix/private-address/", "Private address"), ("/lessons/a2-03-your-street/", "Next: Your Street")],
+    links=[("/appendix/ip-address/", "IP address"), ("/appendix/private-address/", "Private address"), ("/appendix/ipv6/", "IPv6"), ("/lessons/a2-03-your-street/", "Next: Your Street")],
     lead="Every device on the home street has a house number. Today you find one.",
     steps="""
-1. An {% include term.html t="IP address" %} is the house number of a device on a network.
-2. A {% include term.html t="private address" %} is used inside the house. A {% include term.html t="public address" %} is used on the wider internet. You will not look up the public one today.
-3. A parent opens the device's network settings or status page. Find the line that shows an address. VERIFY the menu name on this device.
-4. Write that private address on paper. The teaching example in this sentence is 192.0.2.10. If your paper matches a real device, keep the paper at home.
-5. Checkpoint: the paper has a number, the blog does not, and you can say private means inside the house.
+1. An {% include term.html t="IP address" %} is the house number of a device on a network. The Network Layer, floor 3, hands them out.
+2. A {% include term.html t="private address" %} is used inside the house street: 192.168.x.x, 10.x.x.x, or 172.16.x.x to 172.31.x.x. A {% include term.html t="public address" %} is used on the wider internet, and you will not look it up today.
+3. A parent opens the network page on the device you are holding. The labels differ. Mac: System Settings, Wi-Fi, Details. Windows: Settings, Network and internet, Wi-Fi, then Properties. iPhone or iPad: Settings, Wi-Fi, the info button. Android: Settings, Network and internet, Internet, then the gear. Last checked 2026-12-11. If the words moved, use the help page.
+4. Write the router number, the line labelled Router or Gateway, on paper. It is usually the first house on the street. Do not write the public address anywhere.
+5. Checkpoint: the paper has the router number, nothing was typed into a chat, and you can say private means inside the house.
 """,
 ))
 
 add(dict(
     slug="a2-03-your-street",
     title="Your Street",
-    description="Draw three devices as houses on one private subnet.",
-    summary="Draw the home subnet as a street of houses.",
+    description="Read three private IPs, split each into a street name and a house number, and draw the home subnet on paper.",
+    summary="Draw the home street: three devices as houses on one private subnet, with the router at the gate.",
     arc=2, number=3, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=203,
-    mission="Draw the home street: three devices as houses on one private subnet. Keep the real prefix on the paper.",
-    goal="By the end, a drawing shows three devices sharing one private street.",
+    mission="Draw the home street: three devices as houses on one private subnet, with the router at the gate. Keep the real street name on the paper.",
+    goal="By the end, a drawing shows three devices sharing one private street, and you can split an address into street and house.",
     analogy="A subnet is a street. The houses on that street can talk without going out to the highway.",
-    before="House Numbers is done. Paper. You do not change any address.",
-    parent="You glance at the drawing before it goes on the fridge. No real prefix on a photo that leaves the house. " + PILOT,
-    wrong="Renumbering the street because the drawing looks nicer. Fix: throw away a plan that changes settings. Undo: you did not log in, so the street is unchanged.",
-    quiz_q="What is a subnet in the story?",
-    quiz_a="The street those house numbers belong to.",
+    before="House Numbers is done, and the paper with the router's private address is on the table. A parent holds each device while you read the screen. You will look, point, and draw, and you will not change an address or open the router page.",
+    parent="You hold the device and read the settings page with the child. A photo of the real street name does not leave the house. " + PILOT,
+    wrong="Changing a device from Automatic to Manual IP so the drawing looks tidy. Fix: turn it back to Automatic and reconnect Wi-Fi. Checking a phone that fell back to mobile data: fix by turning Wi-Fi on and confirming the home network name. Two different streets at home is normal if one device joined the guest Wi-Fi or a second router: write both down and label them.",
+    quiz_q="What is a subnet in Internet City?",
+    quiz_a="A local street of devices that can talk directly to each other without going out to the ISP highway.",
     learn="Apartment doors are next.",
-    links=[("/appendix/subnet/", "Subnet"), ("/lessons/a2-04-apartment-doors/", "Next: Apartment Doors"), ("/parents/", "Parent guide")],
+    links=[("/appendix/subnet/", "Subnet"), ("/appendix/subnet-mask/", "Subnet mask"), ("/appendix/lan/", "LAN"), ("/lessons/a2-04-apartment-doors/", "Next: Apartment Doors")],
     lead="Your phone, the computer, and the router live on one street.",
     steps="""
-1. A {% include term.html t="subnet" %} is the street a group of house numbers belongs to.
-2. Draw three boxes: phone, computer, router. Put them on one line. That line is the home street.
-3. Copy the private address from the last lesson under the computer. You do not need the others yet.
-4. Write private street on the line. The real prefix stays on this paper.
-5. Checkpoint: a parent can point at the street and name two devices that share it.
+1. A {% include term.html t="subnet" %} is the street a group of house numbers belongs to. A {% include term.html t="subnet mask" %} decides where the street name ends and the house number begins.
+2. Read the router address from Lesson 2.2. It is usually house number .1, the gate at the end of the street.
+3. With a parent, look at the private IP of three devices on the home Wi-Fi. Look only, and change nothing.
+4. Underline the first three numbers in blue and circle the last number in yellow. Draw one road, put the router at the highway gate, and sketch the three devices as houses.
+5. Checkpoint: the paper has one road, three houses, and a street name that never left the house.
 """,
 ))
 

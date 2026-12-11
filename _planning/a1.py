@@ -546,7 +546,7 @@ add(dict(
     quiz_q="What score passes the Cadet exam?",
     quiz_a="12 out of 15, which is 80 percent. A retake reshuffles the answer choices.",
     learn="The Cadet exam is a checkpoint. The real Aumint Academy certificate comes after the final exam.",
-    links=[("/appendix/exam/", "Exam"), ("/appendix/pass-mark/", "Pass mark"), ("/lessons/a2-01-post-office/", "Next arc: The Post Office in the Hallway")],
+    links=[("/appendix/exam/", "Exam"), ("/appendix/pass-mark/", "Pass mark"), ("/lessons/a2-01-post-office/", "Next arc: Welcome to Internet City")],
     lead="Fifteen real choices stand between Cadet and the streets under the house.",
     steps="""
 1. Fifteen questions, one at a time, with the answer choices reshuffled on every attempt.

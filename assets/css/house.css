@@ -1,0 +1,437 @@
+/* Arc 2 · Lesson 2: House Numbers (IP addresses).
+   The reusable layer bar lives in arc2-strip.css. This file owns the
+   private/public comparison, the IP detective game, and the device tabs. */
+
+#cfso-house section {
+  margin-top: 1.6rem;
+}
+
+#cfso-house code {
+  padding: 0.05rem 0.3rem;
+  background: #f1f5ff;
+  border: 1px solid #c3d2ee;
+  border-radius: 6px;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+.device-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.device-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+.step-count {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 800;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-done[aria-pressed="true"] {
+  background: #0c6a3e;
+  border-color: #0c6a3e;
+  color: #fff;
+}
+
+.step-card.is-done .step-num {
+  background: #d9f5d9;
+}
+
+#quiz-count {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* section: private street vs public city */
+
+.compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  margin: 0.8rem 0 0;
+}
+
+.compare-col {
+  padding: 0.85rem 0.9rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+}
+
+.compare-private {
+  box-shadow: 6px 6px 0 #cfe9d3;
+}
+
+.compare-public {
+  box-shadow: 6px 6px 0 #cfe0ff;
+}
+
+.compare-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #4a3b6b;
+  text-transform: uppercase;
+}
+
+.compare-col h3 {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.compare-lead {
+  margin: 0 0 0.55rem;
+  font-weight: 700;
+}
+
+.compare-label {
+  margin: 0.55rem 0 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.ip-range {
+  margin: 0 0 0.3rem;
+  padding: 0 0 0 1.1rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.ip-range li {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ip-sample {
+  margin: 0 0 0.3rem;
+  padding: 0.5rem 0.6rem;
+  background: #f4f8ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.ip-sample code {
+  font-size: 1.15rem;
+  background: #fff;
+}
+
+.ip-sample-note {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4a3b6b;
+}
+
+.compare-rule {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.fun-fact {
+  margin: 0.6rem 0 0;
+  padding: 0.55rem 0.65rem;
+  background: #eafff0;
+  border: 3px solid #0c6a3e;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.privacy-rule {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.7rem;
+  background: #ffe6f1;
+  border: 3px solid #9d1c53;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.compare-footnote {
+  margin: 0.8rem 0 0;
+  padding: 0.55rem 0.7rem;
+  background: #f7f4ea;
+  border: 3px dashed #8c93a3;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* section: the IP detective game */
+
+.detective {
+  margin: 0.8rem 0 0;
+  padding: 0.85rem 0.9rem 0.9rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #ffe0b8;
+}
+
+.detective-score {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.25rem 0.7rem;
+  background: #fffbe0;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.detective-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.ip-card {
+  margin: 0;
+  padding: 0.7rem 0.75rem 0.75rem;
+  background: #fbfcff;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ip-card.is-solved {
+  background: #f0fff3;
+  border-color: #0c6a3e;
+}
+
+.ip-card.is-wrong {
+  background: #fff1ef;
+  border-color: #b3261e;
+}
+
+.ip-label {
+  margin: 0 0 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #4a3b6b;
+  text-transform: uppercase;
+}
+
+.ip-value {
+  margin: 0 0 0.5rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ip-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.ip-choice {
+  margin: 0;
+  padding: 0.5rem 0.4rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 12px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.ip-choice:hover:not(:disabled) {
+  background: #fff6dc;
+}
+
+.ip-choice:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.ip-choice:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.ip-choice.is-right {
+  background: #d9f5d9;
+  border-color: #0c6a3e;
+  opacity: 1;
+}
+
+.ip-choice.is-wrong {
+  background: #ffd9d4;
+  border-color: #b3261e;
+}
+
+.ip-reveal {
+  margin: 0.55rem 0 0;
+  padding: 0.5rem 0.6rem;
+  background: #fff;
+  border: 3px solid #c7d4ea;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ip-card.is-solved .ip-reveal {
+  border-color: #0c6a3e;
+}
+
+.ip-reveal[hidden] {
+  display: none;
+}
+
+.detective-feedback .mascot-line {
+  margin-top: 0.7rem;
+}
+
+.detective-win {
+  margin: 0.7rem 0 0;
+  padding: 0.6rem 0.75rem;
+  background: #e5fff3;
+  border: 3px solid #0c6a3e;
+  border-left-width: 8px;
+  border-radius: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* section: device tabs in step 1 */
+
+.os-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0.55rem;
+}
+
+.os-tab {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.os-tab:hover {
+  background: #fff6dc;
+}
+
+.os-tab[aria-selected="true"] {
+  background: #ffe066;
+  box-shadow: inset 0 0 0 2px #fff;
+}
+
+.os-tab:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.os-panel {
+  padding: 0.7rem 0.8rem;
+  background: #f4f8ff;
+  border: 3px solid #1b263b;
+  border-radius: 16px;
+}
+
+.os-panel[hidden] {
+  display: none;
+}
+
+.os-path {
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.os-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2rem 0.6rem;
+  margin: 0;
+}
+
+.os-facts dt {
+  margin: 0;
+  font-weight: 800;
+}
+
+.os-facts dd {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.os-facts dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 44rem) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .detective-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .os-facts {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  .os-facts dt {
+    padding-top: 0.15rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .ip-choice {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .ip-value {
+    font-size: 1.08rem;
+  }
+}

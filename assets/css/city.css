@@ -1,0 +1,456 @@
+/* Arc 2 · Lesson 1: Welcome to Internet City.
+   The reusable layer bar lives in arc2-strip.css. This file owns the tour,
+   the tower, and the step cards for this page only. */
+
+/* Small shared bits this layout needs. Later Arc 2 pages can copy them. */
+
+#cfso-city section {
+  margin-top: 1.6rem;
+}
+
+.device-note {
+  margin: 0.55rem 0;
+  padding: 0.55rem 0.7rem;
+  background: #eaf3ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.device-note-warn {
+  background: #ffe9e7;
+  border-left: 8px solid #b3261e;
+}
+
+.step-count {
+  margin: 0.6rem 0 0.2rem;
+  font-weight: 800;
+}
+
+.steps-done-note {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  background: #eafbea;
+  border: 3px solid #1b263b;
+  border-left: 8px solid #2e7d32;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.step-card .step-done {
+  margin-top: 0.5rem;
+}
+
+.step-done[aria-pressed="true"] {
+  background: #0c6a3e;
+  border-color: #0c6a3e;
+  color: #fff;
+}
+
+.step-card.is-done .step-num {
+  background: #d9f5d9;
+}
+
+#quiz-count {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.25rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+/* section 2: the 4-stop tour */
+
+.tour {
+  margin: 0.8rem 0 0;
+  padding: 0.85rem 0.9rem 0.7rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 22px;
+  box-shadow: 6px 6px 0 #d8e6ff;
+}
+
+.tour-track {
+  position: relative;
+  padding-top: 2.3rem;
+}
+
+.tour-packet {
+  position: absolute;
+  top: 0;
+  left: calc(var(--stop) * 25% - 12.5%);
+  font-size: 1.4rem;
+  line-height: 1;
+  transform: translateX(-50%);
+  transition: left 0.35s ease;
+}
+
+.tour-stops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  position: relative;
+}
+
+/* The dashed road behind the stops. */
+.tour-stops::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  right: 8%;
+  left: 8%;
+  border-top: 3px dashed #9aa8c0;
+  z-index: 0;
+}
+
+.tour-stop {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0.4rem 0.25rem 0.45rem;
+  background: #f6f9ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tour-stop:hover {
+  background: #fff6dc;
+}
+
+.tour-stop[aria-pressed="true"] {
+  background: #fffbe0;
+  border-color: #7a5b00;
+  box-shadow: inset 0 0 0 2px #ffe066;
+}
+
+.tour-stop:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.tour-stop-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.tour-stop-name {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.tour-stop-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4a3b6b;
+}
+
+.tour-panels {
+  margin: 0.8rem 0 0;
+}
+
+.tour-panel {
+  padding: 0.7rem 0.8rem;
+  background: #fbfcff;
+  border: 3px solid #c7d4ea;
+  border-radius: 16px;
+}
+
+.tour-panel h3 {
+  margin: 0 0 0.35rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.tour-panel p {
+  margin: 0 0 0.45rem;
+}
+
+.tour-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.tour-kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.tour-note {
+  padding: 0.5rem 0.6rem;
+  background: #fff8d6;
+  border: 3px solid #1b263b;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.tour-actions {
+  margin: 0.6rem 0 0;
+}
+
+/* section 3: the 8-floor tower */
+
+.tower-reminder {
+  margin: 0.6rem 0 0.8rem;
+  padding: 0.6rem 0.75rem;
+  background: #e5fff3;
+  border: 3px solid #0c6a3e;
+  border-left-width: 8px;
+  border-radius: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.tower-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.tower {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.floor {
+  margin: 0 0 0.28rem;
+}
+
+.floor-btn {
+  display: grid;
+  grid-template-columns: 2.4rem 1.5rem minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.6rem;
+  background: #f6f9ff;
+  border: 3px solid #1b263b;
+  border-radius: 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.floor-btn:hover {
+  background: #fff6dc;
+}
+
+.floor-btn:focus-visible {
+  outline: 3px solid #1b5fd0;
+  outline-offset: 2px;
+}
+
+.floor-num {
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.floor-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.floor-name {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.floor-state {
+  padding: 0.1rem 0.45rem;
+  border: 2px solid #1b263b;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.floor.is-open .floor-btn {
+  background: #fffbe0;
+  box-shadow: inset 0 0 0 2px #ffe066;
+}
+
+.floor.is-open .floor-state {
+  background: #d9f5d9;
+}
+
+.floor.is-human .floor-btn {
+  background: #ffe6f1;
+  border-color: #9d1c53;
+  box-shadow: inset 0 0 0 2px #ff8ab4;
+}
+
+.floor.is-human .floor-state {
+  background: #ffe066;
+}
+
+.floor.is-later .floor-btn {
+  background: #eef1f6;
+  border-style: dashed;
+  border-color: #8c93a3;
+  color: #4c5364;
+}
+
+.floor.is-later .floor-state {
+  background: #dfe4ee;
+  border-color: #6c748a;
+  color: #3b4152;
+}
+
+.floor.is-active .floor-btn {
+  outline: 4px solid #1b5fd0;
+  outline-offset: 1px;
+}
+
+.floor-detail {
+  padding: 0.8rem 0.85rem;
+  background: #fff;
+  border: 3px solid #1b263b;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #ffe0b8;
+}
+
+.floor-panel p {
+  margin: 0 0 0.5rem;
+}
+
+.floor-detail-kicker {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.floor-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.1rem;
+  padding: 0.1rem 0.3rem;
+  background: #ffe066;
+  border: 2px solid #1b263b;
+  border-radius: 8px;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #241c00;
+}
+
+.floor-panel h3 {
+  margin: 0 0 0.4rem;
+  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.floor-callout {
+  padding: 0.55rem 0.65rem;
+  background: #ffe6f1;
+  border: 3px solid #9d1c53;
+  border-radius: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.floor-later {
+  margin: 0.5rem 0 0;
+  padding: 0.45rem 0.6rem;
+  background: #eef1f6;
+  border: 2px dashed #8c93a3;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.floor-chips-label {
+  margin: 0.5rem 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #4a3b6b;
+}
+
+.floor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.floor-chip {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  background: #f4f8ff;
+  border: 2px solid #1b263b;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.floor-chip:hover {
+  background: #fff6dc;
+}
+
+@media (min-width: 56rem) {
+  .tower-wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 34rem) {
+  .tour-stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two rows of stops make the floating packet line up badly, so the bright
+     pressed stop and the "Stop N of 4" panel label do the job on a phone. */
+  .tour-track {
+    padding-top: 0;
+  }
+
+  .tour-packet {
+    display: none;
+  }
+
+  .floor-btn {
+    grid-template-columns: 2.2rem 1.3rem minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .floor-state {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-packet {
+    transition: none;
+  }
+}
