@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Cadet"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 10
 mission: "Read the pass mark and the three missions aloud. A parent agrees to be the examiner. A child does not create an account."
 order: 610

@@ -10,8 +10,8 @@ part: "1 of 3"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Install Pi-hole and open its admin page from another device on the home street. The house DNS stays unchanged. The admin password goes in the vault."
 order: 307

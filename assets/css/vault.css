@@ -35,7 +35,7 @@
   padding: 0.15rem 0.55rem;
   border-radius: 999px;
   background: var(--yellow);
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-weight: 700;
 }
 
@@ -68,7 +68,7 @@
   border: 3px solid var(--line);
   border-radius: 999px;
   background: var(--yellow);
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-weight: 700;
 }
 
@@ -79,7 +79,7 @@
   border: 3px solid var(--line);
   border-radius: 999px;
   background: var(--yellow);
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-size: 1.25rem;
   font-weight: 700;
 }

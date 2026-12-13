@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Leave SSH as the only open door, limited the way the provider allows. Confirm a parent can still open the web console."
 order: 406

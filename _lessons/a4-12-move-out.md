@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Follow the sanitized repo far enough to see the shape on a machine you already control, or do the same with the home helper if there is no VPS. Write the free-tier-ended steps in the private repo."
 order: 412

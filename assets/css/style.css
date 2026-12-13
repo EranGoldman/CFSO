@@ -1,7 +1,26 @@
-/* CFSO styles. One file, no framework, no downloaded fonts.
+/* CFSO styles. One file, no framework, no third-party requests.
+   Inter is self-hosted from /fonts/ (the official Inter variable font,
+   SIL Open Font License). cfso.online serves the file itself, so the
+   page never asks a font CDN for anything.
    Colours are dark ink on light fills so body text can meet WCAG AA.
    If you change a colour, check the contrast again. This scaffold was
    not run through an automated contrast tool. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
+}
 
 :root {
   --ink: #1c1233;
@@ -32,7 +51,8 @@
   --check-ink: #04240c;
   --check-line: #1c7a32;
   --radius: 20px;
-  --font: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
@@ -51,6 +71,8 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font-family: var(--font);
+  font-feature-settings: "cv05" 1;
+  font-optical-sizing: auto;
   font-size: 1.1875rem;
   line-height: 1.6;
   background-color: var(--bg);
@@ -117,6 +139,119 @@ main {
 
 .site-header {
   padding-top: 1.25rem;
+}
+
+/* Kid / parent switch. It sits beside the brand on wide screens and
+   wraps under it on small ones. The active chip is the clear mark of
+   who is reading. */
+.site-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.view-switch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+.view-switch-label {
+  padding: 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.view-switch-btn {
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.view-switch-btn:hover {
+  background: #fff3c4;
+}
+
+.view-switch-btn[data-view-set="kid"][aria-pressed="true"] {
+  background: var(--cadet-bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.view-switch-btn[data-view-set="parent"][aria-pressed="true"] {
+  background: var(--parent-bg);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.view-switch-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.view-switch-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+/* One rule hides every parent-only block. Scripts that count steps
+   (progress.js) read the same attribute, so the meter stays honest. */
+html[data-view="kid"] .parent-only,
+html[data-view="kid"] .drawer-parent,
+html[data-view="kid"] .box-parent,
+html[data-view="kid"] .mission-row-parent,
+html[data-view="kid"] [data-audience="parent"] {
+  display: none !important;
+}
+
+/* A parent page the kid opened directly. The page body is hidden and a
+   small gate offers the parent view instead. */
+.kid-gate {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem;
+  color: var(--parent-ink);
+  background: var(--parent-bg);
+  border: 3px solid var(--parent-line);
+  border-radius: var(--radius);
+}
+
+html[data-view="kid"] body[data-audience-page="parent"] .page-card {
+  display: none;
+}
+
+html[data-view="kid"] body[data-audience-page="parent"] .kid-gate {
+  display: block;
+}
+
+html[data-view="kid"] a[href$="/parents/"],
+html[data-view="kid"] a[href$="/parents/iso-27001/"],
+html[data-view="kid"] a[href$="/register"],
+html[data-view="kid"] a[href$="/login"] {
+  display: none !important;
 }
 
 .brand {
@@ -192,7 +327,12 @@ main {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font);
+  font-feature-settings: "cv05" 1;
   line-height: 1.25;
 }
 
@@ -454,7 +594,7 @@ a.term:focus-visible .term-word {
   color: #1b263b;
   border: 3px solid #1b263b;
   border-radius: 999px;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.15rem;
   font-style: normal;
   font-weight: 800;
@@ -464,7 +604,7 @@ a.term:focus-visible .term-word {
 
 .goal-card .goal-card-body,
 .goal-card .goal-card-analogy {
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.45;
@@ -474,7 +614,7 @@ a.term:focus-visible .term-word {
 .goal-card .goal-card-body p,
 .goal-card .goal-card-analogy p {
   margin: 0 0 0.55rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.45;
@@ -534,12 +674,44 @@ summary {
   cursor: pointer;
 }
 
+/* Code, keys, passwords, and network examples get one clean mono stack.
+   "zero" 1 draws a slashed zero, and slashed-zero is the CSS equivalent,
+   so 0 and O never look alike in a lesson. */
+code,
+pre,
+kbd,
+samp,
+input[type="password"],
+.phrase,
+.dice-word,
+.ip-value,
+.pair-ip,
+.addr-line,
+.addr-ip,
+.addr-port,
+.sign-addr,
+.street-house-num,
+.street-gate-num,
+.door-num,
+.option-value,
+.flip-door,
+.rule-port,
+.mail-addr {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: slashed-zero;
+}
+
 code {
-  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
   font-size: 0.95em;
   background: #fff3c4;
   border-radius: 8px;
   padding: 0.05em 0.3em;
+}
+
+pre {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .page-body a,
@@ -565,6 +737,18 @@ code {
   main {
     padding: 1rem;
     border-radius: 18px;
+  }
+
+  .view-switch-wrap {
+    align-items: flex-start;
+  }
+
+  .view-switch-note {
+    text-align: left;
+  }
+
+  .view-switch-btn {
+    font-size: 0.95rem;
   }
 
   .mascot-line {
@@ -618,7 +802,6 @@ label.tick {
 }
 
 input[type="email"],
-input[type="password"],
 input[type="text"] {
   width: min(100%, 28rem);
   font: inherit;
@@ -626,6 +809,30 @@ input[type="text"] {
   border: 3px solid var(--line);
   border-radius: 12px;
   background: #fff;
+}
+
+/* A password field is a code surface: mono letters and a slashed zero. */
+input[type="password"] {
+  width: min(100%, 28rem);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-feature-settings: "zero" 1;
+  font-variant-numeric: slashed-zero;
+  padding: 0.45rem 0.65rem;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Honeypot: off-screen for people, still a fillable text input for bots. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 fieldset {
@@ -686,7 +893,7 @@ table.data code {
 }
 
 .mission-check h2.tilt.mission-check-title {
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-weight: 800;
   font-style: normal;
   letter-spacing: 0.01em;
@@ -720,7 +927,7 @@ table.data code {
   border: 3px solid #2e7d32;
   border-radius: 999px;
   cursor: pointer;
-  font-family: "Lexend", "Nunito", "Segoe UI", Verdana, sans-serif;
+  font-family: var(--font);
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.3;
@@ -828,7 +1035,7 @@ table.data code {
   justify-content: center;
   border-radius: 50%;
   background: #fff;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.1;
@@ -842,7 +1049,7 @@ table.data code {
 
 .xp-status {
   margin: 0;
-  font-family: "Lexend", "Nunito", "Segoe UI", Verdana, sans-serif;
+  font-family: var(--font);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -908,7 +1115,7 @@ table.data code {
 .mission-note {
   flex: 1 1 14rem;
   margin: 0;
-  font-family: "Lexend", "Nunito", "Segoe UI", Verdana, sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
 }
 

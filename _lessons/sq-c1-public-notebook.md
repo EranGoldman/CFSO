@@ -8,8 +8,8 @@ arc: 0
 number: 4
 part: "1 of 3"
 rank: "Officer"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Make one commit to a repository a parent owns. If the repo is public, the commit is a README with no secrets."
 order: 904

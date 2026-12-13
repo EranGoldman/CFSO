@@ -10,8 +10,8 @@ part: "2 of 3"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Point one test device at the helper's DNS. Load one ordinary site and find that lookup in the Pi-hole log. Other devices still use the router."
 order: 308

@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Write the current DNS in the envelope, switch the router to the helper, load a page, then switch one device back to prove the undo. If a parent says no, leave the one-device setup running."
 order: 310

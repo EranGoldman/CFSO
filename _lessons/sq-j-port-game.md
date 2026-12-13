@@ -13,7 +13,7 @@ access: free
 track: side
 side_quest: true
 time: "5–10 min"
-cost: "0 EUR"
+cost: "EUR 0"
 points: 0
 permalink: /side-quests/port-game/
 mission: "Route ten packets to the right apartment doors. Optional sticker. Does not block Cadet rank."

@@ -165,7 +165,7 @@ layout: default
     </noscript>
   </section>
 
-  <section id="rank">
+  <section id="finish" class="finish-card">
     <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
     <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
     <div id="badge-win" hidden>
@@ -181,7 +181,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p><strong>Where ports sit.</strong> A TCP or UDP header carries a source port and a destination port, 16 bits each, so the range is 0 to 65535. Ports below 1024 are the well-known ones and need admin rights to bind on most systems, which is why a normal user program cannot quietly squat on 443.</p>
         <p><strong>The four doors worth memorising.</strong> 443 is HTTPS and 80 is HTTP; 53 is DNS over both TCP and UDP; 22 is SSH. Two more that come up early: 21 is FTP, the old unencrypted file transfer, and 587 (or 25) is SMTP for outgoing mail. If a quiz anywhere tells you 22 is FTP or 21 is SSH, the quiz is wrong, not you.</p>

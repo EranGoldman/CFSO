@@ -18,7 +18,7 @@ The course price is EUR 35 for the first payment. That opens the full course to 
 The GitHub repository is https://github.com/erangoldman/CSFO.
 The live site is https://cfso.online/.
 
-No paid services, no analytics, no third-party scripts, and no fonts downloaded from a CDN. The type is a stack of fonts the reader's computer already has.
+No paid services, no analytics, no third-party scripts, and no fonts downloaded from a CDN. Inter is self-hosted from `/fonts/` on cfso.online itself, so the page makes zero third-party requests for type.
 
 ## Run it locally
 

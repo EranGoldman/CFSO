@@ -3,6 +3,7 @@ layout: page
 title: "Parent guide"
 description: "The co-pilot rule, the break-glass envelope, and who may approve a payment card."
 permalink: /parents/
+audience: parent
 ---
 
 <p>This blog is for a child of 12 or older and a parent together. The child can read. You approve anything that changes the house, spends money, or could lock the family out. The pages are public. Do not let anyone type a home address, a school name, a password, a recovery code, or a real network address into them.</p>

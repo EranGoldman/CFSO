@@ -167,3 +167,4 @@ add(dict(
 #   sq-j-code-breaker       -> _layouts/breaker.html (/side-quests/encryption-basics/code-breaker/)
 #   sq-h-fine-print         -> _layouts/detective.html
 #   sq-k-port-game          -> _layouts/portgame.html  (/side-quests/port-game/)
+#   sq-k-firewall-rulebook  -> _layouts/rulebook.html  (/side-quests/firewall-rulebook/)

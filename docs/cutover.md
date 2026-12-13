@@ -74,6 +74,18 @@ The privacy, terms, and refund pages are `/privacy`, `/terms`, and `/refunds`. R
 
 On `/admin`, open a parent to add a manual certificate credit. Every account is a family account: one paid purchase opens the paid chapters to every nickname and adds one certificate credit, used when a nickname passes the final exam. Use the manual grant for a bank transfer or a gift, never for a card payment. The grant is stored as a purchase with price id `operator-manual`, and the same page has an Undo button while the credit is still unused.
 
+## Daily cleanup of unverified accounts
+
+A parent who registers and never verifies the email is deleted 48 hours after `created_at`, but only when the account has no purchase row and no nickname. Verification lives in `parents.email_verified_at`; `NULL` means unverified. The app does not run its own scheduler, so use host cron with the one-shot Compose service, the same pattern as backups. `deploy/cron/cfso-cleanup` holds the line; install it once on the host:
+
+```bash
+cd /opt/cfso.online
+sudo cp deploy/cron/cfso-cleanup /etc/cron.d/cfso-cleanup
+sudo chmod 0644 /etc/cron.d/cfso-cleanup
+```
+
+It runs at 04:17 every day. Each run logs `Purged N unverified parent account(s)`. A zero is normal. The service reads `.env`, so it purges the same `DATABASE_URL` the app uses. Run it once by hand after the first deploy and check the log line.
+
 ## On the VPS
 
 1. Leave swoofli, changr, gsaq, and the host nginx vhosts as they are. Do not join their Compose networks.

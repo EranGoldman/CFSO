@@ -10,8 +10,8 @@ part: "1 of 3"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Write fits or does not fit on paper. If it does not fit, Netdata remains the watch and this lesson is finished."
 order: 507

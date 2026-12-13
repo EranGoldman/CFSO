@@ -10,8 +10,8 @@ part: "2 of 2"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Log in with the key, turn off password login, and log in a second time. The provider web console login goes in the envelope before password login is turned off."
 order: 405

@@ -16,7 +16,7 @@
 }
 
 .passport pre {
-  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 1rem;
   line-height: 1.45;
 }
@@ -52,7 +52,7 @@
   border: 3px solid var(--line);
   border-radius: 999px;
   background: var(--yellow);
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-size: 1.25rem;
   font-weight: 700;
 }

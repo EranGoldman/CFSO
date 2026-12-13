@@ -10,8 +10,8 @@ part: "2 of 2"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Forward only the WireGuard port and connect from mobile data. If CGNAT blocks it, write CGNAT and leave the home tunnel working. Do not forward port 53."
 order: 312

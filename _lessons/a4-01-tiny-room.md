@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Sketch the home helper and a far room, and say which one holds the family's photos. The photos stay on the home backup."
 order: 401

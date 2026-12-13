@@ -10,8 +10,8 @@ part: "3 of 3"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Pi-hole asks Unbound on the helper. The test device still loads a page. Port 53 is not forwarded."
 order: 309

@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Fill today's digest by hand: one green line, one thing to check, zero family names. Put the blank template in the private repo."
 order: 605

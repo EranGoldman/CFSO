@@ -13,9 +13,34 @@
   var score = document.getElementById("mission-score");
   var loginLink = box.querySelector("[data-login]");
   var boxes = box.querySelectorAll("input[type=checkbox]");
-  var xpMax = 20;
-  var deviceNote = "💾 Saved on this device! Ask a parent to log in so your badges stay safe.";
+  var STEP_XP = 5;
+  var kidNote = "💾 Saved on this device!";
+  var parentNote =
+    "💾 Saved on this device! Ask a parent to log in so your badges stay safe.";
+  var lastServerNote = null;
+  var lastLoggedIn = false;
   var seenComplete = false;
+
+  /* Kid view hides the Parent Co-Pilot row. The meter must count only
+     the rows the reader can see, so a kid finishes at 15 XP, not 20. */
+  function isKid() {
+    return document.documentElement.getAttribute("data-view") === "kid";
+  }
+
+  function activeBoxes() {
+    var list = [];
+    boxes.forEach(function (input) {
+      if (isKid() && input.getAttribute("data-key") === "parent_check") {
+        return;
+      }
+      list.push(input);
+    });
+    return list;
+  }
+
+  function xpMax() {
+    return activeBoxes().length * STEP_XP;
+  }
 
   function readStore() {
     try {
@@ -31,49 +56,51 @@
 
   function xpFor(state) {
     var total = 0;
-    if (state.done) {
-      total += 5;
-    }
-    if (state.quiz) {
-      total += 5;
-    }
-    if (state.mission) {
-      total += 5;
-    }
-    if (state.parent_check) {
-      total += 5;
-    }
+    activeBoxes().forEach(function (input) {
+      if (state[input.getAttribute("data-key")]) {
+        total += STEP_XP;
+      }
+    });
     return total;
   }
 
   function statusFor(xp) {
-    if (xp >= xpMax) {
+    if (xp >= xpMax()) {
       return "🎉 Mission Complete! Badge Earned!";
     }
-    if (xp >= 5) {
+    if (xp >= STEP_XP) {
       return "Nice work, Cadet—keep going!";
     }
     return "Ready to earn your stars?";
   }
 
+  function localNote() {
+    return isKid() ? kidNote : parentNote;
+  }
+
   function show(state, note, loggedIn) {
     var xp = xpFor(state);
+    var max = xpMax();
     boxes.forEach(function (input) {
       input.checked = !!state[input.getAttribute("data-key")];
     });
     if (pointsLine) {
-      pointsLine.textContent = xp + " / " + xpMax;
+      pointsLine.textContent = xp + " / " + max;
     }
     if (statusLine) {
       statusLine.textContent = statusFor(xp);
     }
     if (ring) {
-      ring.style.setProperty("--xp", String(xp / xpMax));
+      ring.style.setProperty("--xp", String(max > 0 ? xp / max : 0));
     }
     if (score) {
-      var complete = xp >= xpMax;
+      var complete = xp >= max;
       score.classList.toggle("is-complete", complete);
-      if (complete && seenComplete === false && score.getAttribute("data-celebrated") !== "yes") {
+      if (
+        complete &&
+        seenComplete === false &&
+        score.getAttribute("data-celebrated") !== "yes"
+      ) {
         if (box.getAttribute("data-shown") === "yes") {
           score.classList.add("is-celebrate");
           score.setAttribute("data-celebrated", "yes");
@@ -86,11 +113,13 @@
       seenComplete = complete;
     }
     if (noteLine) {
-      noteLine.textContent = note;
+      noteLine.textContent = note || localNote();
     }
     if (loginLink) {
-      loginLink.hidden = !!loggedIn;
+      loginLink.hidden = !!loggedIn || isKid();
     }
+    lastServerNote = note || null;
+    lastLoggedIn = !!loggedIn;
     box.setAttribute("data-shown", "yes");
     box.dispatchEvent(new CustomEvent("cfso-progress-shown"));
   }
@@ -115,7 +144,7 @@
     var state = current();
     if (!usingServer) {
       saveLocal(state);
-      show(state, deviceNote, false);
+      show(state, null, false);
       return;
     }
     window.fetch("/progress", {
@@ -136,7 +165,7 @@
       if (!response.ok) {
         usingServer = false;
         saveLocal(state);
-        show(state, deviceNote, false);
+        show(state, null, false);
         return null;
       }
       return response.json();
@@ -144,10 +173,14 @@
       if (!payload) {
         return;
       }
-      show(state, "Saved for " + (payload.student || "this nickname") + ". Your badges stay safe.", true);
+      show(
+        state,
+        "Saved for " + (payload.student || "this nickname") + ". Your badges stay safe.",
+        true
+      );
     }).catch(function () {
       saveLocal(state);
-      show(state, deviceNote, false);
+      show(state, null, false);
     });
   }
 
@@ -155,14 +188,20 @@
     input.addEventListener("change", save);
   });
 
+  /* The switch can move between kid and parent on the same page. Re-read
+     the same saved state so the denominator and the parent row agree. */
+  document.addEventListener("cfso:viewchange", function () {
+    show(current(), lastServerNote, lastLoggedIn);
+  });
+
   var local = readStore()[slug] || blank();
   if (!accounts) {
-    show(local, deviceNote, false);
+    show(local, null, false);
     return;
   }
   window.fetch("/progress", { credentials: "same-origin" }).then(function (response) {
     if (!response.ok) {
-      show(local, deviceNote, false);
+      show(local, null, false);
       return null;
     }
     usingServer = true;
@@ -174,6 +213,6 @@
     var remote = (payload.lessons && payload.lessons[slug]) || blank();
     show(remote, "Saved for " + payload.student + ". Your badges stay safe.", true);
   }).catch(function () {
-    show(local, deviceNote, false);
+    show(local, null, false);
   });
 })();

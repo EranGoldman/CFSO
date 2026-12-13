@@ -1,0 +1,8 @@
+# /etc/cron.d/cfso-cleanup
+# Delete unverified parent accounts older than 48 hours, once a day.
+# Install on the host:
+#   sudo cp deploy/cron/cfso-cleanup /etc/cron.d/cfso-cleanup
+#   sudo chmod 0644 /etc/cron.d/cfso-cleanup
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+17 4 * * * root cd /opt/cfso.online && docker compose --project-directory /opt/cfso.online --env-file /opt/cfso.online/.env --profile cleanup run --rm cleanup >> /var/log/cfso-cleanup.log 2>&1

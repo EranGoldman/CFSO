@@ -37,7 +37,7 @@
   border: 3px solid #1b263b;
   border-radius: 50%;
   background: #ffe066;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.6rem;
   font-weight: 800;
   line-height: 1;
@@ -45,7 +45,7 @@
 
 .map-card h3 {
   margin: 0 0 0.3rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.2rem;
 }
 
@@ -139,7 +139,7 @@
   border: 3px solid #1b263b;
   border-radius: 14px;
   background: #ffe9a8;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-weight: 800;
   line-height: 1.15;
 }

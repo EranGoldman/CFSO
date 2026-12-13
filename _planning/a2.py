@@ -109,53 +109,52 @@ add(dict(
 add(dict(
     slug="a2-05-doorman",
     title="The Doorman's List",
-    description="See that the computer got its address by DHCP, and write that the number can change.",
-    summary="Show a parent that DHCP handed this computer a house number.",
+    description="See how DHCP leases a house number, how NAT rewrites the envelope, and how ARP is fooled, plus the shields that stop a fake doorman and a lying neighbor.",
+    summary="Find the IP and MAC nameplate on one device, read how DHCP leases it, and learn why a fake neighbor needs your street first.",
     arc=2, number=5, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=205,
-    mission="Show a parent that the computer got its house number by DHCP. Write our number can change on the street sketch.",
-    goal="By the end, you can say DHCP hands out house numbers and NAT helps replies find your house.",
-    analogy="DHCP is the doorman who hands each device a house number for a while. NAT is the post office rewriting the return address so replies from the wider internet find your house.",
-    before="Your Street and House Numbers are done. You will look at settings, not at the router login.",
-    parent="You open the network details. You do not reserve an address today. That job is in Arc 3. " + PILOT,
-    wrong="Setting a made-up static address because a video said to. Fix: set the device back to automatic. Undo: if the internet died, automatic plus a reconnect is the way back.",
-    quiz_q="Why might your private address change next week?",
-    quiz_a="DHCP lends numbers. When the loan ends, the doorman may hand you a different one.",
+    mission="Confirm the device is set to Automatic or Using DHCP, read its IP address and MAC nameplate on the same screen, and confirm that no IP number was typed or edited.",
+    goal="By the end, you can say where a house number comes from, name the MAC nameplate beside it, and explain why a fake neighbor has to stand on your street first.",
+    analogy="DHCP is the doorman who hands each device a house number for a while. NAT is the post office rewriting the return address so replies from the wider internet find your house. ARP is the shout down the street that matches a house number to a nameplate.",
+    before="Your Street and Apartment Doors are done, and the street sketch is on the table. A parent holds the device. You read settings and write on paper, and you never log in to the router or type an IP.",
+    parent="You hold the device and read the page. You do not reserve or fix an address today. " + PILOT,
+    wrong="Switching a device to Manual by mistake: set it back to Automatic and reconnect. A second router plugged in LAN-to-LAN with DHCP still on: unplug it, then run it as an access point or use its WAN port. Clicking Proceed Anyway on a red certificate warning: close the tab, reconnect to the right network, and change anything typed there from a trusted network.",
+    quiz_q="What is the big catch about BOTH DHCP spoofing and ARP poisoning?",
+    quiz_a="The sneaky device must already be on the same local Wi-Fi or wired street as you, so keeping strangers off your street stops it at home.",
     learn="The guest list on the computer's own door is next.",
-    links=[("/appendix/dhcp/", "DHCP"), ("/appendix/nat/", "NAT"), ("/lessons/a2-06-guest-list/", "Next: The Door With a Guest List")],
+    links=[("/appendix/dhcp/", "DHCP"), ("/appendix/nat/", "NAT"), ("/appendix/arp/", "ARP"), ("/appendix/mac-address/", "MAC address"), ("/lessons/a2-06-guest-list/", "Next: The Door With a Guest List")],
     lead="The number on your computer was handed out. It was not carved into the wall.",
     steps="""
-1. {% include term.html t="DHCP" %} is the service that lends a private address to a device.
-2. {% include term.html t="NAT" %} lets many devices share one public side. You do not configure it today. You only learn the word so the tunnel lessons make sense later.
-3. A parent opens the same network page as House Numbers. Look for a word like DHCP or Automatic. VERIFY the label on this device.
-4. Write our number can change on the street sketch.
-5. Checkpoint: you showed a parent the automatic setting, and you did not type a new address.
+1. {% include term.html t="DHCP" %} is the doorman that lends a private address, the router gate, and the DNS phonebook. It works on UDP ports 67 and 68, which you met in Lesson 2.4.
+2. {% include term.html t="NAT" %} lets many devices share one public side. You do not configure it today. The word is here so the tunnel lessons have a meaning.
+3. {% include term.html t="ARP" %} matches a Layer 3 house number to a Layer 2 {% include term.html t="MAC address" %} nameplate, and it trusts whoever answers first.
+4. Look for Automatic or Using DHCP on the same page as House Numbers, then read the IP address and the MAC address beside each other. Change nothing.
+5. Checkpoint: the page still says Automatic, you typed no address, and you can name the trick that needs a stranger on your street.
 """,
 ))
 
 add(dict(
     slug="a2-06-guest-list",
     title="The Door With a Guest List",
-    description="Show that the computer's firewall is on, or turn it on with a parent.",
-    summary="Check the computer firewall. Leave the router rules alone.",
+    description="Find the computer's firewall switch, confirm the bouncer is on, and learn default deny inbound plus the stateful return pass.",
+    summary="Read the computer's firewall page with a parent, write down whether it is on, and explain why your own replies still get back in.",
     arc=2, number=6, part="1 of 1", rank="Cadet", cost="0 EUR", points=10, order=206,
-    mission="Show that the computer's firewall is on, or turn it on with a parent. Change no router rule.",
-    goal="By the end, this computer's firewall is on and you did not edit the router.",
-    analogy="A firewall is a door with a guest list. Traffic that is not on the list does not come in.",
-    before="Apartment Doors is done. A parent can open the computer's security settings.",
-    parent="You approve the on switch. You do not turn the firewall off to make a game work. " + PILOT,
-    wrong="Turning the firewall off because an app complained. Fix: turn it back on and tell the app to wait. Undo: the on switch is the undo.",
-    quiz_q="What is a firewall rule?",
-    quiz_a="One line on the guest list: who may knock, and on which door.",
-    learn="The Wi-Fi password changes in the next lesson, with the envelope nearby.",
-    links=[("/appendix/firewall/", "Firewall"), ("/appendix/firewall-rule/", "Firewall rule"), ("/lessons/a2-07-wifi-password/", "Next: A New Doorbell Password")],
+    mission="Show that the computer's firewall is on, or write that this device has no switch, and confirm that no router rule was opened or edited.",
+    goal="By the end, you can say whether this device's firewall is on, name the two golden rules, and you did not edit the router.",
+    analogy="A firewall is a door with a guest list. Default deny means no invite, no entry. A stateful firewall remembers the invites you sent out yourself.",
+    before="Apartment Doors and The Doorman's List are done. A parent holds the device. You read the firewall page and write the answer on paper, and you never open the router page.",
+    parent="You approve the on switch and never turn the firewall off to make a game work. " + PILOT,
+    wrong="Turning the firewall off because an app complained: turn it on, then allow that one app on the private network. Clicking Allow on every popup: close it and read the name first. Opening the router to add a rule: close it unsaved. Running sudo ufw enable on a remote server before allowing 22/tcp locks you outside.",
+    quiz_q="Why can you still load websites when Default Deny Inbound blocks strangers?",
+    quiz_a="Because a stateful firewall remembers replies to requests you sent out, and lets exactly those back in.",
+    learn="The Wi-Fi passphrase changes next, with the envelope nearby.",
+    links=[("/appendix/firewall/", "Firewall"), ("/appendix/firewall-rule/", "Firewall rule"), ("/appendix/port/", "Port"), ("/appendix/tcp/", "TCP"), ("/appendix/udp/", "UDP"), ("/appendix/wireguard/", "WireGuard"), ("/lessons/a2-07-wifi-password/", "Next: A New Doorbell Password")],
     lead="The computer has its own door list. The router has another. Today you only check the computer.",
     steps="""
-1. A {% include term.html t="firewall" %} is the guest list for network traffic.
-2. A {% include term.html t="firewall rule" %} is one line of that list.
-3. A parent opens the computer's firewall or security page. VERIFY the menu name. Read the status.
-4. If it is off, a parent turns it on. If a prompt appears, a parent chooses the home or private network, not a click that turns the list off.
-5. Do not open the router page.
-6. Checkpoint: the computer firewall is on, and the internet still loads one page.
+1. A {% include term.html t="firewall" %} is the guest list for network traffic. A {% include term.html t="firewall rule" %} is one line on it, matched on a Layer 3 address and a Layer 4 {% include term.html t="port" %} and protocol.
+2. Default deny inbound blocks uninvited knockers. The stateful return pass remembers your own outbound requests, which is why pages still load.
+3. Find the firewall page with a parent. Windows: Settings, Privacy and security, Windows Security, Firewall and network protection. macOS: System Settings, Network, Firewall. Linux: sudo ufw status, read by a parent. A phone, tablet, or Chromebook has no manual switch because apps are sandboxed, and writing that note counts.
+4. Confirm the switch is on, or write the answer word. Open one ordinary page to prove the stateful pass works, and never open the router page.
+5. Checkpoint: the firewall status is written down, one page loads, and no router rule was opened or edited.
 """,
 ))
 

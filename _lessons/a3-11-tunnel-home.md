@@ -10,8 +10,8 @@ part: "1 of 2"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Bring up WireGuard and connect the phone on home Wi-Fi. No port forward. The private key goes in the vault and the envelope, never in Git."
 order: 311

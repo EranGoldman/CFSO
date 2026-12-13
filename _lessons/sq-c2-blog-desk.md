@@ -8,8 +8,8 @@ arc: 0
 number: 5
 part: "2 of 3"
 rank: "Officer"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Serve the site on this computer and load the home page in a browser. Nothing is public yet."
 order: 905

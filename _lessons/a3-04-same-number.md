@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Make a DHCP reservation so the helper keeps one private address. Reboot once and read the same address. If the router cannot reserve, stop while DHCP still works."
 order: 304

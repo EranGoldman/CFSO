@@ -157,7 +157,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p>A {% include term.html t="screen lock" %} protects a device that is awake. The {% include term.html t="disk encryption" %} lock protects the files on a device that is off and in someone else's hands. That is the difference in one line, and it is the whole reason this lesson exists.</p>
         <p><strong>Find the key before you trust the lock.</strong> FileVault shows a recovery key when it is enabled. BitLocker generates a 48-digit recovery password, and on a PC signed in with a Microsoft account that key may also be copied to the account's device page. Check where it went, then still write it on paper in the envelope. A key you cannot find on the worst day is not a key.</p>
@@ -191,7 +191,7 @@ layout: default
     </div>
   </section>
 
-  <section id="rank">
+  <section id="finish" class="finish-card">
     <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
     <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
     <div id="badge-win" hidden>

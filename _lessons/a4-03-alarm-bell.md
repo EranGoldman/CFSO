@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "A parent sets a budget alert and shows you the alert screen. No virtual machine exists when you stop."
 order: 403

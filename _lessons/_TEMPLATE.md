@@ -18,9 +18,9 @@ rank: "Cadet"
 access: free
 # main or side. Side-quest points do not move Officer or Chief.
 track: main
-time: "20 minutes"
-# Say the money in EUR. Use 0 EUR when the family spends nothing.
-cost: "0 EUR"
+time: "20 min"
+# Say the money in EUR. Use EUR 0 when the family spends nothing.
+cost: "EUR 0"
 last_checked: "2026-12-09"
 published: false
 # Optional fallbacks if you would rather not use includes:

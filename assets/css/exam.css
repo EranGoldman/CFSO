@@ -50,7 +50,7 @@
   background: #ffe066;
   border: 3px solid #1b263b;
   border-radius: 999px;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 0.95rem;
   font-weight: 800;
 }
@@ -169,7 +169,7 @@
   position: relative;
   z-index: 1;
   margin: 0 0 0.3rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.25;
@@ -186,7 +186,7 @@
   position: relative;
   z-index: 1;
   margin: 0 0 0.5rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.15rem;
   font-weight: 800;
 }
@@ -232,14 +232,14 @@
 
 .exam-fail-title {
   margin: 0 0 0.3rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.4rem;
   font-weight: 800;
 }
 
 .missed-title {
   margin: 0.8rem 0 0.4rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.1rem;
 }
 

@@ -23,7 +23,7 @@
 
 .arc2-strip-kicker {
   margin: 0;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.3;
@@ -61,7 +61,7 @@
 }
 
 .arc2-chip-num {
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.02em;

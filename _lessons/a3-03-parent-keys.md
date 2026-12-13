@@ -10,8 +10,8 @@ part: "2 of 2"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Create a parent admin and a kid account that is not the only admin. Install updates. Both people can log in."
 order: 303

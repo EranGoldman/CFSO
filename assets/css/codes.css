@@ -40,7 +40,7 @@
   border: 3px solid #1b263b;
   border-radius: 14px;
   color: #1b263b;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -120,7 +120,7 @@
 
 .toy-box-text {
   margin: 0;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.2rem;
   font-weight: 800;
   line-height: 1.35;
@@ -191,7 +191,7 @@
 
 .kind-card h3 {
   margin: 0 0 0.4rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.25rem;
 }
 
@@ -236,14 +236,14 @@
   background: #ffe066;
   border: 3px solid #1b263b;
   border-radius: 999px;
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-weight: 700;
   transform: rotate(-1.5deg);
 }
 
 .nested-title {
   margin: 0.2rem 0 0.5rem;
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-size: 1.45rem;
   line-height: 1.3;
 }

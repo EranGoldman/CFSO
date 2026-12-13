@@ -10,8 +10,8 @@ part: "1 of 2"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Install Ollama and complete one hello prompt that contains no family data. If the machine is too small, write paper parrot and stop."
 order: 603

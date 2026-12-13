@@ -8,8 +8,8 @@ arc: 0
 number: 2
 part: "1 of 2"
 rank: "Officer"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "A parent builds a Ventoy stick and copies one Linux disk image. You read the device name and size aloud before the erase. Stop before reboot if this is the only family PC."
 order: 902

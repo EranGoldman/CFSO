@@ -10,8 +10,8 @@ part: "1 of 3"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Change the practice account's password from the vault, confirm two-factor authentication, and sign out other sessions. Do not practice on the family's only email."
 order: 607

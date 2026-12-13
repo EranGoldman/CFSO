@@ -41,7 +41,10 @@ used_in:
     path: "/lessons/a1-19-cadet-master-checklist/"
   - label: "The Cadet CFSO Exam"
     path: "/lessons/a1-20-cadet-exam/"
-
+  - label: "The Door With a Guest List"
+    path: "/lessons/a2-06-guest-list/"
+  - label: "Bouncer's Rulebook"
+    path: "/side-quests/firewall-rulebook/"
 ---
 
 This is a CFSO word. The Wikipedia page is about disaster recovery in general.

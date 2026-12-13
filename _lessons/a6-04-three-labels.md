@@ -10,8 +10,8 @@ part: "2 of 2"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Label three fake alerts from this lesson. If a model is installed, the prompt is those fake lines only. Show the labels to a parent."
 order: 604

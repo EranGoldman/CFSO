@@ -10,8 +10,8 @@ part: "2 of 2"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Add an ignore rule, clone the repo into a second folder, and show that a practice secret file did not travel. Delete the practice secret."
 order: 306

@@ -194,7 +194,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent">
+      <details class="drawer drawer-parent" data-audience="parent">
         <summary>Parent tip</summary>
         <p>This lab teaches the failure of classical ciphers, which is exactly the reason modern encryption looks the way it does. Each level is a different failure: no key (reverse), too few keys (Caesar), a fixed key everyone can learn (mirror), and a big key space beaten by statistics rather than guessing (substitution).</p>
         <p><strong>Level 4 is the one worth talking about.</strong> A substitution cipher has about 4 × 10<sup>26</sup> possible alphabets, which sounds unbreakable, and yet a human with a frequency chart and a guess at "THE" can open it in minutes. That is why real systems do not encrypt letters at all. They encrypt bits, in blocks, with a key that changes the output completely.</p>

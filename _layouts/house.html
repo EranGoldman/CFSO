@@ -250,7 +250,7 @@ layout: default
     </noscript>
   </section>
 
-  <section id="rank">
+  <section id="finish" class="finish-card">
     <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
     <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
     <div id="badge-win" hidden>
@@ -266,7 +266,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p><strong>Layer 3 is the addressing floor.</strong> In the OSI map, the Network Layer is where IP addresses live and where routing decisions are described. The router is the busiest worker on that floor: it keeps a private street inside the house and forwards traffic through one public address. That forwarding trick is NAT, and it is the topic of a later lesson, so a simple "the router shares one outside number" is enough today.</p>
         <p><strong>Why the three ranges.</strong> <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code> are reserved for private networks by RFC 1918. They are never routed on the public internet, which is why every family can reuse <code>192.168.1.1</code> without a collision. If a device shows something outside those ranges, it may be on a school or mobile network, or the page is showing a public address.</p>

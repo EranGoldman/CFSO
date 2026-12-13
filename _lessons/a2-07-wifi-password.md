@@ -10,8 +10,8 @@ part: "1 of 2"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Change the Wi-Fi passphrase with a parent, reconnect one phone, and store the new passphrase in the vault. Keep the old one in the envelope until every device is back."
 order: 207

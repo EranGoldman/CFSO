@@ -257,6 +257,12 @@ def register_form():
 
 @bp.post("/register")
 def register_post():
+    # A real parent never sees this field. Check it before CSRF because this
+    # branch changes nothing; a bot that fills it gets the same page as a
+    # successful signup, but no account is created and no email is sent.
+    if any(request.form.getlist("company_website")):
+        current_app.logger.warning("Registration blocked: honeypot field was filled")
+        return render_template("check_email.html", dev_link="")
     check_csrf()
     form_error = ""
     try:

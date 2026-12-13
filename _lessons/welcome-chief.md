@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Cadet"
 access: free
 track: main
-time: "20 minutes"
-cost: "0 EUR"
+time: "20 min"
+cost: "EUR 0"
 last_checked: "2026-12-09"
 published: false
 ---

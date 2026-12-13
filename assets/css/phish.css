@@ -20,7 +20,7 @@
 .shield-card h3,
 .phish-card h3 {
   margin: 0 0 0.35rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.1rem;
 }
 

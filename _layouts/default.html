@@ -3,12 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% comment %}
+    Set the view before the first paint. A missing value means kid view.
+    Without JavaScript the attribute is never set, so every block stays
+    visible and the switch is hidden by the noscript rule below.
+  {% endcomment %}
+  <script>
+    (function () {
+      try {
+        var view = window.localStorage.getItem("cfso.view.v1");
+        document.documentElement.setAttribute(
+          "data-view",
+          view === "parent" ? "parent" : "kid"
+        );
+      } catch (err) {
+        document.documentElement.setAttribute("data-view", "kid");
+      }
+    })();
+  </script>
   {% seo %}
   {% feed_meta %}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} lessons" href="{{ '/feed/lessons.xml' | relative_url }}">
   <link rel="icon" href="{{ '/assets/img/mascot.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/fonts/InterVariable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" %}
+  {% if page.layout == "passport" or page.layout == "passwords" or page.layout == "vault" or page.layout == "passbolt" or page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "mailbox" or page.layout == "phish" or page.layout == "updates" or page.layout == "fort" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" or page.layout == "doorman" or page.layout == "guestlist" or page.layout == "rulebook" or page.layout == "lesson" %}
   <link rel="stylesheet" href="{{ '/assets/css/passport.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "passport" %}
@@ -23,7 +42,7 @@
   {% if page.layout == "passbolt" %}
   <link rel="stylesheet" href="{{ '/assets/css/passbolt.css' | relative_url }}">
   {% endif %}
-  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" %}
+  {% if page.layout == "keys" or page.layout == "pocket" or page.layout == "second" or page.layout == "bolt" or page.layout == "passkeys" or page.layout == "updates" or page.layout == "social" or page.layout == "detective" or page.layout == "backup" or page.layout == "drill" or page.layout == "envelope" or page.layout == "locks" or page.layout == "disk" or page.layout == "codes" or page.layout == "breaker" or page.layout == "lost" or page.layout == "box" or page.layout == "gadget" or page.layout == "master" or page.layout == "exam" or page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" or page.layout == "doorman" or page.layout == "guestlist" or page.layout == "rulebook" %}
   <link rel="stylesheet" href="{{ '/assets/css/keys.css' | relative_url }}">
   {% endif %}
   {% if page.layout == "updates" %}
@@ -101,6 +120,15 @@
   {% if page.layout == "portgame" %}
   <link rel="stylesheet" href="{{ '/assets/css/portgame.css' | relative_url }}">
   {% endif %}
+  {% if page.layout == "doorman" %}
+  <link rel="stylesheet" href="{{ '/assets/css/doorman.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "guestlist" %}
+  <link rel="stylesheet" href="{{ '/assets/css/guestlist.css' | relative_url }}">
+  {% endif %}
+  {% if page.layout == "rulebook" %}
+  <link rel="stylesheet" href="{{ '/assets/css/rulebook.css' | relative_url }}">
+  {% endif %}
   {% if page.layout == "city" or page.layout == "house" or page.layout == "street" or page.layout == "doors" or page.layout == "portgame" or page.arc == 2 %}
   <link rel="stylesheet" href="{{ '/assets/css/arc2-strip.css' | relative_url }}">
   {% endif %}
@@ -109,23 +137,26 @@
   <meta name="referrer" content="no-referrer">
   {% endif %}
 </head>
-<body{% if page.layout == "passport" %} class="passport-page"{% endif %}>
+<body{% if page.layout == "passport" %} class="passport-page"{% endif %}{% if page.audience == "parent" %} data-audience-page="parent"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/img/mascot.svg' | relative_url }}" alt="" width="72" height="72">
-      <span class="brand-text">CFSO <small>Chief Family Security Officer</small></span>
-    </a>
+    <div class="site-header-top">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/mascot.svg' | relative_url }}" alt="" width="72" height="72">
+        <span class="brand-text">CFSO <small>Chief Family Security Officer</small></span>
+      </a>
+      {% include view-toggle.html %}
+    </div>
     <nav aria-label="Main">
       <ul class="nav-list">
         <li><a href="{{ '/' | relative_url }}" {% if page.path == "index.md" %}aria-current="page"{% endif %}>Home</a></li>
         <li><a href="{{ '/roadmap/' | relative_url }}" {% if page.path == "roadmap/index.md" or page.collection == "lessons" %}aria-current="page"{% endif %}>Roadmap</a></li>
         <li><a href="{{ '/appendix/' | relative_url }}" {% if page.path == "appendix/index.md" or page.collection == "appendix" %}aria-current="page"{% endif %}>Appendix</a></li>
         <li><a href="{{ '/side-quests/' | relative_url }}" {% if page.path == "side-quests/index.md" %}aria-current="page"{% endif %}>Side quests</a></li>
-        <li><a href="{{ '/parents/' | relative_url }}" {% if page.path == "parents.md" %}aria-current="page"{% endif %}>Parents</a></li>
+        <li class="parent-only"><a href="{{ '/parents/' | relative_url }}" {% if page.path == "parents.md" %}aria-current="page"{% endif %}>Parents</a></li>
         <li><a href="{{ '/about/' | relative_url }}" {% if page.path == "about.md" %}aria-current="page"{% endif %}>About</a></li>
         {% if site.accounts_enabled %}
-        <li><a href="{{ '/login' | relative_url }}">Log in</a></li>
+        <li class="parent-only"><a href="{{ '/login' | relative_url }}">Parent log in</a></li>
         {% endif %}
       </ul>
     </nav>
@@ -133,6 +164,13 @@
   <div class="wave" role="separator" aria-hidden="true"></div>
   <main id="main" tabindex="-1">
     {{ content }}
+    {% if page.audience == "parent" %}
+    <aside class="kid-gate" aria-label="Parent page">
+      <h2 class="tilt">This page is for a parent</h2>
+      <p>Ask a parent to read this page with you. If you are the parent, switch the view and the page will open.</p>
+      <p><button type="button" class="button" data-view-set="parent">I'm a parent: show this page</button></p>
+    </aside>
+    {% endif %}
   </main>
   <div class="wave" role="separator" aria-hidden="true"></div>
   <footer class="site-footer">
@@ -143,17 +181,25 @@
     {% endif %}
     <nav aria-label="Footer">
       <ul class="nav-list">
-        <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        <li class="parent-only"><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
         <li><a href="{{ '/about/' | relative_url }}">About</a></li>
         {% if site.accounts_enabled %}
-        <li><a href="{{ '/privacy' | relative_url }}">Privacy</a></li>
-        <li><a href="{{ '/terms' | relative_url }}">Terms</a></li>
-        <li><a href="{{ '/refunds' | relative_url }}">Refunds</a></li>
+        <li class="parent-only"><a href="{{ '/privacy' | relative_url }}">Privacy</a></li>
+        <li class="parent-only"><a href="{{ '/terms' | relative_url }}">Terms</a></li>
+        <li class="parent-only"><a href="{{ '/refunds' | relative_url }}">Refunds</a></li>
         {% endif %}
         <li><a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a></li>
         <li><a href="{{ '/feed/lessons.xml' | relative_url }}">Lesson feed</a></li>
       </ul>
     </nav>
   </footer>
+  <noscript>
+    <style>
+      /* Without JavaScript the shared view cannot change. Keep every block
+         visible and hide the switch so nobody is trapped in kid view. */
+      .view-switch-wrap { display: none !important; }
+    </style>
+  </noscript>
+  <script src="{{ '/assets/js/view-mode.js' | relative_url }}"></script>
 </body>
 </html>

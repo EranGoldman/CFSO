@@ -1,0 +1,256 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-guestlist"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🧱 </span>Layers 3 &amp; 4</li>
+      <li><span aria-hidden="true">🏘️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="The bouncer checks the guest list before anyone walks in. Today we check that your bouncer is awake." %}
+    {% capture goal_html %}
+    <p>Find the computer's own firewall switch, confirm the bouncer is <strong>On</strong>, and explain the two golden rules in your own words. At the end, <strong>you did not edit the router</strong>.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A firewall is a door with a guest list. Traffic that is not on the list does not come in. A firewall rule is one line on that list: who may knock, and on which door.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Apartment Doors and The Doorman's List are done. A parent sits beside you and holds the device. You will open one settings page, read it, and write on paper. You will not open the router page, not change a rule, and not turn anything off to make a game work. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>The bouncer reads a house number on Floor 3, reads a door number on Floor 4, and sometimes peeks at the app on Floor 7. Then Floor 8 — you — writes the list.</p>
+    {% include arc2-strip.html active="1,2,3,4,7,8" primary="3,4" secondary="7" protocols="L3=IP checks; L4=TCP, UDP ports; L7=App-aware filtering; L8=The guest list" pills="Default Deny|No invite, no entry; Stateful|Remembers your own invites; TCP / UDP|The door and the delivery style; UFW|Linux host bouncer; OPNsense / OpenWrt|Whole-house bouncer" banner="🏗️ Today's bouncer guards Floor 3 (IPs) and Floor 4 (Ports) — and Layer 8 (You!) decides who gets on the guest list!" caption="Floors 3 and 4 are the checks. Floor 8 is the human who writes the rule." %}
+  </section>
+
+  <section id="bouncer">
+    <h2 class="tilt"><span aria-hidden="true">🧠 </span>How the bouncer thinks</h2>
+    <p>Two golden rules run almost every firewall on Earth, from a laptop to a bank. Learn these two and the rest is vocabulary.</p>
+
+    <div class="rule-grid">
+      <article class="rule-card rule-deny">
+        <p class="rule-kicker">Golden rule 1</p>
+        <h3><span aria-hidden="true">🚫 </span>Default Deny Inbound</h3>
+        <p>If nobody wrote your name on the list, you do not come in. A stranger knocking on a door from outside is blocked automatically, without a human deciding each time.</p>
+        <p class="rule-note">Every safe firewall starts here, because "allow everything" needs no thinking and protects nothing.</p>
+      </article>
+      <article class="rule-card rule-state">
+        <p class="rule-kicker">Golden rule 2</p>
+        <h3><span aria-hidden="true">🔁 </span>Stateful Return Pass</h3>
+        <p>When <em>you</em> open a website, the bouncer writes your invite down. The answer that comes back matches your invite, so it is allowed in. A stranger's random packet has no invite, so it is not.</p>
+        <p class="rule-note">That is why your laptop can load a page while still blocking strangers. The bouncer remembers who started the conversation.</p>
+      </article>
+    </div>
+
+    <h3 class="oss-title"><span aria-hidden="true">🔍 </span>Open-source firewalls, explained</h3>
+    <p class="oss-lead">Open-source means the firewall's blueprints are public, so security pros around the world can inspect them for bugs or hidden backdoors. You can read the plans, and nobody can slip in a secret door without it being seen.</p>
+
+    <div class="oss-grid">
+      <article class="oss-card oss-ufw">
+        <h4><span aria-hidden="true">🐧 </span>UFW</h4>
+        <p class="oss-kind">Linux host firewall</p>
+        <p>A simple, plain-English firewall inside Linux computers and cloud servers. Instead of a screen full of switches, you type one short line per rule. You meet it in Arc 3 and Arc 4.</p>
+      </article>
+      <article class="oss-card oss-house">
+        <h4><span aria-hidden="true">🏠 </span>OPNsense / pfSense</h4>
+        <p class="oss-kind">Whole-house firewall</p>
+        <p>Free open-source firewalls a parent can run on a dedicated mini-PC. One box guards the whole family street, and every device behind it gets the same guest list.</p>
+      </article>
+      <article class="oss-card oss-router">
+        <h4><span aria-hidden="true">📡 </span>OpenWrt</h4>
+        <p class="oss-kind">Open router firmware</p>
+        <p>Replaces the old factory software inside a router with fresh open-source code. Useful when a router stopped getting updates but the hardware still works fine.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Four steps: find, confirm, prove, stop</h2>
+    <p>This is a look-only lesson. A parent holds the device, and you read what is already on the screen.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 4 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card step-card-tabs" data-step="find">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">👀 </span>Find the bouncer's door</h3>
+        <p>Pick the device you are holding. Tap a tab and follow those clicks with your parent. Same destination every time: the firewall page.</p>
+
+        <div class="os-tabs" role="tablist" aria-label="Pick your operating system">
+          <button type="button" class="os-tab" role="tab" id="os-win" aria-controls="os-panel-win" aria-selected="true" data-os="win">
+            <span aria-hidden="true">🪟 </span>Windows
+          </button>
+          <button type="button" class="os-tab" role="tab" id="os-mac" aria-controls="os-panel-mac" aria-selected="false" tabindex="-1" data-os="mac">
+            <span aria-hidden="true">🍎 </span>macOS
+          </button>
+          <button type="button" class="os-tab" role="tab" id="os-linux" aria-controls="os-panel-linux" aria-selected="false" tabindex="-1" data-os="linux">
+            <span aria-hidden="true">🐧 </span>Linux
+          </button>
+          <button type="button" class="os-tab" role="tab" id="os-mobile" aria-controls="os-panel-mobile" aria-selected="false" tabindex="-1" data-os="mobile">
+            <span aria-hidden="true">📱 </span>Phone / Tablet
+          </button>
+        </div>
+
+        <div class="os-panel" id="os-panel-win" role="tabpanel" aria-labelledby="os-win">
+          <p class="os-path"><span aria-hidden="true">🪟 </span>Settings → Privacy &amp; security → Windows Security → Firewall &amp; network protection</p>
+          <p>Check <strong>Private network</strong> and <strong>Public network</strong>. Both should say <strong>On</strong>. Windows 10 has the same page under Settings → Update &amp; security → Windows Security.</p>
+        </div>
+        <div class="os-panel" id="os-panel-mac" role="tabpanel" aria-labelledby="os-mac" hidden>
+          <p class="os-path"><span aria-hidden="true">🍎 </span>System Settings → Network → Firewall</p>
+          <p>Check the switch at the top. It should say <strong>On</strong>. If it says Off, a parent flips it and leaves the options alone.</p>
+        </div>
+        <div class="os-panel" id="os-panel-linux" role="tabpanel" aria-labelledby="os-linux" hidden>
+          <p class="os-path"><span aria-hidden="true">🐧 </span>Terminal: <code>sudo ufw status</code></p>
+          <p>A parent types it, then reads the answer out loud. <code>Status: active</code> means the bouncer is awake. <code>Status: inactive</code> means it is installed but asleep. "Command not found" simply means UFW is not installed yet, and that is a fine note for Arc 3.</p>
+          <p class="os-warn"><span aria-hidden="true">✋ </span>Never type <code>sudo ufw enable</code> today. Turning a firewall on before you allow SSH is the classic way to lock yourself out of a server.</p>
+        </div>
+        <div class="os-panel" id="os-panel-mobile" role="tabpanel" aria-labelledby="os-mobile" hidden>
+          <p class="os-path"><span aria-hidden="true">📱 </span>No firewall toggle to find, and that is correct</p>
+          <p>Phones, tablets, and Chromebooks keep every app in its own sandbox and do not offer a manual firewall switch. Writing "our phone has no firewall switch, apps are sandboxed" on your paper <strong>counts as finishing this step</strong>.</p>
+        </div>
+
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="on">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">✅ </span>Confirm the bouncer is On</h3>
+        <p>Say the answer out loud: on, off, or no switch on this device. Write that word on paper beside the date. If it was off, a parent turns it on now.</p>
+        <p class="device-note"><span aria-hidden="true">🗒️ </span>Write what the screen says, not what you hoped it says. "No switch found" is a real answer, and it is a finished step.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="load">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🌐 </span>Prove you can still load a page</h3>
+        <p>Open one ordinary website with a padlock. It loads even though the bouncer blocks strangers, because this is the <strong>stateful return pass</strong> from Golden Rule 2: you knocked first, so the answer was expected.</p>
+        <p class="device-note"><span aria-hidden="true">🔒 </span>If a page does not load, that is the bouncer doing its job on an old rule. A parent reads the rule; nobody turns the firewall off to force it.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="stop">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🛑 </span>Safety stop check</h3>
+        <p>Say it out loud with your parent: I did not open the router page, I did not edit a router rule, I did not allow a random popup, and I did not turn the firewall off to make something work.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🚨 </span>The computer's list and the router's list are two different doors. Today we only read the computer's list, and the router keeps its own.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Four steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Open the firewall page for your device, confirm it says On, and write the answer on paper. On Linux a parent runs sudo ufw status. On a phone or Chromebook, note that apps are sandboxed and there is no switch. Then load one page and confirm that no router rule was opened or edited.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. Default deny keeps strangers out, the stateful pass lets your own replies back in, and open-source code lets the whole world check the bouncer's eyesight.</p>
+    </div>
+    <noscript>
+      <p>A firewall rule is one line on the guest list saying which IP, port and protocol is allowed. Default deny still lets you browse because a stateful firewall remembers replies to requests you sent. Security pros like open-source firewalls because anyone can inspect the code for bugs or backdoors.</p>
+    </noscript>
+  </section>
+
+  <section id="finish" class="finish-card">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You can now find the bouncer, and you know why your own replies are allowed back in.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
+        <summary>Parent tip</summary>
+        <p><strong>Where the checks happen.</strong> A packet filter reads the Layer 3 source and destination address, the Layer 4 protocol, and the port. TCP and UDP headers both carry 16-bit port fields, so the range is 0 to 65535; the well-known ports below 1024 are the ones a firewall rule usually names.</p>
+        <p><strong>Why stateful matters.</strong> A stateful firewall keeps a connection table. An outbound TCP SYN creates an entry, the reply is matched to that entry, and the entry expires when the conversation ends. That is why default deny inbound is usable at all: without connection tracking, every reply would look like an unsolicited inbound packet.</p>
+        <p><strong>The two rules in the lesson are the industry defaults.</strong> "Default deny" is deny-by-default, and it is what NIST and every hardening guide start from. The guest-list phrasing is the same idea in kid words, and the rule order matters at the end: a firewall reads rules top to bottom and stops at the first match.</p>
+        <p><strong>Host firewall versus network firewall.</strong> Windows Defender Firewall, macOS's application firewall, and UFW are <em>host</em> firewalls: they protect one machine and know which app owns a connection. OPNsense, pfSense, and OpenWrt are <em>network</em> firewalls: they protect every device behind them but cannot see which app is talking. A good home has both, and today's lesson only observes the host one.</p>
+        <p><strong>What to leave alone.</strong> Do not disable the firewall to fix a game or a printer. If an app needs a door, the correct move is a narrow rule for that app on that network profile, not a global off switch. Windows asking "allow this app on private networks?" is that narrow rule.</p>
+        <p><strong>Nothing to buy.</strong> This lesson uses the family computer, and the course order for any later real server is cheapest first: an old computer you already own, then a Raspberry Pi, then a free-tier VPS, then a paid VPS. EUR 0 comes first every time.</p>
+        <p><strong>Layer 7 and the honest limits.</strong> Application-aware filtering exists and is useful, but it is not a substitute for accurate ports: encrypted traffic increasingly hides the application, which is why modern designs lean on identity and default deny rather than on guessing an app from a payload.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you hold the device and read the screen, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Turning the firewall off because an app complained.</strong> Fix: a parent turns it back on, then allows that one app on the private network instead. Undo: the on switch is the undo, and the app can wait. A firewall that is off "for five minutes" tends to stay off for a month.</li>
+          <li><strong>Clicking Allow on every popup.</strong> Fix: close the popup without allowing a new program, and read the name first. Undo: if something was already allowed, leave it, note the name, and let a parent tidy it later. Popups that arrive on their own are a favourite trick.</li>
+          <li><strong>Opening the router to add a rule.</strong> Fix: close that page without saving. Undo: nothing was saved, and the computer page was the only job today. A forwarded port faces the whole internet, which is a much bigger promise than a host rule.</li>
+          <li><strong>Running <code>sudo ufw enable</code> on a remote server before allowing SSH.</strong> Fix: use the provider's console to allow 22/tcp, then enable. Undo: without console access there is no way back in, which is exactly why the side quest puts SSH first.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/firewall/' | relative_url }}">Firewall</a></li>
+          <li><a href="{{ '/appendix/firewall-rule/' | relative_url }}">Firewall rule</a></li>
+          <li><a href="{{ '/appendix/cloud-firewall/' | relative_url }}">Cloud firewall</a></li>
+          <li><a href="{{ '/appendix/port/' | relative_url }}">Port</a></li>
+          <li><a href="{{ '/appendix/tcp/' | relative_url }}">TCP</a></li>
+          <li><a href="{{ '/appendix/udp/' | relative_url }}">UDP</a></li>
+          <li><a href="{{ '/appendix/wireguard/' | relative_url }}">WireGuard</a></li>
+          <li><a href="{{ '/lessons/a2-05-doorman/' | relative_url }}">Lesson 2.5: The Doorman's List</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="side-quest" class="quest-portal">
+    <p class="quest-portal-kicker">🧱 Optional side quest</p>
+    <h2 class="tilt">Bouncer's Rulebook</h2>
+    <p>Write real firewall rules in a safe simulator: guard a <strong>Public Website (<code>22</code>, <code>80</code>, <code>443</code>)</strong>, survive a <strong>file transfer (FTP vs. SFTP)</strong>, and open one quiet tunnel for a <strong>WireGuard VPN (<code>51820/UDP</code>)</strong>. Every mission shows the exact open-source UFW commands.</p>
+    <p class="quest-portal-meta"><span aria-hidden="true">🧩 </span>Optional sticker · does not block Cadet rank · runs 100% offline in your browser</p>
+    <p><a class="button" href="{{ '/side-quests/firewall-rulebook/' | relative_url }}">Open the Rulebook</a></p>
+  </section>
+
+  <p class="button-row">
+    <a class="button button-quiet" href="{{ '/lessons/a2-05-doorman/' | relative_url }}">← Back to Lesson 2.5</a>
+    <a class="button" href="{{ '/lessons/a2-07-wifi-password/' | relative_url }}">Next lesson: A New Doorbell Password →</a>
+  </p>
+</article>
+<script src="{{ '/assets/js/arc2-core.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/guestlist.js' | relative_url }}"></script>

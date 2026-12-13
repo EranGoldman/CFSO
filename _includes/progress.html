@@ -37,7 +37,7 @@
           <span class="mission-copy"><span aria-hidden="true">🛡️ </span>Finished the Mission</span>
           <span class="xp-pill">+5 XP</span>
         </label>
-        <label class="mission-row mission-row-parent">
+        <label class="mission-row mission-row-parent" data-audience="parent">
           <input type="checkbox" data-key="parent_check">
           <span class="mission-mark" aria-hidden="true"></span>
           <span class="mission-copy">
@@ -55,8 +55,8 @@
       </aside>
     </div>
     <div class="mission-foot">
-      <p class="mission-note" data-note>💾 Saved on this device! Ask a parent to log in so your badges stay safe.</p>
-      <a class="button mission-login" data-login href="{{ '/login' | relative_url }}">Parent Login</a>
+      <p class="mission-note" data-note>💾 Saved on this device!</p>
+      <a class="button mission-login parent-only" data-login data-audience="parent" href="{{ '/login' | relative_url }}">Parent log in</a>
     </div>
   </div>
 </section>

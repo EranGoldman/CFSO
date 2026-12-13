@@ -12,7 +12,7 @@ rank: "Cadet"
 access: paid
 track: main
 time: "10 min"
-cost: "0 EUR"
+cost: "EUR 0"
 points: 10
 mission: "Draw the home street: three devices as houses on one private subnet, with the router at the gate. Keep the real street name on the paper."
 order: 203

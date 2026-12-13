@@ -27,7 +27,7 @@ layout: default
       <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
     </div>
     <p id="mission-progress-label" aria-live="polite">Question 0 of 15.</p>
-    {% include mascot.html text="No trick questions today. Every choice is one you already practised in Arc 1, with a parent nearby." %}
+    {% include mascot.html text="No trick questions today. Every choice is one you already practised in Arc 1." %}
     {% capture goal_html %}
     <p>Pass at least 12 out of 15 real-life CFSO challenges to prove your Arc 1 habits and unlock Arc 2: The Home Street.</p>
     {% endcapture %}
@@ -35,7 +35,7 @@ layout: default
     <p>Every firefighter runs a final test before earning their helmet. No trick questions, just real choices you already practised.</p>
     {% endcapture %}
     {% include goal-card.html %}
-    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Fifteen questions, one at a time. A parent sits nearby but does not answer for you. Your score stays in this browser. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Fifteen questions, one at a time. Answer them yourself so the score really shows what you know. Your score stays in this browser. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
     <p class="exam-banner"><span aria-hidden="true">🔒 </span><strong>Privacy and fairness:</strong> no real passwords or personal info needed. If you miss a question, we show you which lesson to review, and you can try again anytime.</p>
   </header>
 
@@ -86,7 +86,7 @@ layout: default
           <a class="button" href="{{ '/cert/' | relative_url }}"><span aria-hidden="true">🖨️ </span>Go to My Cadet Certificate</a>
           <a class="button" href="{{ '/lessons/a2-01-post-office/' | relative_url }}"><span aria-hidden="true">🏘️ </span>Start Arc 2: The Home Street →</a>
         </p>
-        <p class="exam-highfive-row">
+        <p class="exam-highfive-row parent-only">
           <button type="button" class="button exam-highfive" id="exam-highfive"><span aria-hidden="true">🤝 </span>Parent Co-Pilot high-five</button>
           <span class="exam-highfive-note" id="exam-highfive-note">Tap it together with a parent to add the last +5 XP.</span>
         </p>
@@ -118,7 +118,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p><strong>What this exam is.</strong> It is a fifteen-question learning check, written for a child who has finished Arc 1. The course covers about 90% of the CISSP certificate material. Passing the final exam later in the course is what issues the real Aumint Academy certificate.</p>
         <p><strong>How to sit with your child.</strong> Stay nearby, read a question aloud if asked, and let the choice be theirs. If they ask "is this right?", the honest answer is "say what you would do at home, then press your choice."</p>
@@ -134,7 +134,7 @@ layout: default
           <li><a href="{{ '/lessons/a1-19-cadet-master-checklist/' | relative_url }}">Back: The Cadet Master Checklist</a></li>
           <li><a href="{{ '/lessons/a2-01-post-office/' | relative_url }}">Next arc: Welcome to Internet City</a></li>
           <li><a href="{{ '/cert/' | relative_url }}">Check a certificate</a></li>
-          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+          <li class="parent-only"><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
         </ul>
       </details>
     </div>

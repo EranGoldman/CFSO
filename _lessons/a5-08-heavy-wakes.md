@@ -10,8 +10,8 @@ part: "2 of 3"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Open the Wazuh page on the home street or through the tunnel. It is not open to the internet. If the gate failed, explain why you stopped."
 order: 508

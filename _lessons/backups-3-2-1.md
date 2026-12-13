@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Cadet"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR to start if you already have a spare disk. A new disk costs money a parent approves."
+time: "30 min"
+cost: "EUR 0 to start if you already have a spare disk. A new disk costs money a parent approves."
 last_checked: "2026-12-09"
 published: false
 ---

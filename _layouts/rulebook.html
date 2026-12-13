@@ -1,0 +1,220 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-rulebook"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">🧩 Side quest · Optional sticker</p>
+    <h1 class="tilt">{{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">🧱 </span>Interactive simulator</li>
+      <li><span aria-hidden="true">🐧 </span>UFW syntax preview</li>
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+    </ul>
+    {% include mascot.html text="Three mission briefs, one bouncer, and a very important warning: never lock yourself outside." %}
+
+    {% capture goal_html %}
+    <p>Build the smallest, safest firewall guest list for three real missions — a <strong>Public Website</strong>, a <strong>file transfer (FTP vs. SFTP)</strong>, and a <strong>WireGuard VPN</strong> — without locking yourself out.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>A guest list with too many names protects nobody. Every open door is a name you promised to let in, so the best list is the shortest one that still does the job.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+
+    <aside class="lockout-warn" role="note">
+      <p class="lockout-title"><span aria-hidden="true">🚨 </span>Golden anti-lockout warning</p>
+      <p>Always start with <strong>Default Deny Inbound</strong>. On a remote server, always allow your admin door (<strong>SSH 22/TCP</strong>) <em>before</em> you turn the firewall on — or you lock yourself outside with no way back in.</p>
+      <p class="lockout-note">Nothing on this page runs on your computer. The commands are text you can read, not buttons you can press.</p>
+    </aside>
+  </header>
+
+  <section id="board">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Build the guest list</h2>
+    <p>Pick a mission, flip the doors you think it needs, then test. Wrong answers explain themselves instead of just saying no.</p>
+    <div class="lab-hud" role="group" aria-label="Lab progress">
+      <p class="lab-hud-item"><span class="lab-hud-label">Missions passed</span> <span id="hud-missions">0 / 3</span></p>
+      <p class="lab-hud-item"><span class="lab-hud-label">Doors on · this mission</span> <span id="hud-open">0</span></p>
+      <p class="lab-hud-item"><span class="lab-hud-label"><span aria-hidden="true">🧱</span> Sticker</span> <span id="hud-sticker">Locked</span></p>
+    </div>
+
+    <p class="board-note"><span aria-hidden="true">🧠 </span>Every mission starts the same way: <strong>Default inbound — DENY ALL</strong>. Your job is to open the fewest doors that let the mission work, and nothing else.</p>
+
+    <div class="mission-picker" role="tablist" aria-label="Pick a mission">
+      <button type="button" class="mission-tab" role="tab" id="mtab-web" aria-controls="mission-web" aria-selected="true" data-mission="web">
+        <span aria-hidden="true">🌐 </span>1 · Public Website
+      </button>
+      <button type="button" class="mission-tab" role="tab" id="mtab-ftp" aria-controls="mission-ftp" aria-selected="false" tabindex="-1" data-mission="ftp">
+        <span aria-hidden="true">📦 </span>2 · File Transfer
+      </button>
+      <button type="button" class="mission-tab" role="tab" id="mtab-wg" aria-controls="mission-wg" aria-selected="false" tabindex="-1" data-mission="wg">
+        <span aria-hidden="true">🛡️ </span>3 · WireGuard VPN
+      </button>
+    </div>
+
+    <div class="mission-panel" id="mission-web" role="tabpanel" aria-labelledby="mtab-web">
+      <h3 class="mission-title"><span aria-hidden="true">🌐 </span>Mission 1: the public website</h3>
+      <p class="mission-brief">Your family runs a small website on a rented server. Visitors need the locked web door, old links need to be redirected, and you need a way in to apply updates.</p>
+      <p class="mission-need"><span aria-hidden="true">🎯 </span>Goal: let visitors in, keep everything else shut.</p>
+
+      <div class="firewall-board" data-firewall="web">
+        <p class="board-status"><span class="board-chip">Default inbound: DENY ALL</span><span class="board-chip board-chip-out">Default outbound: ALLOW</span></p>
+        <div class="tray" role="group" aria-label="Door switches for the public website mission"></div>
+        <p class="board-actions">
+          <button type="button" class="button test-rules">🛡️ Test my firewall rules!</button>
+          <button type="button" class="button button-quiet clear-rules">Clear doors</button>
+        </p>
+        <div class="result" aria-live="polite"></div>
+        <div class="ufw-box">
+          <p class="ufw-title"><span aria-hidden="true">🐧 </span>Live UFW preview</p>
+          <pre class="ufw"><code></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-panel" id="mission-ftp" role="tabpanel" aria-labelledby="mtab-ftp" hidden>
+      <h3 class="mission-title"><span aria-hidden="true">📦 </span>Mission 2: file transfer, FTP vs. SFTP</h3>
+      <p class="mission-brief">A teammate wants to upload files. Legacy FTP is asking for the old doors. Modern SFTP rides inside SSH and needs no new door at all. Pick a path, and be ready to explain it.</p>
+      <p class="mission-need"><span aria-hidden="true">🎯 </span>Goal: make transfers work with the fewest holes — and notice what plain FTP costs.</p>
+
+      <div class="firewall-board" data-firewall="ftp">
+        <p class="board-status"><span class="board-chip">Default inbound: DENY ALL</span><span class="board-chip board-chip-out">Default outbound: ALLOW</span></p>
+        <div class="tray" role="group" aria-label="Door switches for the file transfer mission"></div>
+        <p class="ftp-twist" hidden><span aria-hidden="true">🚨 </span><strong>The FTP twist:</strong> that is 21/TCP plus a hundred data doors, and plain FTP still sends the password as plain text. Test it, then try the SFTP path with just 22/TCP.</p>
+        <p class="board-actions">
+          <button type="button" class="button test-rules">🛡️ Test my firewall rules!</button>
+          <button type="button" class="button button-quiet clear-rules">Clear doors</button>
+        </p>
+        <div class="result" aria-live="polite"></div>
+        <div class="ufw-box">
+          <p class="ufw-title"><span aria-hidden="true">🐧 </span>Live UFW preview</p>
+          <pre class="ufw"><code></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-panel" id="mission-wg" role="tabpanel" aria-labelledby="mtab-wg" hidden>
+      <h3 class="mission-title"><span aria-hidden="true">🛡️ </span>Mission 3: the WireGuard VPN</h3>
+      <p class="mission-brief">A WireGuard tunnel is fast, tiny, and very quiet. It needs exactly one door, and it is not the door most people guess first.</p>
+      <p class="mission-need"><span aria-hidden="true">🎯 </span>Goal: open one door, pick the right delivery style, and leave the rest shut.</p>
+
+      <div class="firewall-board" data-firewall="wg">
+        <p class="board-status"><span class="board-chip">Default inbound: DENY ALL</span><span class="board-chip board-chip-out">Default outbound: ALLOW</span></p>
+        <div class="tray" role="group" aria-label="Door switches for the WireGuard mission"></div>
+        <p class="board-actions">
+          <button type="button" class="button test-rules">🛡️ Test my firewall rules!</button>
+          <button type="button" class="button button-quiet clear-rules">Clear doors</button>
+        </p>
+        <div class="result" aria-live="polite"></div>
+        <div class="ufw-box">
+          <p class="ufw-title"><span aria-hidden="true">🐧 </span>Live UFW preview</p>
+          <pre class="ufw"><code></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reference">
+    <h2 class="tilt"><span aria-hidden="true">📋 </span>Quick reference</h2>
+    <p>Three missions, three door lists. This is the card to keep beside the laptop.</p>
+    <div class="ref-wrap">
+      <table class="ref">
+        <caption class="visually-hidden">Ports, delivery style and the main rule for each of the three missions</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mission</th>
+            <th scope="col">Doors</th>
+            <th scope="col">Style</th>
+            <th scope="col">Rule #1</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span aria-hidden="true">🌐 </span>Public website</th>
+            <td data-label="Doors"><code>22</code>, <code>80</code>, <code>443</code></td>
+            <td data-label="Style">TCP</td>
+            <td data-label="Rule #1">443 for visitors, 80 only to redirect them, 22 for your updates. Default deny the rest.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span aria-hidden="true">📦 </span>File transfer</th>
+            <td data-label="Doors"><code>22</code> for SFTP<br><span class="ref-alt">or <code>21</code> + <code>40000–40100</code></span></td>
+            <td data-label="Style">TCP</td>
+            <td data-label="Rule #1">Prefer SFTP: one encrypted door beats a hundred plain ones. Plain FTP sends passwords in the clear.</td>
+          </tr>
+          <tr>
+            <th scope="row"><span aria-hidden="true">🛡️ </span>WireGuard VPN</th>
+            <td data-label="Doors"><code>51820</code></td>
+            <td data-label="Style"><strong>UDP</strong></td>
+            <td data-label="Rule #1">One silent UDP door. Strangers with no key get zero reply.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sticker">
+    <h2 class="tilt"><span aria-hidden="true">🧱 </span>Your sticker</h2>
+    <p id="sticker-lock" class="sticker sticker-locked">Locked. Pass all three missions to earn Rulebook Architect.</p>
+    <div id="sticker-win" hidden>
+      <p class="quest-sticker"><span aria-hidden="true">🧱 </span>Rulebook Architect</p>
+      <p class="sticker">Sticker unlocked. Cadet rank unchanged.</p>
+      <p>You built the shortest guest list for a web server, spotted why SFTP beats FTP, and opened exactly one door for a VPN. That is the whole job of a firewall engineer, minus the shouting.</p>
+    </div>
+    <p><button type="button" class="quiet-button" id="lab-reset">🔁 Clear this lab and start fresh</button></p>
+    <p class="reset-hint" id="lab-reset-hint" hidden>Click it once more if you really want to erase the sticker and all three missions.</p>
+  </section>
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
+        <summary>Parent tip</summary>
+        <p><strong>Why SSH comes first.</strong> UFW applies default deny as soon as it is enabled, so enabling it before allowing 22/tcp cuts your own session on a remote host. On a cloud VM the recovery path is the provider's serial or web console. The lab makes the child type the SSH rule first for exactly this reason, and it is the single most common beginner mistake with UFW.</p>
+        <p><strong>FTP in detail.</strong> Port 21 carries the control channel in both active and passive mode. Active mode has the server connect <em>back</em> to the client, which rarely survives NAT and is why passive mode exists. In passive mode the server opens a data port and tells the client which one, which is why firewalls need a range like 40000–40100 declared on both the FTP server config and the firewall. That range is a real operational cost, and it is one reason SFTP on 22 replaced FTP for most teams.</p>
+        <p><strong>SFTP is not FTPS.</strong> SFTP is SSH File Transfer Protocol and runs inside a normal SSH session on port 22. FTPS is FTP with TLS and still needs the control and data ports. If a service advertises "secure FTP", ask which one it is.</p>
+        <p><strong>WireGuard and UDP.</strong> WireGuard runs over UDP, commonly on 51820 by default, and it is deliberately silent: an unauthenticated packet gets no response at all, so a port scanner sees nothing. It is not a TCP service and 51820/tcp will not work. After the tunnel is up, inbound SSH can be closed to the public internet and reached only through the VPN, which is a genuine hardening win.</p>
+        <p><strong>Reading UFW output.</strong> <code>sudo ufw default deny incoming</code>, then per-service allows, then <code>sudo ufw enable</code>. UFW is a front end for nftables on current Ubuntu, and its rules are evaluated in order with the first match winning. <code>sudo ufw status numbered</code> shows the order, and <code>sudo ufw delete</code> removes a rule by number.</p>
+        <p><strong>Nothing to buy, nothing to run.</strong> The lab is a browser page with text commands; no server is needed. If the family later wants a real firewall box, the course order is cheapest first: an old computer, then a Raspberry Pi, then a free-tier VPS, then a paid VPS, with EUR 0 first.</p>
+        <p><strong>RDP on 3389.</strong> The lab includes it as a trap on purpose. Exposed RDP is one of the most attacked services on the internet, so it belongs behind a VPN, never on a public interface.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you read and point, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Turning a firewall on before allowing SSH.</strong> This is the lockout. Fix: use the provider's web console or serial console to allow <code>22/tcp</code>, then enable. Undo: on a home machine you can reach the keyboard, so it is annoying; on a remote server it can mean a rebuild.</li>
+          <li><strong>Typing the lab commands on a real computer to "see what happens".</strong> Fix: read them here, and only run them with a parent on a machine you are allowed to change. Undo: <code>sudo ufw disable</code> exists, but only if you still have a way in.</li>
+          <li><strong>Opening a giant range "to be safe".</strong> A rule like <code>40000:40100/tcp</code> is already 101 doors; <code>1:65535</code> is the welcome mat with a smile. Fix: name only the ports the service actually listens on.</li>
+          <li><strong>Choosing plain FTP because an old guide said so.</strong> Fix: use SFTP on <code>22/tcp</code> and close the FTP doors. Undo: changing an FTP client to SFTP is a settings change, not a rebuild.</li>
+          <li><strong>Copying commands from a random video.</strong> Fix: check the command against the tool's official documentation, and read each line out loud before a parent runs it. A copied <code>ufw allow</code> can open a door you never meant to open.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/firewall/' | relative_url }}">Firewall</a></li>
+          <li><a href="{{ '/appendix/firewall-rule/' | relative_url }}">Firewall rule</a></li>
+          <li><a href="{{ '/appendix/cloud-firewall/' | relative_url }}">Cloud firewall</a></li>
+          <li><a href="{{ '/appendix/wireguard/' | relative_url }}">WireGuard</a></li>
+          <li><a href="{{ '/appendix/port/' | relative_url }}">Port</a></li>
+          <li><a href="{{ '/appendix/tcp/' | relative_url }}">TCP</a></li>
+          <li><a href="{{ '/appendix/udp/' | relative_url }}">UDP</a></li>
+          <li><a href="{{ '/appendix/ssh/' | relative_url }}">SSH</a></li>
+          <li><a href="{{ '/lessons/a2-06-guest-list/' | relative_url }}">Lesson 2.6: The Door With a Guest List</a></li>
+          <li><a href="{{ '/side-quests/' | relative_url }}">All side quests</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p class="button-row">
+    <a class="button button-quiet" href="{{ '/lessons/a2-06-guest-list/' | relative_url }}">← Back to Lesson 2.6</a>
+    <a class="button" href="{{ '/lessons/a2-07-wifi-password/' | relative_url }}">Next lesson (2.7): A New Doorbell Password →</a>
+  </p>
+</article>
+<script src="{{ '/assets/js/rulebook.js' | relative_url }}"></script>

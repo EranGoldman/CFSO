@@ -1,0 +1,15 @@
+{% comment %}
+  One switch for the whole site. Kid view hides every block marked as parent
+  content: .drawer-parent, .box-parent, .mission-row-parent, and
+  [data-audience="parent"]. The choice is saved in this browser only.
+  No account, no cookie, no server call. _layouts/default.html sets the
+  attribute before the first paint so parent boxes never flash.
+{% endcomment %}
+<div class="view-switch-wrap" data-view-switch>
+  <div class="view-switch" role="group" aria-label="Who is using the site?">
+    <span class="view-switch-label">Who's reading?</span>
+    <button type="button" class="view-switch-btn" data-view-set="kid" aria-pressed="true">I'm a kid</button>
+    <button type="button" class="view-switch-btn" data-view-set="parent" aria-pressed="false">I'm a parent</button>
+  </div>
+  <p class="view-switch-note" data-view-note aria-live="polite">Kid view: parent boxes are hidden.</p>
+</div>

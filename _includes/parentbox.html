@@ -4,7 +4,7 @@
 {{ include.text | markdownify | strip }}
 </div>
 {%- else -%}
-<aside class="box box-parent">
+<aside class="box box-parent" data-audience="parent">
 <h2 class="tilt"><span aria-hidden="true">🛟</span> Parent Box</h2>
 {{ include.text | markdownify }}
 </aside>

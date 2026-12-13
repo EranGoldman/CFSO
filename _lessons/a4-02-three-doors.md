@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Write the chosen door and one limit a parent read on the official page today. Create no account."
 order: 402

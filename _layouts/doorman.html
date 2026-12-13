@@ -1,0 +1,257 @@
+---
+layout: default
+---
+<article
+  class="passport"
+  id="cfso-doorman"
+  data-lesson="{% if page.slug %}{{ page.slug }}{% else %}{{ page.name | remove: '.md' }}{% endif %}"
+  data-mascot="{{ '/assets/img/mascot.svg' | relative_url }}">
+
+  <header>
+    <p class="lesson-kicker">Arc {{ page.arc }} · Lesson {{ page.number }} · The Home Street</p>
+    <h1 class="tilt">Lesson {{ page.number }}: {{ page.title }}</h1>
+    <p class="lesson-subtitle">{{ page.subtitle | escape }}</p>
+    <ul class="pill-row" id="time-and-cost">
+      <li><span aria-hidden="true">⏱ </span>{{ page.time | escape }}</li>
+      <li><span aria-hidden="true">🆓 </span>Free</li>
+      <li><span aria-hidden="true">🏷️ </span>Layers 2–4 &amp; 7</li>
+      <li><span aria-hidden="true">🏘️ </span>Arc {{ page.arc }} · Lesson {{ page.number }}</li>
+    </ul>
+    <div
+      class="progress"
+      id="mission-progress"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="4"
+      aria-valuenow="0"
+      aria-valuetext="0 of 4 checks. 0 / 20 XP.">
+      <span class="progress-fill" id="mission-progress-fill" style="width: 0%"></span>
+    </div>
+    <p id="mission-progress-label" aria-live="polite">0 of 4 checks. 0 / 20 XP.</p>
+    {% include mascot.html text="The doorman hands out numbers. A fake doorman hands out traps. Today we meet both, and we touch nothing." %}
+    {% capture goal_html %}
+    <p>Read how your gadget got its house number, spot its <strong>IP</strong> and its <strong>MAC nameplate</strong>, and explain how a fake neighbor would try to cut in. At the end, <strong>you did not type a new IP</strong>.</p>
+    {% endcapture %}
+    {% capture analogy_html %}
+    <p>DHCP is the doorman who hands each device a house number for a while. NAT is the post office rewriting the return address so replies from the wider internet find your house. ARP is the shout down the street that matches a house number to a nameplate.</p>
+    {% endcapture %}
+    {% include goal-card.html %}
+    <p class="before-line" id="before-you-start"><strong>Before you start.</strong> Your Street and Apartment Doors are done, and the street sketch is on the table. A parent holds the device. You will read two settings screens and write on paper. You will not log in to the router, not type an IP, and not flip anything to Manual. Paper and a pencil are enough, and nothing gets bought. Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
+  </header>
+
+  <section id="layer-bar">
+    <h2 class="tilt"><span aria-hidden="true">🏙️ </span>Your Arc 2 layer bar</h2>
+    <p>Floor 2 wears the nameplates, Floor 3 carries the addresses, and Floors 4 and 7 run the doorman. That is four floors doing one quiet job before you even see a web page.</p>
+    {% include arc2-strip.html active="1,2,3,4,7,8" primary="2" secondary="3,4,7" protocols="L2=MAC address, ARP; L3=IP (IPv4), NAT; L4=UDP 67, 68; L7=DHCP" pills="DHCP|Ports 67/68 · the doorman; NAT|Rewrites the return address; ARP|House number to nameplate; MAC address|Factory nameplate; HTTPS (443)|The locked envelope shield" banner="🏗️ Today connects Floor 2 (Data Link), Floor 3 (Network), and Floor 4/7 (DHCP) — see who hands out house numbers on your street, and how we stop fake neighbors!" caption="Floor 2 finds the next door by nameplate. Floor 3 knows the address. Floors 4 and 7 are where DHCP does its lending." %}
+  </section>
+
+  <section id="helpers">
+    <h2 class="tilt"><span aria-hidden="true">🏷️ </span>Meet the three street helpers</h2>
+    <p>Three helpers work your street every day and you never see them. Two of them are careful. The third is friendly and a little too trusting — and that is exactly why it needs a shield.</p>
+
+    <div class="helper-grid">
+      <article class="helper-card helper-dhcp">
+        <p class="helper-kicker">The Doorman · Ports 67/68</p>
+        <h3><span aria-hidden="true">🏷️ </span>DHCP</h3>
+        <p>Your phone joins the Wi-Fi with no address at all, so it shouts "Need a house number!" The doorman leases it a temporary <strong>IP</strong>, the router's exit address (the gate), and the <strong>DNS</strong> phonebook. The lease runs out, so the number can change.</p>
+      </article>
+
+      <article class="helper-card helper-nat">
+        <p class="helper-kicker">The Post Office · Layer 3</p>
+        <h3><span aria-hidden="true">📮 </span>NAT</h3>
+        <p>When mail leaves the house, NAT swaps your private return address for the family's one <strong>public IP</strong>. Replies come back to that public address, and NAT remembers which gadget inside sent the letter.</p>
+      </article>
+
+      <article class="helper-card helper-arp">
+        <p class="helper-kicker">The Street Shout · Layer 2 ↔ 3</p>
+        <h3><span aria-hidden="true">📢 </span>ARP</h3>
+        <p>Every gadget has a factory <strong>MAC nameplate</strong>. When your laptop needs the router at <code>192.168.1.1</code>, ARP shouts down the street: "Who has <code>.1</code>? What's your nameplate?" The router shouts its nameplate back.</p>
+      </article>
+    </div>
+
+    <p class="helpers-note"><span aria-hidden="true">🧠 </span>One sentence to keep: <strong>DHCP hands out the number, NAT swaps the envelope, ARP finds the nameplate.</strong></p>
+  </section>
+
+  <section id="fake-neighbors">
+    <h2 class="tilt"><span aria-hidden="true">🎭 </span>Watch out for fake neighbors!</h2>
+    <p>Two tricks show up on real home and café Wi-Fi. Both need one thing first: the trickster must already be standing on <strong>your</strong> street, on the same Wi-Fi or the same cable. That is the good news, and it is your first shield.</p>
+
+    <div class="fake-tabs" role="tablist" aria-label="Pick a fake neighbor trick">
+      <button type="button" class="fake-tab" role="tab" id="tab-dhcp" aria-controls="panel-dhcp" aria-selected="true" data-tab="dhcp">
+        <span aria-hidden="true">🎭 </span>Fake Doorman
+      </button>
+      <button type="button" class="fake-tab" role="tab" id="tab-arp" aria-controls="panel-arp" aria-selected="false" tabindex="-1" data-tab="arp">
+        <span aria-hidden="true">🧪 </span>Lying Neighbor
+      </button>
+    </div>
+
+    <div class="fake-panel" id="panel-dhcp" role="tabpanel" aria-labelledby="tab-dhcp">
+      <p class="fake-title">DHCP Spoofing: <span>the fake doorman</span></p>
+      <p>A sneaky gadget on the <em>same</em> street answers a new device's "Need a house number!" shout <strong>faster</strong> than the real router. It hands over fake exit directions, so traffic detours through the trickster's box — or points the gadget at a fake phonebook, so a familiar name leads somewhere wrong.</p>
+
+      <ol class="flow" aria-label="How a fake doorman works">
+        <li class="flow-step flow-good"><span class="flow-emoji" aria-hidden="true">📱</span><span class="flow-text"><strong>New phone</strong> shouts "Need IP!"</span></li>
+        <li class="flow-step flow-bad"><span class="flow-emoji" aria-hidden="true">😈</span><span class="flow-text"><strong>Fake doorman</strong> yells first</span></li>
+        <li class="flow-step flow-bad"><span class="flow-emoji" aria-hidden="true">🚦</span><span class="flow-text">Traffic sent the <strong>wrong way</strong></span></li>
+      </ol>
+
+      <div class="shields">
+        <p class="shields-title"><span aria-hidden="true">🛡️ </span>How CFSOs stop it</p>
+        <ul>
+          <li><strong>Keep strangers off the home Wi-Fi.</strong> A strong passphrase is the front gate, and nobody gets handed it because they asked nicely.</li>
+          <li><strong>Never plug an unknown gadget into the router or a wall jack.</strong> A strange plug-in box can be a fake doorman wearing a friendly face.</li>
+          <li><strong>Put visitors on Guest Wi-Fi.</strong> Guests get a separate street, so their gadgets cannot answer your family's shouts.</li>
+          <li><strong>Respect HTTPS padlock warnings.</strong> A detour plus a fake phonebook usually shows up as a warning. Close the tab instead of clicking through.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fake-panel" id="panel-arp" role="tabpanel" aria-labelledby="tab-arp" hidden>
+      <p class="fake-title">ARP Poisoning: <span>the lying neighbor</span></p>
+      <p>ARP is polite. It trusts whoever shouts back first and never asks for ID. So a sneaky device on the <em>same</em> local network yells two lies at once: "Hey laptop, I'm the router!" and "Hey router, I'm the laptop!" Now your messages take a detour through the sneaky neighbor. Grown-ups call that a <strong>Man-in-the-Middle</strong>.</p>
+
+      <ol class="flow flow-detour" aria-label="How ARP poisoning works">
+        <li class="flow-step flow-good"><span class="flow-emoji" aria-hidden="true">💻</span><span class="flow-text"><strong>Your laptop</strong></span></li>
+        <li class="flow-step flow-bad"><span class="flow-emoji" aria-hidden="true">😈</span><span class="flow-text"><strong>Lying neighbor</strong><br><span class="flow-small">"I'm the router!"</span></span></li>
+        <li class="flow-step flow-good"><span class="flow-emoji" aria-hidden="true">📡</span><span class="flow-text"><strong>Real router</strong></span></li>
+      </ol>
+      <p class="flow-caption"><span aria-hidden="true">↩️ </span>Your letter was meant to go straight to the router. Now it stops at the neighbor first, and comes back pretending nothing happened.</p>
+
+      <div class="shields">
+        <p class="shields-title"><span aria-hidden="true">🛡️ </span>How CFSOs stop it</p>
+        <ol class="shield-list">
+          <li><strong>Locked street, at home.</strong> A strong Wi-Fi passphrase plus Guest Wi-Fi isolation keeps untrusted gadgets off your street, so nobody is close enough to lie to you.</li>
+          <li><strong>Locked envelopes everywhere.</strong> Even on café or airport Wi-Fi, <strong>HTTPS on Port 443</strong> keeps intercepted data unreadable. Never click past a red certificate warning: that warning exists because the envelope is not sealed.</li>
+          <li><strong>Armored tunnel, coming in Arc 3.</strong> A <strong>WireGuard VPN</strong> wraps all your traffic before it leaves the laptop, so a detour through a lying neighbor sees only scrambled noise.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="fake-takeaway"><span aria-hidden="true">✅ </span><strong>The takeaway:</strong> a fake neighbor cannot reach you from the other side of the internet. They have to be on your street. Guard the street, and both tricks lose their stage.</p>
+  </section>
+
+  <section id="steps">
+    <h2 class="tilt"><span aria-hidden="true">🧰 </span>Four steps: look, spot, connect, stop</h2>
+    <p>This is a look-only lesson. A parent holds the device, and you read what is already on the screen.</p>
+
+    <p class="step-count" id="step-count" aria-live="polite">0 of 4 steps done.</p>
+
+    <div class="step-list">
+      <article class="step-card" data-step="auto">
+        <p class="step-num" aria-hidden="true">1</p>
+        <h3><span aria-hidden="true">👀 </span>Check that Automatic is on</h3>
+        <p>With a parent, open the Wi-Fi details page from Lesson 2.2. Look for the line that says <strong>Automatic</strong>, <strong>Using DHCP</strong>, or <strong>Configure: Using DHCP</strong>. That line means the doorman is doing the work.</p>
+        <p class="device-note"><span aria-hidden="true">✋ </span>Read it, then leave it. Do <strong>not</strong> switch to Manual. Manual means you type the number yourself, and a wrong digit takes the device off the street.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="ids">
+        <p class="step-num" aria-hidden="true">2</p>
+        <h3><span aria-hidden="true">🔍 </span>Spot both IDs</h3>
+        <p>Find two numbers on the same screen. The <strong>IP address</strong> is the Layer 3 house number, something like <code>192.168.1.25</code>. The <strong>Wi-Fi address</strong> or <strong>MAC address</strong> is the Layer 2 nameplate, and it looks like <code>A1:B2:C3:D4:E5:F6</code>.</p>
+        <p class="device-note"><span aria-hidden="true">🏷️ </span>Two labels, two jobs. The IP can change when the lease ends. The MAC nameplate is burned into the chip, so it stays put.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="connect">
+        <p class="step-num" aria-hidden="true">3</p>
+        <h3><span aria-hidden="true">🚪 </span>Connect it to Lesson 2.4</h3>
+        <p>The doorman works through <strong>UDP Ports 67 and 68</strong>: the server listens on 67 and the brand-new device answers on 68. When mail leaves the house, <strong>NAT</strong> translates the private IP at the router gate.</p>
+        <p class="device-note"><span aria-hidden="true">🔗 </span>Same street, same doors. A house number is not magic. It arrived through a door you can name.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+
+      <article class="step-card" data-step="stop">
+        <p class="step-num" aria-hidden="true">4</p>
+        <h3><span aria-hidden="true">🛑 </span>Safety stop check</h3>
+        <p>Say it out loud with your parent: I typed no IP numbers, I edited no IP numbers, and every device is still on Automatic. Then add the family rule: unknown gear stays off our home street, and a red padlock warning is never clicked through.</p>
+        <p class="device-note device-note-warn"><span aria-hidden="true">🚨 </span>Both fake-neighbor tricks need a stranger on your street. A closed door and a guest street are cheaper than any repair.</p>
+        <button type="button" class="button step-done" aria-pressed="false">Step done</button>
+      </article>
+    </div>
+
+    <p id="steps-done-note" class="steps-done-note" hidden>Four steps done. Now tick "Finished the Mission" in your checklist.</p>
+    <noscript>
+      <p>Confirm the device is set to Automatic or Using DHCP, find the IP address and the MAC address on the same screen, note that DHCP uses UDP ports 67 and 68 while NAT translates at the router, and confirm that no IP number was typed or edited.</p>
+    </noscript>
+  </section>
+
+  <section id="quick-check">
+    <h2 class="tilt"><span aria-hidden="true">✅ </span>Quick check</h2>
+    <p>Three questions. Pass all three and this lesson's Cadet check unlocks.</p>
+    <div id="quiz-app">
+      <p id="quiz-count"></p>
+      <p id="quiz-prompt" class="quiz-prompt"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <p><button type="button" class="button" id="quiz-next" hidden>Next question</button></p>
+    </div>
+    <div id="quiz-passed" hidden>
+      <p class="sticker">Cadet check unlocked</p>
+      <p>You passed. The doorman lends the number, NAT swaps the envelope, and ARP trusts a shout — which is exactly why we guard the street.</p>
+    </div>
+    <noscript>
+      <p>DHCP hands a new device a temporary IP, the router gate, and the DNS phonebook. Both DHCP spoofing and ARP poisoning need the trickster to be on the same local network. HTTPS on port 443 and a VPN protect your logins when the Wi-Fi is not yours.</p>
+    </noscript>
+  </section>
+
+  <section id="finish" class="finish-card">
+    <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
+    <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
+    <div id="badge-win" hidden>
+      {% include badge.html rank=page.rank %}
+      <p class="sticker">Cadet check done</p>
+      <p>Your rank is still Cadet. You can now say where a house number comes from, and why a fake neighbor needs your street first.</p>
+    </div>
+    <p>{{ page.mission | escape }}</p>
+  </section>
+
+  {% include progress.html %}
+
+  <section id="parent-extra">
+    <h2 class="tilt">More help</h2>
+    <div class="drawer-grid">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
+        <summary>Parent tip</summary>
+        <p><strong>What these two attacks really are.</strong> DHCP spoofing and ARP poisoning are classic <strong>Layer 2</strong> local-network <strong>Man-in-the-Middle</strong> attacks, and they sit squarely in the network-security domain of CISSP (Domain 4) as well as CompTIA Security+. Neither one works from the far side of the internet: the attacker has to be on the same broadcast domain, meaning the same Wi-Fi or the same switch.</p>
+        <p><strong>DHCP in one line.</strong> The client sends DISCOVER from 0.0.0.0 to 255.255.255.255 on UDP 68, a server OFFERs on UDP 67, the client REQUESTs, and the server ACKs. The lease carries an address, a default gateway, and DNS servers. There is no authentication in the original protocol, so a rogue server that answers first wins the race. That is the whole trick.</p>
+        <p><strong>ARP in one line.</strong> ARP is not TCP or UDP at all. It is EtherType 0x0806 and it is stateless and unauthenticated: an ARP reply can arrive without any request, and the device will happily believe it. Poisoning both directions turns the attacker into a relay, which is why the standard name is Man-in-the-Middle rather than "man in the way".</p>
+        <p><strong>Home defenses, in order of value.</strong> Strong WPA2 or WPA3 with a long passphrase; <strong>client isolation</strong> (often labelled AP isolation or Guest Network isolation) so visitors and IoT gadgets cannot talk to each other or to your laptop; no untrusted Ethernet drops; HTTPS everywhere; and a VPN on untrusted public Wi-Fi. On a home router, also check that only one device is acting as DHCP server: a second router plugged LAN-to-LAN with DHCP still on is the accidental home version of the fake doorman.</p>
+        <p><strong>What a business adds.</strong> On managed switches, network engineers enable <strong>DHCP Snooping</strong> (only trusted uplink ports may send DHCP offers) and <strong>Dynamic ARP Inspection</strong>, which checks ARP packets against the snooping table and drops the liars at the port. If your child later meets these words in a certification book, they have already seen the idea here.</p>
+        <p><strong>What HTTPS does and does not do.</strong> If ARP is poisoned but the site uses HTTPS, the attacker sees encrypted bytes and a certificate they cannot forge. The browser warning is the tell. HTTPS does not hide which site you visited, and it does not protect a plain HTTP page, so the padlock still matters.</p>
+        <p>{% include term.html t="co-pilot" %} rule: you hold the device and read the screen, and a parent types secrets, approves any card, and keeps the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with a parent.</p>
+      </details>
+      <details class="drawer drawer-warn">
+        <summary>What could go wrong</summary>
+        <ol>
+          <li><strong>Switching a device from DHCP to Manual by mistake.</strong> Fix: set it straight back to Automatic or Using DHCP, then reconnect to the Wi-Fi. Undo: the doorman hands the same kind of number again, and nothing else on the street changes. A device on Manual with a duplicated address can knock a second device offline, which is why this lesson never asks for a typed number.</li>
+          <li><strong>Plugging a second home router's LAN port into the main router without turning off its DHCP.</strong> Fix: unplug the cable, then either run the second box as an access point with DHCP off, or use its WAN port. Undo: devices slowly drift to the wrong doorman and the Wi-Fi looks broken for no visible reason. This is the accidental "fake doorman" at home, and it is far more common than an attacker.</li>
+          <li><strong>Clicking "Proceed anyway" on a red certificate warning.</strong> Fix: close the tab and reconnect to the correct network, or wait until you are home. Undo: assume anything typed after that click may have been seen by someone on the same Wi-Fi, so change that password from a trusted network. On a café or hotel network that warning can be an active interception attempt, not a broken website.</li>
+        </ol>
+      </details>
+      <details class="drawer">
+        <summary>Learn more</summary>
+        <p>The book icon opens a short definition. Wikipedia is written for grown-ups, so ask a parent if it gets hard.</p>
+        <ul>
+          <li><a href="{{ '/appendix/dhcp/' | relative_url }}">DHCP</a></li>
+          <li><a href="{{ '/appendix/nat/' | relative_url }}">NAT</a></li>
+          <li><a href="{{ '/appendix/arp/' | relative_url }}">ARP</a></li>
+          <li><a href="{{ '/appendix/mac-address/' | relative_url }}">MAC address</a></li>
+          <li><a href="{{ '/appendix/ip-address/' | relative_url }}">IP address</a></li>
+          <li><a href="{{ '/appendix/https/' | relative_url }}">HTTPS</a></li>
+          <li><a href="{{ '/appendix/vpn/' | relative_url }}">VPN</a></li>
+          <li><a href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">Lesson 2.4: Apartment Doors</a></li>
+          <li><a href="{{ '/arc-2-help/' | relative_url }}">Arc 2 help page</a></li>
+          <li><a href="{{ '/parents/' | relative_url }}">Parent guide</a></li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <p class="button-row">
+    <a class="button button-quiet" href="{{ '/lessons/a2-04-apartment-doors/' | relative_url }}">← Back to Lesson 2.4</a>
+    <a class="button" href="{{ '/lessons/a2-06-guest-list/' | relative_url }}">Next lesson: The Door With a Guest List →</a>
+  </p>
+</article>
+<script src="{{ '/assets/js/arc2-core.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/doorman.js' | relative_url }}"></script>

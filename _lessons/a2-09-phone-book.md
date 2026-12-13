@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Cadet"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 10
 mission: "Open example.com with a parent and say that a name became a connection. Do not change the house DNS."
 order: 209

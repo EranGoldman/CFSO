@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Sign a family rule sheet: no family logs go to a third-party model unless a parent redacts them first. The default is a local model or paper."
 order: 602

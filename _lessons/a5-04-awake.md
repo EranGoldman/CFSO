@@ -10,8 +10,8 @@ part: "1 of 2"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Add one check for the Pi-hole host. See it go green. No public status page."
 order: 504

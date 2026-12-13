@@ -8,8 +8,8 @@ arc: 0
 number: 3
 part: "2 of 2"
 rank: "Officer"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Boot the USB from the boot menu and reach a Linux login on the old computer, or stop at a Secure Boot message with the original system still booting."
 order: 903

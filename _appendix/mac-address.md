@@ -7,4 +7,6 @@ wikipedia: "https://en.wikipedia.org/wiki/MAC_address"
 used_in:
   - label: "Welcome to Internet City"
     path: "/lessons/a2-01-post-office/"
+  - label: "The Doorman's List"
+    path: "/lessons/a2-05-doorman/"
 ---

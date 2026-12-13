@@ -10,8 +10,8 @@ part: "3 of 3"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "A parent reads the firewall page with you and you both point at DNS is not allowed from the internet. Update the sanitized Git template. Do not scan anybody else's machine."
 order: 410

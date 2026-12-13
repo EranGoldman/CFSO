@@ -137,7 +137,7 @@
   background: #ffe066;
   border: 3px solid #1b263b;
   border-radius: 999px;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 800;
   text-align: center;
@@ -191,7 +191,7 @@
   background: #fff1f6;
   border: 3px dashed #1b263b;
   border-radius: 16px;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.1rem;
   font-weight: 800;
   line-height: 1.45;
@@ -242,7 +242,7 @@
 
 .sheet-title {
   margin: 0;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.2;
@@ -321,14 +321,14 @@
 
 .rule-box-label {
   margin: 0 0 0.35rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 800;
 }
 
 .rule-line {
   margin: 0;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 0.95rem;
   line-height: 2;
   overflow-wrap: anywhere;
@@ -343,7 +343,7 @@
 
 .log-table caption {
   padding: 0 0 0.3rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1rem;
   font-weight: 800;
   text-align: left;
@@ -359,7 +359,7 @@
 
 .log-table th {
   background: #ffe066;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 800;
 }

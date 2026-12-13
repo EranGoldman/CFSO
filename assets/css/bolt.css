@@ -15,7 +15,7 @@
 
 .compare-card h3 {
   margin: 0.15rem 0 0.3rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.15rem;
 }
 
@@ -65,7 +65,7 @@
 
 .app-row h3 {
   margin: 0 0 0.35rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.15rem;
 }
 

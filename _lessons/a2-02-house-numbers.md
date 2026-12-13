@@ -12,7 +12,7 @@ rank: "Cadet"
 access: paid
 track: main
 time: "10 min"
-cost: "0 EUR"
+cost: "EUR 0"
 points: 10
 mission: "Read your device's private IP and the router's gateway on screen, write the router number on paper for the family folder, and keep the public IP off chats and screenshots."
 order: 202

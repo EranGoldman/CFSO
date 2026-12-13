@@ -12,7 +12,7 @@ rank: "Cadet"
 access: paid
 track: main
 time: "10 min"
-cost: "0 EUR"
+cost: "EUR 0"
 points: 10
 mission: "Write the four core doors (443 HTTPS, 80 HTTP, 53 DNS, 22 SSH) on paper, and confirm that no router rule was opened or changed."
 order: 204

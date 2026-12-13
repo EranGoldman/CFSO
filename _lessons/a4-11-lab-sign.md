@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Put a dated note in the envelope: AWS is a lab, not the home of the family DNS. If a parent already opened AWS, add a calendar date to delete the lab."
 order: 411

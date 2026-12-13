@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Write three sentences a family alert is allowed to cause: ignore, check with a parent, act with a parent. No software yet."
 order: 501

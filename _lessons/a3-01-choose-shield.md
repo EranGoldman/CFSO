@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "Write the chosen machine, its RAM, disk space, and whether it is 64-bit, on paper. Stop if the only copy of family photos lives on that machine."
 order: 301

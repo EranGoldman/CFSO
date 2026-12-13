@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "With everyone at home told, find one known device in the DNS log and explain one line. The sample line in the lesson uses a fake name."
 order: 506

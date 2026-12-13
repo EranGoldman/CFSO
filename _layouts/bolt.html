@@ -136,7 +136,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p>{% include term.html t="co-pilot" %} rule: you install the app, you scan the code, and you keep the paper. The authenticator app stays separate from the password manager. If one pocket is lost, the other lock still holds. That is defense in depth.</p>
         <p>2FAS needs no account. Ente Auth can stay on one phone with no account, or sync if you choose an account and keep its recovery key. Aegis is Android only. Its vault password is also the export password.</p>
@@ -173,7 +173,7 @@ layout: default
     </noscript>
   </section>
 
-  <section id="finish">
+  <section id="finish" class="finish-card">
     <p class="button-row">
       <a class="button" href="{{ '/lessons/a1-05-second-lock/' | relative_url }}">Back to The Second Lock</a>
       <a class="button" href="{{ '/lessons/a1-06-passkeys/' | relative_url }}">Next lesson: Tap Instead of Type</a>

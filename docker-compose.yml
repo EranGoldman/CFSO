@@ -113,6 +113,28 @@ services:
     entrypoint: ["/usr/local/bin/daily.sh"]
     restart: unless-stopped
 
+  # One-shot purge of unverified parent accounts older than 48 hours.
+  # Host cron: deploy/cron/cfso-cleanup (04:17 daily).
+  cleanup:
+    profiles: ["cleanup"]
+    build: ./app
+    image: cfso-app
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./data:/data
+      # Same sealed-secret mount as the app, so Settings.from_env can boot.
+      - ${CFSO_KEYS_DIR:-/opt/cfso.online-keys}:/run/secrets:ro
+    networks:
+      - cfso_internal
+    entrypoint: ["python", "-m", "cfso.cleanup"]
+
   # Build only. Not started by docker compose up.
   # docker compose --profile build run --rm jekyll-build
   jekyll-build:

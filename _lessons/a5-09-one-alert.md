@@ -10,8 +10,8 @@ part: "3 of 3"
 rank: "Chief"
 access: paid
 track: main
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 20
 mission: "Read one alert aloud and put it in Ignore, Check, or Act. Take no blocking action. If you have no second machine, label the sample in this lesson."
 order: 509

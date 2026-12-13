@@ -82,7 +82,7 @@ jobs:
               if needle not in text:
                   sys.exit("missing project path " + needle)
           deploy = Path(".github/workflows/deploy.yml").read_text()
-          for name in ("cert.md", "about.md", "index.md", "404.html"):
+          for name in ("cert.md", "about.md", "index.md", "404.html", "fonts"):
               if ("            " + name + " \\") not in deploy:
                   sys.exit("deploy copy list is missing " + name)
           PY
@@ -329,6 +329,7 @@ jobs:
             scripts \
             docs \
             assets \
+            fonts \
             appendix \
             roadmap \
             side-quests \

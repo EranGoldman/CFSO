@@ -154,7 +154,7 @@ layout: default
   <section id="parent-extra">
     <h2 class="tilt">More help</h2>
     <div class="drawer-grid">
-      <details class="drawer drawer-parent drawer-wide">
+      <details class="drawer drawer-parent drawer-wide" data-audience="parent">
         <summary>Parent tip</summary>
         <p>You approve the device that holds the passkey. You stay able to log in another way. {% include term.html t="co-pilot" %} rule: your child reads and points, and you type secrets, approve any card, and keep the only full set of admin keys. The {% include term.html t="break-glass envelope" %} stays on paper with you.</p>
         <p>Pick one passkey provider. Bitwarden says to turn passkeys off in the browser add-on if the desktop app is already the provider, so the prompts do not collide.</p>
@@ -179,7 +179,7 @@ layout: default
     </div>
   </section>
 
-  <section id="rank">
+  <section id="finish" class="finish-card">
     <h2 class="tilt"><span aria-hidden="true">🏅 </span>Rank badge</h2>
     <p id="badge-lock" class="sticker sticker-locked">Cadet check is locked. Pass the quick check.</p>
     <div id="badge-win" hidden>

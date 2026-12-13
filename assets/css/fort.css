@@ -68,7 +68,7 @@
   padding: 0.05rem 0.3rem;
   border-radius: 6px;
   background: #eef5ff;
-  font-family: "Segoe UI", Verdana, sans-serif;
+  font-family: var(--font);
 }
 
 .print-only {

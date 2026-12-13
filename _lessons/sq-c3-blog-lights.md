@@ -8,8 +8,8 @@ arc: 0
 number: 6
 part: "3 of 3"
 rank: "Officer"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 15
 mission: "A parent turns on GitHub Pages and you open the public URL. Search the repo for the word key and for a documentation address before you celebrate."
 order: 906

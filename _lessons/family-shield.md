@@ -10,8 +10,8 @@ part: "1 of 1"
 rank: "Officer"
 access: paid
 track: main
-time: "45 minutes"
-cost: "Starts at 0 EUR if you use an old computer. A new board or a server can cost money. See the four cards in the steps."
+time: "45 min"
+cost: "Starts at EUR 0 if you use an old computer. A new board or a server can cost money. See the four cards in the steps."
 last_checked: "2026-12-09"
 published: false
 ---

@@ -8,8 +8,8 @@ arc: 0
 number: 1
 part: "1 of 1"
 rank: "Cadet"
-time: "30 minutes"
-cost: "0 EUR"
+time: "30 min"
+cost: "EUR 0"
 points: 10
 mission: "Write RAM, free disk space, and 32-bit or 64-bit on paper. Do not post the numbers."
 order: 901

@@ -29,13 +29,13 @@
   border: 3px solid #1b263b;
   border-radius: 50%;
   background: #ffe066;
-  font-family: Verdana, "Segoe UI", sans-serif;
+  font-family: var(--font);
   font-weight: 800;
 }
 
 .step-card h3 {
   margin: 0 0 0.35rem;
-  font-family: Verdana, "Segoe UI", "Nunito", "Lexend", sans-serif;
+  font-family: var(--font);
   font-size: 1.2rem;
 }
 
@@ -89,7 +89,7 @@
   border: 3px solid #1b263b;
   border-radius: 999px;
   background: #ffe066;
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-weight: 700;
 }
 
@@ -100,7 +100,7 @@
   border: 3px solid #1b263b;
   border-radius: 999px;
   background: #ffe066;
-  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  font-family: var(--font);
   font-weight: 700;
 }
 
