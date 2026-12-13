@@ -33,6 +33,14 @@ description: "CFSO is a family security blog for kids 12 and up, with a parent a
   <li class="card sticker">No accounts, no trackers, and no fonts loaded from another site.</li>
   <li class="card sticker">This is a public page. Do not type a password, a card, or your address into it.</li>
   {% endif %}
+  <li class="card sticker"><strong>Built on the CISSP syllabus.</strong> The course follows the CISSP syllabus from <a href="https://www.isc2.org/certifications/cissp" rel="noopener">ISC2</a>, shrunk to kid size. That link leaves this site. The certificate you earn here is from Aumint Academy, not from ISC2.</li>
+  <li class="card sticker card-wide">
+    <strong>Built by Eran Goldman-Malka.</strong> 30 years of cyber security experience, a volunteer teacher for more than 20 years, and CISSP certified.
+    <a class="card-photo-link" href="{{ '/assets/img/cissp-record.png' | relative_url }}">
+      <img class="card-photo" src="{{ '/assets/img/cissp-record.png' | relative_url }}" width="682" height="622" loading="lazy" alt="Eran Goldman-Malka's ISC2 record for the CISSP certificate, active from September 2023 to September 2029.">
+      <span class="card-photo-note">Tap the picture to see it full size.</span>
+    </a>
+  </li>
 </ul>
 
 <h2 class="tilt">The real certificate</h2>

@@ -3,7 +3,7 @@ layout: default
 ---
 {% comment %}
   The shared lesson shell, matched to the Arc 1 template:
-    header (kicker, title, time/cost/rank pills, part bar, mascot)
+    header (kicker, title, time/rank pills, mascot)
     mission goal card (goal + analogy)
     before you start
     steps
@@ -105,14 +105,10 @@ layout: default
     {% if page.subtitle %}<p class="lesson-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
     <ul class="pill-row" id="time-and-cost">
       <li><span aria-hidden="true">⏱ </span>{{ page.time | default: "Not set" | escape }}</li>
-      <li><span aria-hidden="true">💶 </span>{{ page.cost | default: "Not set" | escape }}</li>
       <li><span aria-hidden="true">🏅 </span>Rank: {{ page.rank | default: "Cadet" | escape }}</li>
     </ul>
     {% if page.last_checked %}
     <p class="fine-print">Last checked: <time datetime="{{ page.last_checked | escape }}">{{ page.last_checked | escape }}</time>.</p>
-    {% endif %}
-    {% if page.part %}
-    <p class="meta-line">Part {{ page.part }}</p>
     {% endif %}
     <div
       class="progress"

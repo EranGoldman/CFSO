@@ -11,10 +11,9 @@ permalink: /side-quests/
 <div class="card-grid">
   {% for lesson in quests %}
   <a class="card card-link sticker" href="{{ lesson.url }}">
-    <p class="meta-line">Side quest {{ lesson.number }} · {{ lesson.part }} · {{ lesson.time }}</p>
+    <p class="meta-line">Side quest {{ lesson.number }} · {{ lesson.time }}</p>
     <h3>{{ lesson.title }}</h3>
     <p>{{ lesson.summary }}</p>
-    <p class="cost-line">{{ lesson.cost }}</p>
     {% include badge.html rank=lesson.rank %}
   </a>
   {% endfor %}

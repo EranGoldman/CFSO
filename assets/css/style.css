@@ -494,6 +494,41 @@ ul.appendix-jump {
   background-image: linear-gradient(180deg, #fff 0%, #fff8ee 100%);
 }
 
+/* The proof-of-certificate picture on a main-page card. It opens full size
+   in the same tab, so a reader can read the record without any script.
+   The card takes two columns once the grid has two to give, which keeps the
+   screenshot readable. A one-column grid never sees this rule, so the
+   picture cannot force an extra column on a phone. */
+@media (min-width: 36rem) {
+  .card-wide {
+    grid-column: span 2;
+  }
+}
+
+.card-photo-link {
+  display: block;
+  max-width: 32rem;
+  margin-top: 0.75rem;
+  color: var(--ink);
+}
+
+.card-photo {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+}
+
+.card-photo-note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .lesson section {
   margin-top: 1.5rem;
 }
