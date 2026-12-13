@@ -217,6 +217,50 @@ main {
   text-align: right;
 }
 
+/* Session widgets in the static header: the Account link that replaces
+   Parent log in after /session answers, and the nickname picker a child
+   uses to say which nickname is playing right now. */
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.5rem 1rem;
+}
+
+.session-kid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.5rem;
+  background: #fff;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--cadet-bg);
+}
+
+.session-kid-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.session-kid-select {
+  max-width: 12rem;
+  padding: 0.3rem 0.5rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font);
+  font-size: 1rem;
+}
+
+.session-kid-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
 /* One rule hides every parent-only block. Scripts that count steps
    (progress.js) read the same attribute, so the meter stays honest. */
 html[data-view="kid"] .parent-only,
@@ -741,6 +785,10 @@ pre {
 
   .view-switch-wrap {
     align-items: flex-start;
+  }
+
+  .header-tools {
+    justify-content: flex-start;
   }
 
   .view-switch-note {

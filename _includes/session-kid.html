@@ -1,0 +1,12 @@
+{% comment %}
+  The nickname picker for a family that is signed in.
+  assets/js/session-nav.js fills this from /session and unhides it. It stays
+  hidden for logged-out readers, so a public page never shows an empty picker.
+  A child changes this to say which nickname is using the site right now.
+{% endcomment %}
+<div class="session-kid" data-session-kid hidden>
+  <label class="session-kid-label" for="student-switch">Playing as</label>
+  <select class="session-kid-select" id="student-switch" data-student-select>
+    <option value="">Pick a nickname</option>
+  </select>
+</div>

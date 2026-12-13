@@ -9,8 +9,30 @@
 {% if current_student %}
 <p>Selected nickname: <strong>{{ current_student.nickname }}</strong>.</p>
 {% else %}
-<p>No nickname is selected. <a href="/students">Add one</a>.</p>
+<p>No nickname is selected. Add one below, or open <a href="/students">Nicknames</a>.</p>
 {% endif %}
+<h2>Nicknames on this account</h2>
+<p>A child picks the nickname that is using the site right now.</p>
+{% if students %}
+<ul class="card-grid">
+  {% for student in students %}
+  <li class="card sticker">
+    <h2>{{ student.nickname }}</h2>
+    {% if current_student and current_student.id == student.id %}
+    <p class="meta-line">Selected</p>
+    {% endif %}
+    <form method="post" action="/students/select">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="student_id" value="{{ student.id }}">
+      <button class="button" type="submit">Use this nickname</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="box box-warning">This account has no nickname yet. A nickname is the name a child sees, never a surname or an email address.</p>
+{% endif %}
+<p><a href="/students">Add or edit nicknames</a></p>
 {% if unlocked %}
 <p class="box box-checkpoint">The course is open to every nickname on this account. Each nickname keeps its own path, so marks and scores stay separate.</p>
 {% else %}

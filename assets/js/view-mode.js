@@ -93,6 +93,15 @@
     get: current,
     set: function (view) {
       set(view, true);
+    },
+    /* Paint a view without saving it. session-nav.js uses this when a
+       parent is signed in and this browser has no saved choice yet. */
+    preview: function (view) {
+      if (!valid(view)) {
+        return;
+      }
+      paint(view);
+      announce(view);
     }
   };
 })();

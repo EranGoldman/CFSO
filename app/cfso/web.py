@@ -332,6 +332,12 @@ def verify_email():
 
 @bp.get("/login")
 def login_form():
+    # A parent who is already signed in never sees a second login form.
+    # The static pages link here even when the session is alive, so this
+    # redirect is what keeps "Parent log in" from looking like a logout.
+    parent = _parent()
+    if parent is not None:
+        return redirect(safe_next(request.args.get("next")))
     return render_template("login.html", error="", next_url=safe_next(request.args.get("next")))
 
 
@@ -386,6 +392,9 @@ def account():
     _settle_certificates(db, parent)
     unlocked = billing_mod.has_unlock(db, parent.id)
     credits = billing_mod.credit_summary(db, parent.id)
+    students = db.scalars(
+        select(Student).where(Student.parent_id == parent.id).order_by(Student.created_at)
+    ).all()
     certs = []
     if student is not None:
         certs = db.scalars(select(Certificate).where(Certificate.student_id == student.id)).all()
@@ -395,6 +404,7 @@ def account():
         unlocked=unlocked,
         credits=credits,
         certs=certs,
+        students=students,
         kind_labels=KIND_LABELS,
         payments_configured=settings.payments_configured,
         legal_ready=settings.legal_ready,
@@ -451,7 +461,39 @@ def students_select():
     if student is None or student.parent_id != parent.id:
         abort(404)
     session["student_id"] = student.id
+    # A paper drawn for the old nickname must not be answered for the new one.
+    session.pop("exam_ids", None)
+    if request.headers.get("X-CFSO-Request") == "select":
+        return jsonify({"ok": True, "student": student.nickname})
     return redirect("/account")
+
+
+@bp.get("/session")
+def session_state():
+    """Who is signed in, for the static pages.
+
+    The Jekyll pages cannot see the Flask session while they are built, so
+    assets/js/session-nav.js asks this route after load. It returns the
+    selected nickname and the nickname list, plus the form token the picker
+    needs. A logged-out visitor gets one small JSON object and nothing else.
+    """
+    parent = _parent()
+    if parent is None:
+        return jsonify({"logged_in": False})
+    student = _student(parent)
+    students = _db().scalars(
+        select(Student).where(Student.parent_id == parent.id).order_by(Student.created_at)
+    ).all()
+    return jsonify(
+        {
+            "logged_in": True,
+            "student": student.nickname if student else None,
+            "student_id": student.id if student else None,
+            "students": [{"id": row.id, "nickname": row.nickname} for row in students],
+            "csrf": ensure_csrf(),
+            "account_url": "/account",
+        }
+    )
 
 
 @bp.post("/students/name-flag")

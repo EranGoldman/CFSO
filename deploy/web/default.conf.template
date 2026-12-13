@@ -28,7 +28,7 @@ server {
         proxy_set_header Host $host;
     }
 
-    location ~ ^/(register|login|logout|verify-email|account|students|admin|checkout|webhooks|progress|exam|certs|privacy|terms|refunds|delete-account|export-data|healthz)(/|$) {
+    location ~ ^/(register|login|logout|verify-email|account|students|session|admin|checkout|webhooks|progress|exam|certs|privacy|terms|refunds|delete-account|export-data|healthz)(/|$) {
         set $app_upstream app:8000;
         proxy_pass http://$app_upstream;
         proxy_set_header Host $host;

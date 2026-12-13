@@ -145,7 +145,10 @@
         <img src="{{ '/assets/img/mascot.svg' | relative_url }}" alt="" width="72" height="72">
         <span class="brand-text">CFSO <small>Chief Family Security Officer</small></span>
       </a>
-      {% include view-toggle.html %}
+      <div class="header-tools">
+        {% if site.accounts_enabled %}{% include session-kid.html %}{% endif %}
+        {% include view-toggle.html %}
+      </div>
     </div>
     <nav aria-label="Main">
       <ul class="nav-list">
@@ -156,7 +159,8 @@
         <li class="parent-only"><a href="{{ '/parents/' | relative_url }}" {% if page.path == "parents.md" %}aria-current="page"{% endif %}>Parents</a></li>
         <li><a href="{{ '/about/' | relative_url }}" {% if page.path == "about.md" %}aria-current="page"{% endif %}>About</a></li>
         {% if site.accounts_enabled %}
-        <li class="parent-only"><a href="{{ '/login' | relative_url }}">Parent log in</a></li>
+        <li class="parent-only" data-session-login><a href="{{ '/login' | relative_url }}">Parent log in</a></li>
+        <li data-session-account hidden><a href="{{ '/account' | relative_url }}">Account<span data-session-student></span></a></li>
         {% endif %}
       </ul>
     </nav>
@@ -201,5 +205,6 @@
     </style>
   </noscript>
   <script src="{{ '/assets/js/view-mode.js' | relative_url }}"></script>
+  {% if site.accounts_enabled %}<script src="{{ '/assets/js/session-nav.js' | relative_url }}"></script>{% endif %}
 </body>
 </html>

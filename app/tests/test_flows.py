@@ -404,3 +404,85 @@ def test_logout_invalidates_session(client, app):
     token = csrf(client)
     client.post("/logout", data={"csrf_token": token})
     assert client.get("/account", follow_redirects=False).status_code == 302
+
+
+def test_login_page_sends_a_signed_in_parent_to_the_desk(client):
+    anonymous = client.get("/login")
+    assert anonymous.status_code == 200
+    assert b"Parent log in" in anonymous.data
+    register_and_login(client)
+    straight = client.get("/login", follow_redirects=False)
+    assert straight.status_code == 302
+    assert straight.headers["Location"] == "/account"
+    onward = client.get("/login?next=/students", follow_redirects=False)
+    assert onward.status_code == 302
+    assert onward.headers["Location"] == "/students"
+
+
+def test_session_endpoint_reports_the_nickname_list(client):
+    anonymous = client.get("/session")
+    assert anonymous.status_code == 200
+    assert anonymous.get_json() == {"logged_in": False}
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    state = client.get("/session").get_json()
+    assert state["logged_in"] is True
+    assert state["student"] == "Owl"
+    assert [row["nickname"] for row in state["students"]] == ["Fox", "Owl"]
+    assert state["student_id"] == next(row["id"] for row in state["students"] if row["nickname"] == "Owl")
+    assert state["csrf"]
+    assert state["account_url"] == "/account"
+    assert b"parent@example.com" not in client.get("/session").data
+
+
+def test_a_child_can_switch_the_selected_nickname(client):
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    state = client.get("/session").get_json()
+    fox_id = next(row["id"] for row in state["students"] if row["nickname"] == "Fox")
+    with client.session_transaction() as sess:
+        sess["exam_ids"] = ["q1", "q2"]
+    switched = client.post(
+        "/students/select",
+        data={"csrf_token": state["csrf"], "student_id": fox_id},
+        headers={"X-CFSO-Request": "select"},
+    )
+    assert switched.status_code == 200
+    assert switched.get_json() == {"ok": True, "student": "Fox"}
+    assert client.get("/session").get_json()["student"] == "Fox"
+    progress = client.get("/progress").get_json()
+    assert progress["student"] == "Fox"
+    with client.session_transaction() as sess:
+        assert "exam_ids" not in sess
+
+
+def test_account_lists_every_nickname_on_the_family(client):
+    register_and_login(client)
+    for nickname in ("Fox", "Owl"):
+        token = csrf(client)
+        client.post("/students", data={"csrf_token": token, "nickname": nickname})
+    page = client.get("/account")
+    assert page.status_code == 200
+    assert page.data.count(b"Use this nickname") == 2
+    assert b"Fox" in page.data
+    assert b"Owl" in page.data
+    assert page.data.count(b'class="meta-line">Selected') == 1
+
+
+def test_switching_nickname_needs_the_account_owner(client):
+    register_and_login(client)
+    token = csrf(client)
+    client.post("/students", data={"csrf_token": token, "nickname": "Fox"})
+    state = client.get("/session").get_json()
+    fox_id = state["students"][0]["id"]
+    stranger = client.application.test_client()
+    stolen = stranger.post(
+        "/students/select",
+        data={"csrf_token": state["csrf"], "student_id": fox_id},
+    )
+    assert stolen.status_code != 200
+    assert stranger.get("/session").get_json() == {"logged_in": False}
